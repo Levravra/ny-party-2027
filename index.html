@@ -40,8 +40,8 @@
 
     .avatar-stage {
       position: relative;
-      width: 220px;
-      height: 220px;
+      width: 240px;
+      height: 240px;
       margin: 0 auto 16px;
       border-radius: 20px;
       background: radial-gradient(circle at 50% 40%, #2a334a, #151a27);
@@ -58,18 +58,20 @@
     }
 
     .avatar-body {
-      bottom: -14px;
-      width: 170px;
-      height: 170px;
+      bottom: -16px;
+      width: 168px;
+      height: 168px;
       object-fit: contain;
+      object-position: bottom center;
       z-index: 1;
     }
 
     .avatar-head {
-      top: 2px;
-      width: 132px;
-      height: 132px;
+      top: 12px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
+      object-position: bottom center;
       z-index: 2;
     }
 
@@ -107,11 +109,27 @@
       color: #121521;
       font-size: 15px;
       padding: 12px;
+      margin-bottom: 14px;
     }
 
     .random-btn:hover {
       filter: brightness(1.06);
       background: linear-gradient(135deg, #ff5d8f, #ff9770);
+    }
+
+    .tweak {
+      display: grid;
+      grid-template-columns: 110px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #aab4cf;
+      margin-top: 6px;
+    }
+
+    .tweak input[type="range"] {
+      width: 100%;
+      accent-color: #ff7a85;
     }
   </style>
 </head>
@@ -120,8 +138,8 @@
     <h1>Собери своего персонажа</h1>
 
     <div class="avatar-stage">
-      <img id="avatarBody" class="avatar-layer avatar-body" src="avatars/body_1.png" alt="Тело">
-      <img id="avatarHead" class="avatar-layer avatar-head" src="avatars/head_1.png" alt="Голова">
+      <img id="avatarBody" class="avatar-layer avatar-body" src="avatars/body_7.png" alt="Тело">
+      <img id="avatarHead" class="avatar-layer avatar-head" src="avatars/head_4.png" alt="Голова">
     </div>
 
     <div class="controls">
@@ -132,13 +150,24 @@
     </div>
 
     <button class="random-btn" onclick="randomAvatar()">🎲 Случайный урод</button>
+
+    <div class="tweak">
+      <span>Размер головы</span>
+      <input id="headSize" type="range" min="70" max="140" value="96" oninput="applyTweak()">
+      <span id="headSizeVal">96</span>
+    </div>
+    <div class="tweak">
+      <span>Высота головы</span>
+      <input id="headTop" type="range" min="-10" max="60" value="12" oninput="applyTweak()">
+      <span id="headTopVal">12</span>
+    </div>
   </div>
 
   <script>
     const TOTAL_HEADS = 10;
     const TOTAL_BODIES = 10;
-    let currentHead = 1;
-    let currentBody = 1;
+    let currentHead = 4;
+    let currentBody = 7;
 
     function updateAvatarView() {
       document.getElementById('avatarHead').src = `avatars/head_${currentHead}.png`;
@@ -158,6 +187,17 @@
       currentHead = Math.floor(Math.random() * TOTAL_HEADS) + 1;
       currentBody = Math.floor(Math.random() * TOTAL_BODIES) + 1;
       updateAvatarView();
+    }
+
+    function applyTweak() {
+      const size = document.getElementById('headSize').value;
+      const top = document.getElementById('headTop').value;
+      const headEl = document.getElementById('avatarHead');
+      headEl.style.width = size + 'px';
+      headEl.style.height = size + 'px';
+      headEl.style.top = top + 'px';
+      document.getElementById('headSizeVal').textContent = size;
+      document.getElementById('headTopVal').textContent = top;
     }
   </script>
 </body>
