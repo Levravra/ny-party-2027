@@ -41,37 +41,30 @@
     .avatar-stage {
       position: relative;
       width: 240px;
-      height: 240px;
+      aspect-ratio: 960 / 1080;
       margin: 0 auto 16px;
       border-radius: 20px;
       background: radial-gradient(circle at 50% 40%, #2a334a, #151a27);
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.12);
+      user-select: none;
     }
 
     .avatar-layer {
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       pointer-events: none;
-      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .avatar-body {
-      bottom: -16px;
-      width: 168px;
-      height: 168px;
-      object-fit: contain;
-      object-position: bottom center;
       z-index: 1;
     }
 
     .avatar-head {
-      top: 12px;
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-      object-position: bottom center;
       z-index: 2;
     }
 
@@ -109,27 +102,11 @@
       color: #121521;
       font-size: 15px;
       padding: 12px;
-      margin-bottom: 14px;
     }
 
     .random-btn:hover {
       filter: brightness(1.06);
       background: linear-gradient(135deg, #ff5d8f, #ff9770);
-    }
-
-    .tweak {
-      display: grid;
-      grid-template-columns: 110px 1fr 38px;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #aab4cf;
-      margin-top: 6px;
-    }
-
-    .tweak input[type="range"] {
-      width: 100%;
-      accent-color: #ff7a85;
     }
   </style>
 </head>
@@ -138,66 +115,52 @@
     <h1>Собери своего персонажа</h1>
 
     <div class="avatar-stage">
-      <img id="avatarBody" class="avatar-layer avatar-body" src="avatars/body_7.png" alt="Тело">
-      <img id="avatarHead" class="avatar-layer avatar-head" src="avatars/head_4.png" alt="Голова">
+      <img id="bodyImg" class="avatar-layer avatar-body" src="avatars/body_01.png" alt="Тело">
+      <img id="headImg" class="avatar-layer avatar-head" src="avatars/head_01.png" alt="Голова">
     </div>
 
     <div class="controls">
-      <button onclick="changePart('head', -1)">◀ Голова</button>
-      <button onclick="changePart('head', 1)">Голова ▶</button>
-      <button onclick="changePart('body', -1)">◀ Тело</button>
-      <button onclick="changePart('body', 1)">Тело ▶</button>
+      <button type="button" onclick="stepPart('head', -1)">◀ Голова</button>
+      <button type="button" onclick="stepPart('head', 1)">Голова ▶</button>
+      <button type="button" onclick="stepPart('body', -1)">◀ Тело</button>
+      <button type="button" onclick="stepPart('body', 1)">Тело ▶</button>
     </div>
 
-    <button class="random-btn" onclick="randomAvatar()">🎲 Случайный урод</button>
-
-    <div class="tweak">
-      <span>Размер головы</span>
-      <input id="headSize" type="range" min="70" max="140" value="96" oninput="applyTweak()">
-      <span id="headSizeVal">96</span>
-    </div>
-    <div class="tweak">
-      <span>Высота головы</span>
-      <input id="headTop" type="range" min="-10" max="60" value="12" oninput="applyTweak()">
-      <span id="headTopVal">12</span>
-    </div>
+    <button type="button" class="random-btn" onclick="randomFreak()">🎲 Случайный урод</button>
   </div>
 
   <script>
-    const TOTAL_HEADS = 10;
-    const TOTAL_BODIES = 10;
-    let currentHead = 4;
-    let currentBody = 7;
+    const TOTAL_PARTS = 10;
+    let headId = 1;
+    let bodyId = 1;
 
-    function updateAvatarView() {
-      document.getElementById('avatarHead').src = `avatars/head_${currentHead}.png`;
-      document.getElementById('avatarBody').src = `avatars/body_${currentBody}.png`;
+    function pad2(n) {
+      return String(n).padStart(2, '0');
     }
 
-    function changePart(part, dir) {
-      if (part === 'head') {
-        currentHead = ((currentHead - 1 + dir + TOTAL_HEADS) % TOTAL_HEADS) + 1;
+    function renderAvatar() {
+      document.getElementById('headImg').src = `avatars/head_${pad2(headId)}.png`;
+      document.getElementById('bodyImg').src = `avatars/body_${pad2(bodyId)}.png`;
+    }
+
+    function stepPart(type, dir) {
+      if (type === 'head') {
+        headId = ((headId - 1 + dir + TOTAL_PARTS) % TOTAL_PARTS) + 1;
       } else {
-        currentBody = ((currentBody - 1 + dir + TOTAL_BODIES) % TOTAL_BODIES) + 1;
+        bodyId = ((bodyId - 1 + dir + TOTAL_PARTS) % TOTAL_PARTS) + 1;
       }
-      updateAvatarView();
+      renderAvatar();
     }
 
-    function randomAvatar() {
-      currentHead = Math.floor(Math.random() * TOTAL_HEADS) + 1;
-      currentBody = Math.floor(Math.random() * TOTAL_BODIES) + 1;
-      updateAvatarView();
-    }
-
-    function applyTweak() {
-      const size = document.getElementById('headSize').value;
-      const top = document.getElementById('headTop').value;
-      const headEl = document.getElementById('avatarHead');
-      headEl.style.width = size + 'px';
-      headEl.style.height = size + 'px';
-      headEl.style.top = top + 'px';
-      document.getElementById('headSizeVal').textContent = size;
-      document.getElementById('headTopVal').textContent = top;
+    function randomFreak() {
+      let nextH, nextB;
+      do {
+        nextH = Math.floor(Math.random() * TOTAL_PARTS) + 1;
+        nextB = Math.floor(Math.random() * TOTAL_PARTS) + 1;
+      } while (nextH === nextB || (nextH === headId && nextB === bodyId));
+      headId = nextH;
+      bodyId = nextB;
+      renderAvatar();
     }
   </script>
 </body>
