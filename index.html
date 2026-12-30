@@ -146,11 +146,6 @@
       border: none;
     }
 
-    .btn-blue {
-      background: var(--blue);
-      border: none;
-    }
-
     .btn-sm {
       padding: 8px 12px;
       font-size: 13px;
@@ -177,6 +172,96 @@
       border-color: var(--accent);
     }
 
+    /* Avatar creator */
+    .avatar-builder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-ring {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.25);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: #1d2848;
+    }
+
+    .avatar-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .avatar-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .avatar-ctrl button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 185, 66, 0.65);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1d2848;
+    }
+
+    .avatar-mini svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .me-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+    }
+
     .grid-games {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -185,6 +270,9 @@
 
     @media (max-width: 480px) {
       .grid-games {
+        grid-template-columns: 1fr;
+      }
+      .avatar-controls {
         grid-template-columns: 1fr;
       }
     }
@@ -481,14 +569,38 @@
 <div class="container">
   <!-- LOGIN / ROOM SCREEN -->
   <div id="loginScreen">
-    <div class="card">
-      <h2>Добро пожаловать!</h2>
-      <p>Введите своё имя и один и тот же код комнаты, чтобы синхронизироваться со всеми телефонами.</p>
-      <label style="font-size:13px;color:var(--muted);font-weight:600;">Ваше имя</label>
-      <input type="text" id="inputName" placeholder="Например: Лера" maxlength="20" />
-      <label style="font-size:13px;color:var(--muted);font-weight:600;">Код комнаты</label>
-      <input type="text" id="inputRoom" value="2027" maxlength="12" />
-      <button class="btn btn-primary btn-block" onclick="joinRoom()">Войти в комнату</button>
+    <div class="card" style="border-color: rgba(245,185,66,0.45);">
+      <h2 style="text-align:center;margin-bottom:14px;">Создай своего персонажа</h2>
+
+      <div class="avatar-builder">
+        <div class="avatar-ring" id="avatarPreview"></div>
+        <div class="avatar-controls">
+          <div class="avatar-ctrl">
+            <button type="button" onclick="stepAvatar('head', -1)">←</button>
+            <span>Голова</span>
+            <button type="button" onclick="stepAvatar('head', 1)">→</button>
+          </div>
+          <div class="avatar-ctrl">
+            <button type="button" onclick="stepAvatar('body', -1)">←</button>
+            <span>Одежда</span>
+            <button type="button" onclick="stepAvatar('body', 1)">→</button>
+          </div>
+          <div class="avatar-ctrl">
+            <button type="button" onclick="stepAvatar('color', -1)">←</button>
+            <span>Цвет</span>
+            <button type="button" onclick="stepAvatar('color', 1)">→</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="randomAvatar()">🎲 Случайный урод</button>
+      </div>
+
+      <label style="font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:6px;">Ваше имя</label>
+      <input type="text" id="inputName" maxlength="20" autocomplete="off" />
+
+      <label style="font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:6px;">Код комнаты</label>
+      <input type="text" id="inputRoom" value="2027" maxlength="12" autocomplete="off" />
+
+      <button class="btn btn-primary btn-block" onclick="joinRoom()">🎉 Войти в комнату</button>
     </div>
   </div>
 
@@ -499,7 +611,10 @@
       <div class="row-between" style="margin-bottom:10px;">
         <div>
           <h2 style="margin:0;">Игры вечера</h2>
-          <p style="margin:0;font-size:13px;">Комната: <b id="roomLabel" style="color:var(--accent);"></b> · Вы: <b id="meLabel"></b></p>
+          <p style="margin:2px 0 0 0;font-size:13px;">
+            Комната: <b id="roomLabel" style="color:var(--accent);"></b> ·
+            <span class="me-chip"><span class="avatar-mini" id="meAvatarMini" style="width:24px;height:24px;border-width:1.5px;"></span><b id="meLabel"></b></span>
+          </p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="pickRandomGame()">🎲 Случайная</button>
       </div>
@@ -552,7 +667,7 @@
 <div class="bottom-nav hidden" id="bottomNav">
   <button class="nav-btn active" id="navMenu" onclick="navigate('menu')">🎮<span>Игры</span></button>
   <button class="nav-btn" id="navScores" onclick="navigate('scores')">🏆<span>Счёт</span></button>
-  <button class="nav-btn" onclick="logout()">🚪<span>Сменить имя</span></button>
+  <button class="nav-btn" onclick="logout()">🎭<span>Персонаж</span></button>
 </div>
 
 <script type="module">
@@ -566,7 +681,7 @@
     remove
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  // Firebase config provided by user
+  // Firebase config
   const firebaseConfig = {
     apiKey: "AIzaSyASvWfFojqBmhmyvfmtGUTFiPDZK3p6Kaw",
     authDomain: "ny-party-2027-35939.firebaseapp.com",
@@ -593,9 +708,198 @@
     }
   });
 
+  // --- SVG AVATAR GENERATOR ---
+  const AV_COLORS = [
+    { bg: "#263358", main: "#e05263", sec: "#f5b942" },
+    { bg: "#1c3b47", main: "#3b82f6", sec: "#93c5fd" },
+    { bg: "#203b2c", main: "#22c55e", sec: "#f5b942" },
+    { bg: "#382447", main: "#a855f7", sec: "#f9a8d4" },
+    { bg: "#422c1d", main: "#f59e0b", sec: "#fef08a" },
+    { bg: "#3f2031", main: "#ec4899", sec: "#67e8f9" }
+  ];
+
+  const AV_HEADS = [
+    // 0: Эльф-урод в колпаке с гирляндой
+    (c) => `
+      <polygon points="18,46 6,38 14,58" fill="#d9a77d" stroke="#1b1410" stroke-width="2"/>
+      <polygon points="82,46 94,38 86,58" fill="#d9a77d" stroke="#1b1410" stroke-width="2"/>
+      <ellipse cx="50" cy="48" rx="25" ry="23" fill="#d9a77d" stroke="#1b1410" stroke-width="2"/>
+      <path d="M26 36 C32 8, 68 8, 76 36 Z" fill="${c.main}" stroke="#1b1410" stroke-width="2"/>
+      <rect x="23" y="32" width="54" height="9" rx="4.5" fill="#fff" stroke="#1b1410" stroke-width="1.5"/>
+      <circle cx="52" cy="11" r="6" fill="#fff" stroke="#1b1410" stroke-width="1.5"/>
+      <circle cx="33" cy="36" r="3" fill="#ff4d4f"/><circle cx="45" cy="33" r="3" fill="#4ade80"/><circle cx="57" cy="33" r="3" fill="#60a5fa"/><circle cx="67" cy="37" r="3" fill="#facc15"/>
+      <circle cx="40" cy="49" r="7" fill="#fff" stroke="#1b1410" stroke-width="1.8"/><circle cx="41" cy="49" r="2.8" fill="#111"/>
+      <circle cx="60" cy="49" r="7" fill="#fff" stroke="#1b1410" stroke-width="1.8"/><circle cx="59" cy="49" r="2.8" fill="#111"/>
+      <path d="M40 62 Q50 67 60 62" fill="none" stroke="#1b1410" stroke-width="2" stroke-linecap="round"/>
+    `,
+    // 1: Олень с безумными глазами и гирляндой
+    (c) => `
+      <path d="M36 30 L28 10 M31 20 L22 18 M64 30 L72 10 M69 20 L78 18" stroke="#5c3a21" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30 16 Q50 28 70 16" fill="none" stroke="#111" stroke-width="1.5"/>
+      <circle cx="36" cy="20" r="2.5" fill="#ff4d4f"/><circle cx="50" cy="22" r="2.5" fill="#facc15"/><circle cx="64" cy="20" r="2.5" fill="#4ade80"/>
+      <ellipse cx="24" cy="42" rx="9" ry="5" transform="rotate(-25 24 42)" fill="#a46c3e" stroke="#1b1410" stroke-width="2"/>
+      <ellipse cx="76" cy="42" rx="9" ry="5" transform="rotate(25 76 42)" fill="#a46c3e" stroke="#1b1410" stroke-width="2"/>
+      <ellipse cx="50" cy="48" rx="23" ry="22" fill="#a46c3e" stroke="#1b1410" stroke-width="2"/>
+      <circle cx="40" cy="44" r="6" fill="#fff" stroke="#1b1410" stroke-width="1.8"/><circle cx="40" cy="45" r="2.5" fill="#111"/>
+      <circle cx="60" cy="44" r="6" fill="#fff" stroke="#1b1410" stroke-width="1.8"/><circle cx="61" cy="43" r="2.2" fill="#111"/>
+      <ellipse cx="50" cy="56" rx="8" ry="6" fill="#ef4444" stroke="#1b1410" stroke-width="1.8"/>
+      <circle cx="47" cy="54" r="2" fill="#fca5a5"/>
+    `,
+    // 2: Снеговик с морковкой
+    (c) => `
+      <rect x="33" y="14" width="34" height="18" rx="3" fill="#1e293b" stroke="#000" stroke-width="2"/>
+      <rect x="25" y="29" width="50" height="5" rx="2.5" fill="${c.main}" stroke="#000" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="23" fill="#f8fafc" stroke="#1b1410" stroke-width="2"/>
+      <circle cx="41" cy="45" r="4" fill="#111"/><circle cx="59" cy="44" r="5" fill="#111"/>
+      <polygon points="50,49 74,54 50,56" fill="#f97316" stroke="#1b1410" stroke-width="1.5"/>
+      <circle cx="38" cy="61" r="1.8" fill="#111"/><circle cx="44" cy="64" r="1.8" fill="#111"/><circle cx="50" cy="65" r="1.8" fill="#111"/><circle cx="56" cy="64" r="1.8" fill="#111"/><circle cx="62" cy="61" r="1.8" fill="#111"/>
+    `,
+    // 3: Пришелец в новогоднем колпаке
+    (c) => `
+      <line x1="38" y1="26" x2="30" y2="12" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="12" r="4" fill="${c.sec}" stroke="#111" stroke-width="1.5"/>
+      <line x1="62" y1="26" x2="70" y2="12" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="70" cy="12" r="4" fill="${c.sec}" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="50" cy="48" rx="23" ry="25" fill="#4ade80" stroke="#111" stroke-width="2"/>
+      <ellipse cx="38" cy="47" rx="7" ry="10" transform="rotate(-15 38 47)" fill="#0f172a"/>
+      <ellipse cx="62" cy="47" rx="7" ry="10" transform="rotate(15 62 47)" fill="#0f172a"/>
+      <circle cx="36" cy="43" r="2" fill="#fff"/><circle cx="60" cy="43" r="2" fill="#fff"/>
+      <path d="M44 62 Q50 58 56 62" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    `,
+    // 4: Дед Мороз в крутых очках
+    (c) => `
+      <ellipse cx="50" cy="48" rx="23" ry="22" fill="#f3c6a5" stroke="#1b1410" stroke-width="2"/>
+      <path d="M26 52 Q50 86 74 52 Q70 76 50 78 Q30 76 26 52 Z" fill="#fff" stroke="#1b1410" stroke-width="1.8"/>
+      <path d="M26 36 C32 10, 68 10, 74 36 Z" fill="${c.main}" stroke="#1b1410" stroke-width="2"/>
+      <rect x="23" y="31" width="54" height="9" rx="4.5" fill="#fff" stroke="#1b1410" stroke-width="1.5"/>
+      <circle cx="50" cy="12" r="5" fill="#fff" stroke="#1b1410" stroke-width="1.5"/>
+      <rect x="29" y="42" width="18" height="10" rx="3" fill="#0f172a" stroke="#111" stroke-width="1.5"/>
+      <rect x="53" y="42" width="18" height="10" rx="3" fill="#0f172a" stroke="#111" stroke-width="1.5"/>
+      <line x1="47" y1="47" x2="53" y2="47" stroke="#111" stroke-width="2.5"/>
+      <line x1="33" y1="44" x2="38" y2="50" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="57" y1="44" x2="62" y2="50" stroke="#94a3b8" stroke-width="1.5"/>
+    `,
+    // 5: Хитрый кот с усами
+    (c) => `
+      <polygon points="28,36 22,12 44,28" fill="#fb923c" stroke="#111" stroke-width="2"/>
+      <polygon points="72,36 78,12 56,28" fill="#fb923c" stroke="#111" stroke-width="2"/>
+      <ellipse cx="50" cy="48" rx="24" ry="21" fill="#fb923c" stroke="#111" stroke-width="2"/>
+      <ellipse cx="40" cy="45" rx="6" ry="5" fill="#fef08a" stroke="#111" stroke-width="1.5"/><circle cx="40" cy="45" r="2.2" fill="#111"/>
+      <ellipse cx="60" cy="45" rx="6" ry="5" fill="#fef08a" stroke="#111" stroke-width="1.5"/><circle cx="60" cy="45" r="2.2" fill="#111"/>
+      <polygon points="46,52 54,52 50,57" fill="#f472b6" stroke="#111" stroke-width="1"/>
+      <path d="M22 52 L38 54 M20 58 L38 57 M78 52 L62 54 M80 58 L62 57" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M44 60 Q50 65 56 60" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    `,
+    // 6: Робот-тусовщик
+    (c) => `
+      <line x1="50" y1="24" x2="50" y2="10" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="50" cy="10" r="5" fill="${c.sec}" stroke="#111" stroke-width="1.5"/>
+      <rect x="26" y="24" width="48" height="42" rx="10" fill="#94a3b8" stroke="#111" stroke-width="2"/>
+      <rect x="32" y="34" width="36" height="16" rx="5" fill="#0f172a"/>
+      <circle cx="41" cy="42" r="4.5" fill="${c.sec}"/>
+      <circle cx="59" cy="42" r="4.5" fill="#38bdf8"/>
+      <rect x="38" y="55" width="24" height="5" rx="2" fill="#334155"/>
+      <line x1="44" y1="55" x2="44" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="50" y1="55" x2="50" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="56" y1="55" x2="56" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+    `,
+    // 7: Одноглазый монстрик
+    (c) => `
+      <polygon points="34,26 24,10 42,22" fill="${c.sec}" stroke="#111" stroke-width="2"/>
+      <polygon points="66,26 76,10 58,22" fill="${c.sec}" stroke="#111" stroke-width="2"/>
+      <ellipse cx="50" cy="48" rx="24" ry="23" fill="${c.main}" stroke="#111" stroke-width="2"/>
+      <circle cx="50" cy="44" r="13" fill="#fff" stroke="#111" stroke-width="2"/>
+      <circle cx="50" cy="44" r="6" fill="#0f172a"/><circle cx="53" cy="41" r="2" fill="#fff"/>
+      <path d="M36 62 Q50 70 64 62" fill="#1e1b4b" stroke="#111" stroke-width="2"/>
+      <polygon points="42,63 45,67 48,63" fill="#fff"/><polygon points="52,63 55,67 58,63" fill="#fff"/>
+    `
+  ];
+
+  const AV_BODIES = [
+    // 0: Новогодний свитер с узором и кружкой
+    (c) => `
+      <path d="M16 100 C16 74, 84 74, 84 100 Z" fill="${c.main}" stroke="#111" stroke-width="2"/>
+      <path d="M24 84 L32 78 L40 84 L48 78 L56 84 L64 78 L72 84" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M22 93 L30 88 L38 93 L46 88 L54 93 L62 88 L70 93 L78 88" fill="none" stroke="${c.sec}" stroke-width="2.5"/>
+      <rect x="61" y="80" width="12" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="1.5"/>
+      <path d="M73 83 C78 83, 78 91, 73 91" fill="none" stroke="#fff" stroke-width="2"/>
+    `,
+    // 1: Смокинг с бабочкой
+    (c) => `
+      <path d="M16 100 C16 74, 84 74, 84 100 Z" fill="#1e293b" stroke="#111" stroke-width="2"/>
+      <polygon points="40,73 60,73 50,96" fill="#fff"/>
+      <polygon points="42,76 50,80 42,84" fill="${c.main}"/>
+      <polygon points="58,76 50,80 58,84" fill="${c.main}"/>
+      <circle cx="50" cy="80" r="2.2" fill="${c.sec}"/>
+    `,
+    // 2: Костюм супергероя с плащом
+    (c) => `
+      <path d="M10 100 L22 76 L78 76 L90 100 Z" fill="${c.sec}" stroke="#111" stroke-width="1.5"/>
+      <path d="M20 100 C20 74, 80 74, 80 100 Z" fill="${c.main}" stroke="#111" stroke-width="2"/>
+      <polygon points="50,78 54,87 63,87 56,92 58,100 50,95 42,100 44,92 37,87 46,87" fill="${c.sec}" stroke="#111" stroke-width="1"/>
+    `,
+    // 3: Новогодняя ёлка
+    (c) => `
+      <polygon points="50,62 12,100 88,100" fill="#16a34a" stroke="#111" stroke-width="2"/>
+      <circle cx="38" cy="86" r="4" fill="#ef4444"/><circle cx="62" cy="88" r="4" fill="#facc15"/><circle cx="50" cy="79" r="3.5" fill="#60a5fa"/><circle cx="48" cy="94" r="3.5" fill="#f472b6"/>
+    `,
+    // 4: Банный халат
+    (c) => `
+      <path d="M16 100 C16 74, 84 74, 84 100 Z" fill="${c.sec}" stroke="#111" stroke-width="2"/>
+      <path d="M36 74 L50 96 L64 74" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="20" y1="93" x2="80" y2="93" stroke="#fff" stroke-width="4"/>
+    `,
+    // 5: Спортивный костюм
+    (c) => `
+      <path d="M16 100 C16 74, 84 74, 84 100 Z" fill="${c.main}" stroke="#111" stroke-width="2"/>
+      <line x1="24" y1="80" x2="24" y2="100" stroke="#fff" stroke-width="3"/>
+      <line x1="30" y1="76" x2="30" y2="100" stroke="#fff" stroke-width="3"/>
+      <line x1="76" y1="80" x2="76" y2="100" stroke="#fff" stroke-width="3"/>
+      <line x1="70" y1="76" x2="70" y2="100" stroke="#fff" stroke-width="3"/>
+      <line x1="50" y1="74" x2="50" y2="100" stroke="${c.sec}" stroke-width="2"/>
+    `
+  ];
+
+  function getAvatarSvg(av) {
+    const h = (av && typeof av.head === "number") ? (av.head % AV_HEADS.length) : 0;
+    const b = (av && typeof av.body === "number") ? (av.body % AV_BODIES.length) : 0;
+    const ci = (av && typeof av.color === "number") ? (av.color % AV_COLORS.length) : 0;
+    const c = AV_COLORS[ci];
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="${c.bg}"/>
+      ${AV_BODIES[b](c)}
+      ${AV_HEADS[h](c)}
+    </svg>`;
+  }
+
+  let myAvatar = JSON.parse(localStorage.getItem("nyp_avatar") || "null") || { head: 0, body: 0, color: 0 };
+
+  function renderAvatarPreview() {
+    const el = document.getElementById("avatarPreview");
+    if (el) el.innerHTML = getAvatarSvg(myAvatar);
+    const mini = document.getElementById("meAvatarMini");
+    if (mini) mini.innerHTML = getAvatarSvg(myAvatar);
+  }
+
+  window.stepAvatar = (part, dir) => {
+    const max = part === "head" ? AV_HEADS.length : part === "body" ? AV_BODIES.length : AV_COLORS.length;
+    myAvatar[part] = (myAvatar[part] + dir + max) % max;
+    localStorage.setItem("nyp_avatar", JSON.stringify(myAvatar));
+    renderAvatarPreview();
+  };
+
+  window.randomAvatar = () => {
+    myAvatar = {
+      head: Math.floor(Math.random() * AV_HEADS.length),
+      body: Math.floor(Math.random() * AV_BODIES.length),
+      color: Math.floor(Math.random() * AV_COLORS.length)
+    };
+    localStorage.setItem("nyp_avatar", JSON.stringify(myAvatar));
+    renderAvatarPreview();
+  };
+
   // --- DATA: GAMES ---
   const GAMES = [
-    // Category 1
     {
       id: "cup_jump",
       cat: "Вслепую и на движение",
@@ -655,7 +959,6 @@
         </ul>
       `
     },
-    // Category 2
     {
       id: "find_weight",
       cat: "На точность, вес и ловкость",
@@ -712,7 +1015,6 @@
         </ol>
       `
     },
-    // Category 3
     {
       id: "sound_alias",
       cat: "Словесные и угадайки",
@@ -792,14 +1094,12 @@
   ];
 
   const UNDERCOVER_PAIRS = [
-    // Selected by user
     ["Секрет", "Сплетня"],
     ["Поцелуй", "Объятия"],
     ["Запой", "Похмелье"],
     ["Караоке", "Концерт"],
     ["Диета", "Голодание"],
     ["Ночь", "Бессонница"],
-    // Additional similar short pairs
     ["Флирт", "Комплимент"],
     ["Массаж", "Спа"],
     ["Коктейль", "Шот"],
@@ -843,17 +1143,15 @@
   let currentGameId = null;
   let roomData = {};
   let roomUnsub = null;
-  let timerInterval = null;
   let cnIsCaptain = false;
   let localAliasIndex = 0;
   let localAliasList = [];
 
-  // Fill saved inputs
   document.getElementById("inputName").value = myName;
   document.getElementById("inputRoom").value = roomCode;
+  renderAvatarPreview();
 
   if (myName && roomCode) {
-    // Auto-join if returning
     joinRoom(true);
   }
 
@@ -868,10 +1166,11 @@
     roomCode = r;
     localStorage.setItem("nyp_name", myName);
     localStorage.setItem("nyp_room", roomCode);
+    localStorage.setItem("nyp_avatar", JSON.stringify(myAvatar));
 
-    // Register player
     update(ref(db, `rooms/${roomCode}/players/${myId}`), {
       name: myName,
+      avatar: myAvatar,
       joinedAt: Date.now()
     });
 
@@ -880,6 +1179,7 @@
     document.getElementById("bottomNav").classList.remove("hidden");
     document.getElementById("roomLabel").textContent = roomCode;
     document.getElementById("meLabel").textContent = myName;
+    renderAvatarPreview();
 
     if (roomUnsub) roomUnsub();
     roomUnsub = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
@@ -893,10 +1193,10 @@
 
   window.logout = function() {
     if (roomUnsub) roomUnsub();
-    localStorage.removeItem("nyp_name");
     document.getElementById("appScreen").classList.add("hidden");
     document.getElementById("bottomNav").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
+    renderAvatarPreview();
   };
 
   window.navigate = function(view, gameId = null) {
@@ -958,7 +1258,11 @@
   // --- SCORES ---
   function getPlayers() {
     const p = roomData.players || {};
-    return Object.entries(p).map(([id, data]) => ({ id, name: data.name || "Игрок" }));
+    return Object.entries(p).map(([id, data]) => ({
+      id,
+      name: data.name || "Игрок",
+      avatar: data.avatar || { head: 0, body: 0, color: 0 }
+    }));
   }
 
   window.changeScore = function(gameId, playerId, delta) {
@@ -982,7 +1286,10 @@
     const gScores = (roomData.scores || {})[currentGameId] || {};
     list.innerHTML = players.map(p => `
       <div class="score-row">
-        <span class="score-name">${p.name}</span>
+        <div class="player-cell">
+          <span class="avatar-mini">${getAvatarSvg(p.avatar)}</span>
+          <span class="score-name">${p.name}</span>
+        </div>
         <div class="row">
           <button class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
           <span class="score-val">${gScores[p.id] || 0}</span>
@@ -1006,14 +1313,20 @@
     const maxSum = totals.length ? totals[0].sum : 0;
     document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => `
       <div class="score-row">
-        <span class="score-name">${(p.sum > 0 && p.sum === maxSum) ? "👑 " : `${idx + 1}. `}${p.name}</span>
+        <div class="player-cell">
+          <span class="avatar-mini">${getAvatarSvg(p.avatar)}</span>
+          <span class="score-name">${(p.sum > 0 && p.sum === maxSum) ? "👑 " : `${idx + 1}. `}${p.name}</span>
+        </div>
         <span class="score-val">${p.sum}</span>
       </div>
     `).join("") || `<p>Нет данных</p>`;
 
     document.getElementById("playersManageList").innerHTML = players.map(p => `
       <div class="score-row">
-        <span class="score-name">${p.name} ${p.id === myId ? "(вы)" : ""}</span>
+        <div class="player-cell">
+          <span class="avatar-mini">${getAvatarSvg(p.avatar)}</span>
+          <span class="score-name">${p.name} ${p.id === myId ? "(вы)" : ""}</span>
+        </div>
         <button class="btn btn-sm btn-danger" onclick="removePlayer('${p.id}')">Удалить</button>
       </div>
     `).join("");
@@ -1072,7 +1385,6 @@
     return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${tenths}`;
   }
 
-  // Global tick to update displayed timer smoothly without re-rendering whole DOM
   setInterval(() => {
     const el = document.getElementById("syncTimerDisplay");
     if (!el) return;
@@ -1104,7 +1416,6 @@
     const box = document.getElementById("gameInteractive");
     const gid = currentGameId;
 
-    // 1. Games with simple stopwatch
     if (["obstacle", "bottle_candy"].includes(gid)) {
       box.innerHTML = `
         <div class="card">
@@ -1121,7 +1432,6 @@
       return;
     }
 
-    // 2. Games with countdown timer
     if (["cup_jump", "back_draw"].includes(gid)) {
       box.innerHTML = `
         <div class="card">
@@ -1140,7 +1450,6 @@
       return;
     }
 
-    // 3. Exquisite corpse
     if (gid === "corpse") {
       const mode = ((roomData.corpse || {}).mode) || "six";
       const step = ((roomData.corpse || {}).step) || 1;
@@ -1165,7 +1474,6 @@
       return;
     }
 
-    // 4. Find weight
     if (gid === "find_weight") {
       const target = (roomData.findWeight || {}).target || "—";
       box.innerHTML = `
@@ -1190,7 +1498,6 @@
       return;
     }
 
-    // 5. Perfect half calculator
     if (gid === "perfect_half") {
       box.innerHTML = `
         <div class="card">
@@ -1205,7 +1512,6 @@
       return;
     }
 
-    // 6. Candles
     if (gid === "candles") {
       const task = (roomData.candles || {}).task || "Нажми кнопку ниже";
       box.innerHTML = `
@@ -1218,7 +1524,6 @@
       return;
     }
 
-    // 7. Sound Alias
     if (gid === "sound_alias") {
       const sa = roomData.soundAlias || {};
       const isMe = sa.speakerId === myId;
@@ -1250,7 +1555,6 @@
       return;
     }
 
-    // 8. Undercover
     if (gid === "undercover") {
       const uc = roomData.undercover || {};
       const roles = uc.roles || {};
@@ -1280,7 +1584,10 @@
             const isOut = !!eliminated[p.id];
             return `
               <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
-                <span class="score-name">${isOut ? '❌ ' : ''}${p.name} ${isOut && roles[p.id] ? `(${roles[p.id]})` : ''}</span>
+                <div class="player-cell">
+                  <span class="avatar-mini">${getAvatarSvg(p.avatar)}</span>
+                  <span class="score-name">${isOut ? '❌ ' : ''}${p.name} ${isOut && roles[p.id] ? `(${roles[p.id]})` : ''}</span>
+                </div>
                 <button class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
                   ${isOut ? 'Вернуть' : 'Выгнали'}
                 </button>
@@ -1292,7 +1599,6 @@
       return;
     }
 
-    // 9. Codenames 18+
     if (gid === "codenames") {
       const cn = roomData.codenames || {};
       const board = cn.board || [];
