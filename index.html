@@ -390,6 +390,7 @@
     .btn-danger { background: var(--red); border: none; }
     .btn-success { background: var(--green); color: #05210f; border: none; }
     .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-lg { padding: 16px 24px; font-size: 18px; border-radius: 14px; }
     .btn-block { width: 100%; }
 
     input[type="text"], input[type="number"] {
@@ -506,6 +507,18 @@
       color: var(--accent);
     }
 
+    /* Extra-large stopwatch for Obstacle Course */
+    .timer-box.timer-huge {
+      padding: 26px 16px;
+      border-color: var(--border-strong);
+    }
+
+    .timer-box.timer-huge .timer-display {
+      font-size: clamp(56px, 15vw, 84px);
+      margin: 10px 0 20px;
+      text-shadow: 0 0 24px rgba(245, 185, 66, 0.35);
+    }
+
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; }
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
@@ -528,44 +541,69 @@
 
     .score-name { font-weight: 800; font-size: 16px; }
     .score-val { font-size: 22px; font-weight: 900; min-width: 34px; text-align: center; color: var(--accent); }
-    .big-value { font-size: 42px; font-weight: 900; text-align: center; color: var(--accent); margin: 12px 0; }
+    .big-value { font-size: 46px; font-weight: 900; text-align: center; color: var(--accent); margin: 12px 0; }
 
-    /* Codenames grid */
-    .cn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+    /* Codenames grid — light warm cream cards with bold dark text */
+    .cn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
 
     .cn-cell {
       aspect-ratio: 1 / 0.82;
-      background: rgba(30, 38, 66, 0.85);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px;
+      background: #f5efe0;
+      color: #181c28;
+      border: 2px solid #dfd2b6;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 4px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 5px;
+      font-size: 12.5px;
+      font-weight: 800;
       text-transform: uppercase;
       cursor: pointer;
       user-select: none;
       word-break: break-word;
       line-height: 1.1;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
       transition: transform 0.08s ease;
     }
 
     @media (max-width: 480px) {
-      .cn-cell { font-size: 9.5px; aspect-ratio: 1 / 0.95; }
+      .cn-cell {
+        font-size: 10.5px;
+        aspect-ratio: 1 / 0.96;
+        padding: 3px;
+      }
     }
 
     .cn-cell:active { transform: scale(0.95); }
-    .cn-cell.cap-red { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.25); }
-    .cn-cell.cap-blue { border: 2px solid #3b82f6; background: rgba(59, 130, 246, 0.25); }
-    .cn-cell.cap-neutral { border: 2px solid #94a3b8; background: rgba(148, 163, 184, 0.18); }
-    .cn-cell.cap-assassin { border: 2px solid #ffffff; background: #09090b; color: #f87171; }
-    .cn-cell.rev-red { background: #dc2626 !important; color: #fff; border-color: #fca5a5; }
-    .cn-cell.rev-blue { background: #2563eb !important; color: #fff; border-color: #93c5fd; }
-    .cn-cell.rev-neutral { background: #475569 !important; color: #e2e8f0; border-color: #cbd5e1; opacity: 0.72; }
-    .cn-cell.rev-assassin { background: #000 !important; color: #ef4444; border: 2px solid #ef4444; }
+    .cn-cell.cap-red { border: 3px solid #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .cn-cell.cap-blue { border: 3px solid #2563eb; background: #dbeafe; color: #1e3a8a; }
+    .cn-cell.cap-neutral { border: 3px solid #94a3b8; background: #e2e8f0; color: #334155; }
+    .cn-cell.cap-assassin { border: 3px solid #0f172a; background: #1e1b24; color: #fca5a5; }
+
+    .cn-cell.rev-red { background: #dc2626 !important; color: #fff !important; border-color: #fca5a5 !important; }
+    .cn-cell.rev-blue { background: #2563eb !important; color: #fff !important; border-color: #93c5fd !important; }
+    .cn-cell.rev-neutral { background: #64748b !important; color: #f1f5f9 !important; border-color: #cbd5e1 !important; opacity: 0.78; }
+    .cn-cell.rev-assassin { background: #09090b !important; color: #f87171 !important; border: 3px solid #ef4444 !important; }
+
+    .role-banner {
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .role-banner.red { background: rgba(220, 38, 38, 0.22); border-color: #ef4444; color: #fecaca; }
+    .role-banner.blue { background: rgba(37, 99, 235, 0.22); border-color: #3b82f6; color: #bfdbfe; }
+    .role-banner.agent { background: rgba(255, 255, 255, 0.08); color: var(--text); }
 
     /* Bottom nav */
     .bottom-nav {
@@ -910,7 +948,7 @@
     },
     {
       id: "find_weight", cat: "На точность, вес и ловкость", icon: "⚖️", title: "Найди предмет по весу", prop: "Кухонные весы",
-      rules: `<ol><li>Нажмите «Загадать вес» — у всех на телефонах появится одно и то же число в граммах.</li><li>Запустите таймер и разбегитесь по дому искать любой предмет, который, по-вашему, весит ровно столько.</li><li>Взвесьте находки. Чей предмет оказался ближе всего к загаданному числу — получает <b>+1 балл</b>.</li></ol>`
+      rules: `<ol><li>Нажмите «Загадать вес» — у всех на телефонах появится одно и то же число в граммах (до 500 г).</li><li>Запустите таймер и разбегитесь по дому искать любой предмет, который, по-вашему, весит ровно столько.</li><li>Взвесьте находки. Чей предмет оказался ближе всего к загаданному числу — получает <b>+1 балл</b>.</li></ol>`
     },
     {
       id: "perfect_half", cat: "На точность, вес и ловкость", icon: "🥔", title: "Идеальная половина", prop: "Весы, нож, картошка/яблоко",
@@ -921,12 +959,8 @@
       rules: `<ol><li>Поставьте свечи в ряд и зажгите.</li><li>Нажмите «Сгенерировать задание» (например, задуть максимум или ровно 3 из 7) — или просто соревнуйтесь на максимум с одного выдоха.</li><li>Кто выполнил точнее всех — получает <b>+1 балл</b>.</li></ol>`
     },
     {
-      id: "bottle_candy", cat: "На точность, вес и ловкость", icon: "🍾", title: "Попади конфеткой в бутылку (вдвоём)", prop: "Бутылка, лента, мармеладка/карандаш",
-      rules: `<ol><li>Привяжите ленту к поясу двоих игроков так, чтобы грузик (мармеладка, карандаш или макаронина) висел ровно посередине между вами.</li><li>Без помощи рук, двигаясь синхронно, опустите грузик в горлышко бутылки на полу.</li><li>Засеките время на секундомере. Самая быстрая пара получает по <b>+1 баллу</b>.</li></ol>`
-    },
-    {
       id: "sound_alias", cat: "Словесные и угадайки", icon: "🔊", title: "Звуковой Alias", prop: "Только телефоны",
-      rules: `<ol><li>Тот, кто объясняет, нажимает <b>«Я объясняю»</b> — только у него на экране появятся задания! У остальных будет виден только общий таймер.</li><li>Объяснять можно <b>ТОЛЬКО звуками</b> (без слов и без жестов!).</li><li>Угадали — жмите «Угадали (+1)», сложно — «Пропустить». Когда время выйдет, передайте ход следующему игроку.</li></ol>`
+      rules: `<ol><li>Нажмите <b>«🎲 Следующий игрок»</b> — игра сама выберет рассказчика, выдаст ему задание и запустит таймер.</li><li>Объяснять можно <b>ТОЛЬКО звуками</b> (без слов и без жестов!).</li><li>Угадали — жмите «Угадали (+1)», сложно — «Пропустить». При необходимости раунд можно перезапустить.</li></ol>`
     },
     {
       id: "undercover", cat: "Словесные и угадайки", icon: "🕵️", title: "Под прикрытием (Undercover)", prop: "Только телефоны",
@@ -934,7 +968,7 @@
     },
     {
       id: "codenames", cat: "Словесные и угадайки", icon: "🔥", title: "Кодовые имена 18+ (Deep Undercover)", prop: "Только телефоны",
-      rules: `<ol><li>Разделитесь на 2 команды (<b>Красные</b> и <b>Синие</b>). В каждой — 1 <b>Капитан</b> и остальные <b>Агенты</b>.</li><li>Капитаны включают у себя режим <b>«Капитан»</b> (видят цвета карточек), Агенты остаются в режиме <b>«Агент»</b>.</li><li>Капитан даёт подсказку из <b>одного слова и цифры</b> (сколько слов на поле связано с подсказкой).</li><li>Команда совещается и нажимает на карточки — они открываются одновременно у всех! Попали в своё — играете дальше; в нейтральное — ход переходит; в чужое — помогаете соперникам; в <b>чёрное (Убийца)</b> — мгновенный проигрыш.</li></ol>`
+      rules: `<ol><li>Нажмите <b>«🔄 Новое поле»</b> — игра сама случайно назначит капитана <b>Красных</b> и капитана <b>Синих</b> (остальные будут Агентами).</li><li>Цвета карточек видят <b>только капитаны</b>. Агенты видят чистое светлое поле без подсказок.</li><li>Капитан даёт подсказку из <b>одного слова и цифры</b> (сколько слов на поле связано с подсказкой).</li><li>Команда совещается и нажимает на карточки — они открываются одновременно у всех! Попали в своё — играете дальше; в нейтральное — ход переходит; в чужое — помогаете соперникам; в <b>чёрное (Убийца)</b> — мгновенный проигрыш.</li></ol>`
     }
   ];
 
@@ -983,11 +1017,10 @@
   let currentGameId = null;
   let roomData = {};
   let roomUnsub = null;
-  let cnIsCaptain = false;
   let localAliasIndex = 0;
   let localAliasList = [];
+  let lastSeenUcDealtAt = 0;
 
-  // Prefill inputs, but stay on login/constructor screen so user can ALWAYS create/edit their character first
   document.getElementById("inputName").value = myName;
   document.getElementById("inputRoom").value = roomCode;
 
@@ -1015,17 +1048,22 @@
       headId,
       bodyId,
       joinedAt: Date.now()
-    }).catch((err) => {
-      console.error("Firebase write error:", err);
-    });
+    }).catch((err) => console.error("Firebase write error:", err));
 
     if (roomUnsub) roomUnsub();
     roomUnsub = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
       roomData = snap.val() || {};
+      const uc = roomData.undercover || {};
+      if (uc.dealtAt && uc.dealtAt !== lastSeenUcDealtAt) {
+        const isFirstLoad = lastSeenUcDealtAt === 0;
+        lastSeenUcDealtAt = uc.dealtAt;
+        if (!isFirstLoad && (currentView === "lobby" || currentView === "menu") && uc.roles && uc.roles[myId]) {
+          navigate("game", "undercover");
+          return;
+        }
+      }
       renderCurrentView();
-    }, (err) => {
-      console.error("Firebase read error:", err);
-    });
+    }, (err) => console.error("Firebase read error:", err));
 
     renderMenu();
     navigate("lobby");
@@ -1056,7 +1094,6 @@
     document.getElementById("navScores").classList.toggle("active", view === "scores");
 
     if (view === "game") {
-      cnIsCaptain = false;
       renderGameShell();
     }
     renderCurrentView();
@@ -1274,12 +1311,30 @@
     const box = document.getElementById("gameInteractive");
     const gid = currentGameId;
 
-    if (["obstacle", "bottle_candy"].includes(gid)) {
-      box.innerHTML = `<div class="card"><div class="timer-box"><div style="font-size:13px;color:var(--muted);">Общий секундомер</div><div class="timer-display" id="syncTimerDisplay">00:00.0</div><div class="row"><button type="button" class="btn btn-primary" onclick="startSyncedStopwatch()">▶ Старт</button><button type="button" class="btn btn-danger" onclick="stopSyncedTimer()">⏸ Стоп</button></div></div></div>`;
+    // Obstacle course — extra-large stopwatch
+    if (gid === "obstacle") {
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box timer-huge">
+            <div style="font-size:14px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;">Секундомер трассы</div>
+            <div class="timer-display" id="syncTimerDisplay">00:00.0</div>
+            <div class="row" style="gap:12px;">
+              <button type="button" class="btn btn-primary btn-lg" onclick="startSyncedStopwatch()">▶ Старт</button>
+              <button type="button" class="btn btn-danger btn-lg" onclick="stopSyncedTimer()">⏸ Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
       return;
     }
 
-    if (["cup_jump", "back_draw"].includes(gid)) {
+    // Broken telephone on back — NO timer (rules + score only)
+    if (gid === "back_draw") {
+      box.innerHTML = "";
+      return;
+    }
+
+    if (gid === "cup_jump") {
       box.innerHTML = `<div class="card"><div class="timer-box"><div style="font-size:13px;color:var(--muted);">Общий таймер</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
       return;
     }
@@ -1292,9 +1347,26 @@
       return;
     }
 
+    // Find weight — single randomizer button up to 500 g
     if (gid === "find_weight") {
       const target = (roomData.findWeight || {}).target || "—";
-      box.innerHTML = `<div class="card"><div style="text-align:center;color:var(--muted);font-size:13px;">Цель раунда</div><div class="big-value">${target === "—" ? "—" : target + " г"}</div><div class="row" style="margin-bottom:14px;"><button type="button" class="btn btn-sm" onclick="genWeight(50, 250)">Лёгкий (50–250г)</button><button type="button" class="btn btn-sm btn-primary" onclick="genWeight(200, 700)">Средний (200–700г)</button><button type="button" class="btn btn-sm" onclick="genWeight(600, 1500)">Тяжёлый (600–1500г)</button></div><div class="timer-box"><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
+      box.innerHTML = `
+        <div class="card">
+          <div style="text-align:center;color:var(--muted);font-size:13px;">Цель раунда</div>
+          <div class="big-value">${target === "—" ? "—" : target + " г"}</div>
+          <div class="row" style="margin-bottom:14px;">
+            <button type="button" class="btn btn-primary" onclick="genWeight()">🎲 Загадать вес (до 500 г)</button>
+          </div>
+          <div class="timer-box">
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button>
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
       return;
     }
 
@@ -1309,14 +1381,43 @@
       return;
     }
 
+    // Sound Alias — random/next storyteller + restart button
     if (gid === "sound_alias") {
       const sa = roomData.soundAlias || {};
       const isMe = sa.speakerId === myId;
       const curWord = sa.currentWord || "—";
-      box.innerHTML = `<div class="card"><div class="timer-box"><div style="font-size:13px;color:var(--muted);">${sa.speakerName ? `Объясняет: <b style="color:#fff;">${escapeHtml(sa.speakerName)}</b>` : "Никто ещё не начал раунд"}</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div style="font-size:14px;margin-bottom:10px;">Угадано за раунд: <b style="color:var(--accent);">${sa.roundScore || 0}</b></div><div class="row">${!isMe ? `<button type="button" class="btn btn-primary" onclick="startAliasRound()">🎙 Я объясняю (60с)</button>` : `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Закончить</button>`}</div></div>${isMe ? `<div class="secret-word" style="font-size:22px;">${curWord}</div><div class="row"><button type="button" class="btn btn-danger" style="flex:1;" onclick="aliasNext(false)">Пропустить</button><button type="button" class="btn btn-success" style="flex:1;" onclick="aliasNext(true)">Угадали (+1)</button></div>` : `<p style="text-align:center;margin:0;">Слово видит только тот, кто сейчас объясняет звуками!</p>`}</div>`;
+      const speakerPlayer = getPlayers().find(p => p.id === sa.speakerId);
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            ${speakerPlayer ? `
+              <div style="margin-bottom:6px;">${avatarHtml(speakerPlayer.headId, speakerPlayer.bodyId, "avatar-md")}</div>
+              <div style="font-size:14px;color:var(--muted);">Объясняет: <b style="color:#fff;">${escapeHtml(speakerPlayer.name)}</b></div>
+            ` : `<div style="font-size:14px;color:var(--muted);">Раунд ещё не начат</div>`}
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div style="font-size:14px;margin-bottom:12px;">Угадано за раунд: <b style="color:var(--accent);">${sa.roundScore || 0}</b></div>
+            <div class="row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextAliasSpeaker()">🎲 Следующий игрок (60с)</button>
+              <button type="button" class="btn btn-sm" onclick="restartAliasRound()">🔄 Перезапустить раунд</button>
+              ${sa.speakerId ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">⏸ Стоп</button>` : ""}
+            </div>
+          </div>
+
+          ${isMe ? `
+            <div class="secret-word" style="font-size:22px;">${curWord}</div>
+            <div class="row">
+              <button type="button" class="btn btn-danger" style="flex:1;" onclick="aliasNext(false)">Пропустить</button>
+              <button type="button" class="btn btn-success" style="flex:1;" onclick="aliasNext(true)">Угадали (+1)</button>
+            </div>
+          ` : `
+            <p style="text-align:center;margin:0;">Слово видит только тот, кто сейчас объясняет звуками!</p>
+          `}
+        </div>
+      `;
       return;
     }
 
+    // Undercover — NO timer, auto-syncs to all players
     if (gid === "undercover") {
       const uc = roomData.undercover || {};
       const roles = uc.roles || {};
@@ -1324,27 +1425,94 @@
       const players = getPlayers();
       const eliminated = uc.eliminated || {};
 
-      box.innerHTML = `<div class="card"><div class="row" style="margin-bottom:12px;"><button type="button" class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button><button type="button" class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(120)">⏱ 2 мин</button></div>${myWord ? `<div style="text-align:center;font-size:13px;color:var(--muted);">Ваше секретное слово (никому не показывайте!):</div><div class="secret-word">${escapeHtml(myWord)}</div>` : `<p style="text-align:center;">Нажмите «Раздать слова», чтобы каждому пришло его личное слово.</p>`}<div class="timer-box" style="padding:10px;"><div class="timer-display" id="syncTimerDisplay" style="font-size:32px;margin:0;">00:00</div></div><h3 style="margin-top:8px;">Голосование / Выбывшие</h3>${players.map(p => {
-        const isOut = !!eliminated[p.id];
-        return `<div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}"><div class="player-info">${avatarHtml(p.headId, p.bodyId, "avatar-md")}<span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span></div><button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">${isOut ? 'Вернуть' : 'Выгнали'}</button></div>`;
-      }).join("")}</div>`;
+      box.innerHTML = `
+        <div class="card">
+          <div class="row" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button>
+            <button type="button" class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button>
+          </div>
+
+          ${myWord ? `
+            <div style="text-align:center;font-size:13px;color:var(--muted);">Ваше секретное слово (никому не показывайте!):</div>
+            <div class="secret-word">${escapeHtml(myWord)}</div>
+          ` : `<p style="text-align:center;">Нажмите «Раздать слова» — у каждого игрока автоматически появится его личное слово.</p>`}
+
+          <h3 style="margin-top:12px;">Голосование / Выбывшие</h3>
+          ${players.map(p => {
+            const isOut = !!eliminated[p.id];
+            return `
+              <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
+                <div class="player-info">
+                  ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
+                  <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span>
+                </div>
+                <button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
+                  ${isOut ? 'Вернуть' : 'Выгнали'}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
       return;
     }
 
+    // Codenames 18+ — random captains only see the color key, light cream cards
     if (gid === "codenames") {
       const cn = roomData.codenames || {};
       const board = cn.board || [];
       const redLeft = board.filter(c => c.team === "red" && !c.revealed).length;
       const blueLeft = board.filter(c => c.team === "blue" && !c.revealed).length;
+      const isRedCap = cn.redCaptainId === myId;
+      const isBlueCap = cn.blueCaptainId === myId;
+      const isCaptain = isRedCap || isBlueCap;
 
-      box.innerHTML = `<div class="card"><div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;"><div class="row"><span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">Красные: ${redLeft}</span><span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">Синие: ${blueLeft}</span></div><button type="button" class="btn btn-primary btn-sm" onclick="newCodenamesBoard()">🔄 Новое поле</button></div><div class="pill-tabs"><div class="pill-tab ${!cnIsCaptain ? 'active' : ''}" onclick="setCnRole(false)">Агент (без цветов)</div><div class="pill-tab ${cnIsCaptain ? 'active' : ''}" onclick="setCnRole(true)">Капитан (вижу ключ)</div></div>${board.length === 25 ? `<div class="cn-grid">${board.map((c, idx) => { let cls = "cn-cell"; if (c.revealed) cls += ` rev-${c.team}`; else if (cnIsCaptain) cls += ` cap-${c.team}`; return `<div class="${cls}" onclick="revealCnCell(${idx})">${c.word}</div>`; }).join("")}</div><p style="font-size:12px;text-align:center;margin:6px 0 0 0;">${cn.startTeam === 'red' ? 'Первыми ходят <b style="color:#fca5a5;">Красные</b> (9 слов)' : 'Первыми ходят <b style="color:#93c5fd;">Синие</b> (9 слов)'}</p>` : `<p style="text-align:center;padding:20px 0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов.</p>`}</div>`;
+      let roleBanner = "";
+      if (board.length === 25) {
+        if (isRedCap) roleBanner = `<div class="role-banner red">👑 Вы — Капитан КРАСНЫХ (видите ключ)</div>`;
+        else if (isBlueCap) roleBanner = `<div class="role-banner blue">👑 Вы — Капитан СИНИХ (видите ключ)</div>`;
+        else roleBanner = `<div class="role-banner agent">🕵️ Вы — Агент (смотрите на поле без цветов)</div>`;
+      }
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
+            <div class="row">
+              <span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">Красные: ${redLeft}</span>
+              <span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">Синие: ${blueLeft}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="newCodenamesBoard()">🔄 Новое поле</button>
+          </div>
+
+          ${roleBanner}
+
+          ${board.length === 25 ? `
+            <div class="cn-grid">
+              ${board.map((c, idx) => {
+                let cls = "cn-cell";
+                if (c.revealed) cls += ` rev-${c.team}`;
+                else if (isCaptain) cls += ` cap-${c.team}`;
+                return `<div class="${cls}" onclick="revealCnCell(${idx})">${c.word}</div>`;
+              }).join("")}
+            </div>
+            <p style="font-size:12px;text-align:center;margin:8px 0 0 0;">
+              ${cn.startTeam === 'red' ? 'Первыми ходят <b style="color:#fca5a5;">Красные</b> (9 слов)' : 'Первыми ходят <b style="color:#93c5fd;">Синие</b> (9 слов)'}
+            </p>
+          ` : `<p style="text-align:center;padding:20px 0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов и случайно назначить капитанов.</p>`}
+        </div>
+      `;
     }
   }
 
   // --- GAME ACTIONS ---
   window.setCorpseMode = (mode) => update(ref(db, `rooms/${roomCode}/corpse`), { mode });
   window.corpseStep = (step) => { update(ref(db, `rooms/${roomCode}/corpse`), { step }); startSyncedTimer(45); };
-  window.genWeight = (min, max) => { const val = Math.round((min + Math.random() * (max - min)) / 5) * 5; set(ref(db, `rooms/${roomCode}/findWeight`), { target: val }); };
+
+  window.genWeight = () => {
+    const val = Math.round((20 + Math.random() * 480) / 5) * 5;
+    set(ref(db, `rooms/${roomCode}/findWeight`), { target: val });
+  };
+
   window.calcHalf = () => {
     const a = parseFloat(document.getElementById("halfA").value);
     const b = parseFloat(document.getElementById("halfB").value);
@@ -1352,23 +1520,53 @@
     if (isNaN(a) || isNaN(b)) { out.textContent = "Разница: —"; return; }
     out.textContent = `Разница: ${Math.abs(a - b).toFixed(1).replace(/\.0$/, "")} г`;
   };
+
   window.genCandleTask = () => {
     const tasks = ["Задуть МАКСИМУМ свечей с одного выдоха","Задуть РОВНО 3 свечи","Задуть РОВНО 4 свечи","Задуть РОВНО 2 свечи","Оставить гореть ровно 1 свечу","Задуть свечи с расстояния вытянутой руки"];
     set(ref(db, `rooms/${roomCode}/candles`), { task: tasks[Math.floor(Math.random() * tasks.length)] });
   };
-  window.startAliasRound = () => {
+
+  window.nextAliasSpeaker = () => {
+    const players = getPlayers();
+    if (!players.length) return;
+    const prevIdx = Number.isInteger((roomData.soundAlias || {}).turnIdx) ? roomData.soundAlias.turnIdx : -1;
+    const nextIdx = (prevIdx + 1) % players.length;
+    const speaker = players[nextIdx];
     localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
     localAliasIndex = 0;
-    set(ref(db, `rooms/${roomCode}/soundAlias`), { speakerId: myId, speakerName: myName, currentWord: localAliasList[0], roundScore: 0 });
+    set(ref(db, `rooms/${roomCode}/soundAlias`), {
+      turnIdx: nextIdx,
+      speakerId: speaker.id,
+      speakerName: speaker.name,
+      currentWord: localAliasList[0],
+      roundScore: 0
+    });
     startSyncedTimer(60);
   };
+
+  window.restartAliasRound = () => {
+    const sa = roomData.soundAlias || {};
+    if (!sa.speakerId) { window.nextAliasSpeaker(); return; }
+    localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
+    localAliasIndex = 0;
+    update(ref(db, `rooms/${roomCode}/soundAlias`), {
+      currentWord: localAliasList[0],
+      roundScore: 0
+    });
+    startSyncedTimer(60);
+  };
+
   window.aliasNext = (guessed) => {
     if (!localAliasList.length) localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
     localAliasIndex = (localAliasIndex + 1) % localAliasList.length;
     const sa = roomData.soundAlias || {};
-    update(ref(db, `rooms/${roomCode}/soundAlias`), { currentWord: localAliasList[localAliasIndex], roundScore: (sa.roundScore || 0) + (guessed ? 1 : 0) });
-    if (guessed) changeScore("sound_alias", myId, 1);
+    update(ref(db, `rooms/${roomCode}/soundAlias`), {
+      currentWord: localAliasList[localAliasIndex],
+      roundScore: (sa.roundScore || 0) + (guessed ? 1 : 0)
+    });
+    if (guessed && sa.speakerId) changeScore("sound_alias", sa.speakerId, 1);
   };
+
   window.dealUndercover = () => {
     const players = getPlayers();
     if (players.length < 3) { alert("Нужно минимум 3 игрока в комнате!"); return; }
@@ -1377,20 +1575,36 @@
     const spyIdx = Math.floor(Math.random() * players.length);
     const roles = {};
     players.forEach((p, i) => { roles[p.id] = i === spyIdx ? spyWord : mainWord; });
-    set(ref(db, `rooms/${roomCode}/undercover`), { roles, eliminated: {}, dealtAt: Date.now() });
+    const now = Date.now();
+    lastSeenUcDealtAt = now;
+    set(ref(db, `rooms/${roomCode}/undercover`), { roles, eliminated: {}, dealtAt: now });
   };
+
   window.toggleEliminate = (pid) => {
     const cur = !!(((roomData.undercover || {}).eliminated || {})[pid]);
     set(ref(db, `rooms/${roomCode}/undercover/eliminated/${pid}`), cur ? null : true);
   };
-  window.setCnRole = (isCap) => { cnIsCaptain = isCap; renderGameInteractive(); };
+
   window.newCodenamesBoard = () => {
+    const players = getPlayers();
+    const shuffledPlayers = [...players].sort(() => Math.random() - 0.5);
+    const redCaptainId = shuffledPlayers[0] ? shuffledPlayers[0].id : null;
+    const blueCaptainId = shuffledPlayers[1] ? shuffledPlayers[1].id : redCaptainId;
+
     const words = [...CODENAMES_18_WORDS].sort(() => Math.random() - 0.5).slice(0, 25);
     const startTeam = Math.random() < 0.5 ? "red" : "blue";
     const otherTeam = startTeam === "red" ? "blue" : "red";
     const teams = [...Array(9).fill(startTeam), ...Array(8).fill(otherTeam), ...Array(7).fill("neutral"), "assassin"].sort(() => Math.random() - 0.5);
-    set(ref(db, `rooms/${roomCode}/codenames`), { board: words.map((word, i) => ({ word, team: teams[i], revealed: false })), startTeam, createdAt: Date.now() });
+
+    set(ref(db, `rooms/${roomCode}/codenames`), {
+      board: words.map((word, i) => ({ word, team: teams[i], revealed: false })),
+      startTeam,
+      redCaptainId,
+      blueCaptainId,
+      createdAt: Date.now()
+    });
   };
+
   window.revealCnCell = (idx) => {
     const c = ((roomData.codenames || {}).board || [])[idx];
     if (!c) return;
