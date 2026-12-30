@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Новогодняя вечеринка 2027</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #121a33;
+      --card: #182240;
+      --card-hover: #1e2a4d;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6ff;
+      --muted: #9eb0d6;
+      --accent: #f5b942;
+      --accent-dark: #c98f1d;
+      --red: #e05263;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --neutral: #64748b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b2750 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .status-dot.off {
+      background: var(--red);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px 0;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--card-hover);
+      border: 1px solid var(--border);
+      transition: transform 0.08s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f5b942, #d9911a);
+      color: #161103;
+      border: none;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      border: none;
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #05210f;
+      border: none;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      border: none;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-games {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-games {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .game-card:hover {
+      background: var(--card-hover);
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .game-title {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.15);
+      color: var(--accent);
+      width: fit-content;
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.18);
+      color: #8ab8ff;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin: 18px 0 8px 2px;
+      font-weight: 700;
+    }
+
+    details.rules {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    details.rules summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.rules summary::after {
+      content: "▾";
+    }
+
+    details.rules[open] summary::after {
+      content: "▴";
+    }
+
+    .rules-body {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #dbe4ff;
+      line-height: 1.5;
+    }
+
+    .rules-body ol, .rules-body ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+
+    .timer-box {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg-2);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-size: 46px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin: 6px 0 12px 0;
+      color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-2);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .score-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .score-val {
+      font-size: 20px;
+      font-weight: 800;
+      min-width: 34px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .big-value {
+      font-size: 42px;
+      font-weight: 900;
+      text-align: center;
+      color: var(--accent);
+      margin: 12px 0;
+    }
+
+    /* Codenames grid */
+    .cn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .cn-cell {
+      aspect-ratio: 1 / 0.82;
+      background: #222e54;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      word-break: break-word;
+      line-height: 1.1;
+      transition: transform 0.08s ease;
+    }
+
+    @media (max-width: 480px) {
+      .cn-cell {
+        font-size: 9.5px;
+        aspect-ratio: 1 / 0.95;
+      }
+    }
+
+    .cn-cell:active {
+      transform: scale(0.95);
+    }
+
+    .cn-cell.cap-red { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.22); }
+    .cn-cell.cap-blue { border: 2px solid #3b82f6; background: rgba(59, 130, 246, 0.22); }
+    .cn-cell.cap-neutral { border: 2px solid #94a3b8; background: rgba(148, 163, 184, 0.16); }
+    .cn-cell.cap-assassin { border: 2px solid #ffffff; background: #09090b; color: #f87171; }
+
+    .cn-cell.rev-red { background: #dc2626 !important; color: #fff; border-color: #fca5a5; }
+    .cn-cell.rev-blue { background: #2563eb !important; color: #fff; border-color: #93c5fd; }
+    .cn-cell.rev-neutral { background: #475569 !important; color: #e2e8f0; border-color: #cbd5e1; opacity: 0.72; }
+    .cn-cell.rev-assassin { background: #000 !important; color: #ef4444; border: 2px solid #ef4444; }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 16, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 60;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 12px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+
+    .secret-word {
+      font-size: 30px;
+      font-weight: 900;
+      text-align: center;
+      padding: 24px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245,185,66,0.16), rgba(59,130,246,0.16));
+      border: 1px dashed var(--accent);
+      margin: 12px 0;
+      color: #fff;
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-tab.active {
+      background: var(--accent);
+      color: #161103;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🎄 NY Party 2027</div>
+  <div class="status-pill" id="connPill">
+    <span class="status-dot off" id="connDot"></span>
+    <span id="connText">Подключение...</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- LOGIN / ROOM SCREEN -->
+  <div id="loginScreen">
+    <div class="card">
+      <h2>Добро пожаловать!</h2>
+      <p>Введите своё имя и один и тот же код комнаты, чтобы синхронизироваться со всеми телефонами.</p>
+      <label style="font-size:13px;color:var(--muted);font-weight:600;">Ваше имя</label>
+      <input type="text" id="inputName" placeholder="Например: Лера" maxlength="20" />
+      <label style="font-size:13px;color:var(--muted);font-weight:600;">Код комнаты</label>
+      <input type="text" id="inputRoom" value="2027" maxlength="12" />
+      <button class="btn btn-primary btn-block" onclick="joinRoom()">Войти в комнату</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" class="hidden">
+    <!-- VIEW: MENU -->
+    <div id="viewMenu">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">Игры вечера</h2>
+          <p style="margin:0;font-size:13px;">Комната: <b id="roomLabel" style="color:var(--accent);"></b> · Вы: <b id="meLabel"></b></p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="pickRandomGame()">🎲 Случайная</button>
+      </div>
+
+      <div id="gamesMenuContainer"></div>
+    </div>
+
+    <!-- VIEW: GAME DETAIL -->
+    <div id="viewGame" class="hidden">
+      <div class="row-between" style="margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="navigate('menu')">← Назад к играм</button>
+        <span class="badge" id="gameBadge"></span>
+      </div>
+
+      <h2 id="gameTitle"></h2>
+
+      <details class="rules" open>
+        <summary>📜 Правила (без ведущего)</summary>
+        <div class="rules-body" id="gameRules"></div>
+      </details>
+
+      <!-- Dynamic game interactive panel -->
+      <div id="gameInteractive"></div>
+
+      <!-- Per-game score panel -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h3 style="margin:0;">Счёт в этой игре</h3>
+          <button class="btn btn-sm" onclick="resetCurrentGameScores()">Сбросить</button>
+        </div>
+        <div id="gameScoreList"></div>
+      </div>
+    </div>
+
+    <!-- VIEW: SCOREBOARD -->
+    <div id="viewScores" class="hidden">
+      <h2>🏆 Общий зачёт вечера</h2>
+      <p>Автоматическая сумма баллов по всем играм комнаты в реальном времени.</p>
+      <div class="card" id="totalScoreList"></div>
+      <div class="card">
+        <h3>Игроки в комнате</h3>
+        <p style="font-size:13px;">Если кто-то случайно зашёл дважды, можно удалить лишнего игрока.</p>
+        <div id="playersManageList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom navigation -->
+<div class="bottom-nav hidden" id="bottomNav">
+  <button class="nav-btn active" id="navMenu" onclick="navigate('menu')">🎮<span>Игры</span></button>
+  <button class="nav-btn" id="navScores" onclick="navigate('scores')">🏆<span>Счёт</span></button>
+  <button class="nav-btn" onclick="logout()">🚪<span>Сменить имя</span></button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    set,
+    update,
+    onValue,
+    remove
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // Firebase config provided by user
+  const firebaseConfig = {
+    apiKey: "AIzaSyASvWfFojqBmhmyvfmtGUTFiPDZK3p6Kaw",
+    authDomain: "ny-party-2027-35939.firebaseapp.com",
+    databaseURL: "https://ny-party-2027-35939-default-rtdb.firebaseio.com",
+    projectId: "ny-party-2027-35939",
+    storageBucket: "ny-party-2027-35939.firebasestorage.app",
+    messagingSenderId: "66637558001",
+    appId: "1:66637558001:web:0ae02ae2fa4ed777f07950"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Connection indicator
+  const connDot = document.getElementById("connDot");
+  const connText = document.getElementById("connText");
+  onValue(ref(db, ".info/connected"), (snap) => {
+    if (snap.val() === true) {
+      connDot.classList.remove("off");
+      connText.textContent = "Онлайн";
+    } else {
+      connDot.classList.add("off");
+      connText.textContent = "Офлайн";
+    }
+  });
+
+  // --- DATA: GAMES ---
+  const GAMES = [
+    // Category 1
+    {
+      id: "cup_jump",
+      cat: "Вслепую и на движение",
+      icon: "🥤",
+      title: "Раздави стаканчик вслепую",
+      prop: "Повязка, стаканчики",
+      rules: `
+        <ol>
+          <li>Расставьте на полу 3–5 бумажных стаканчиков в ряд или вразброс.</li>
+          <li>Игрок <b>с открытыми глазами</b> пару секунд запоминает, где они стоят.</li>
+          <li>Надевает повязку и <b>без подсказок</b> делает 1–3 прыжка в попытке приземлиться на стаканчик и раздавить его.</li>
+          <li>За каждый раздавленный стаканчик начисляйте <b>+1 балл</b>.</li>
+        </ol>
+      `
+    },
+    {
+      id: "obstacle",
+      cat: "Вслепую и на движение",
+      icon: "🚧",
+      title: "Полоса препятствий вслепую",
+      prop: "Повязка, подушки/стулья",
+      rules: `
+        <ol>
+          <li>Постройте простую трассу из подушек, стульев и бутылок с водой.</li>
+          <li>Играете парами: один с завязанными глазами идёт по трассе, второй <b>ведёт его только голосом</b>.</li>
+          <li>Запустите общий секундомер ниже. За каждое задетое препятствие можно добавлять +5 секунд штрафа.</li>
+          <li>Пара с лучшим временем получает <b>+2 балла</b> (по +1 каждому).</li>
+        </ol>
+      `
+    },
+    {
+      id: "back_draw",
+      cat: "Вслепую и на движение",
+      icon: "✏️",
+      title: "Сломанный телефон на спине",
+      prop: "Бумага А4, малярный скотч, ручки",
+      rules: `
+        <ol>
+          <li>Приклейте лист А4 малярным скотчем на спину каждому игроку и встаньте в цепочку.</li>
+          <li>Первый рисует простой рисунок на спине второго (ручкой или фломастером).</li>
+          <li>Второй по ощущениям пытается повторить его на спине третьего — и так до конца цепочки.</li>
+          <li>Сравните первый и последний рисунки. Если похоже — всем по <b>+1 баллу</b> (или выбираете самый смешной).</li>
+        </ol>
+      `
+    },
+    {
+      id: "corpse",
+      cat: "Вслепую и на движение",
+      icon: "🎨",
+      title: "Изысканный труп (Рисунок по частям)",
+      prop: "Листы А4 (2 или 6 шт.), ручки",
+      rules: `
+        <p>Выберите один из двух режимов ниже:</p>
+        <ul>
+          <li><b>2 команды по 3:</b> каждый лист сгибается гармошкой на 3 части. Первый рисует голову и оставляет линии шеи за сгибом → сворачивает → второй рисует туловище → третий рисует ноги. Разворачиваете одновременно!</li>
+          <li><b>«Шесть уродов» (все сразу):</b> у каждого свой лист. Все одновременно рисуют голову → сворачивают и передают соседу слева → рисуют туловище → передают налево → рисуют ноги. В конце выставка из 6 персонажей!</li>
+        </ul>
+      `
+    },
+    // Category 2
+    {
+      id: "find_weight",
+      cat: "На точность, вес и ловкость",
+      icon: "⚖️",
+      title: "Найди предмет по весу",
+      prop: "Кухонные весы",
+      rules: `
+        <ol>
+          <li>Нажмите «Загадать вес» — у всех на телефонах появится одно и то же число в граммах.</li>
+          <li>Запустите таймер и разбегитесь по дому искать любой предмет, который, по-вашему, весит ровно столько.</li>
+          <li>Взвесьте находки. Чей предмет оказался ближе всего к загаданному числу — получает <b>+1 балл</b>.</li>
+        </ol>
+      `
+    },
+    {
+      id: "perfect_half",
+      cat: "На точность, вес и ловкость",
+      icon: "🥔",
+      title: "Идеальная половина",
+      prop: "Весы, нож, картошка/яблоко",
+      rules: `
+        <ol>
+          <li>Каждый берёт картофелину, яблоко или апельсин и пытается разрезать пополам <b>строго по весу</b> «на глаз».</li>
+          <li>Взвесьте обе половинки и введите цифры в калькулятор ниже — он сразу покажет разницу в граммах.</li>
+          <li>У кого разница минимальна — побеждает в раунде (<b>+1 балл</b>).</li>
+        </ol>
+      `
+    },
+    {
+      id: "candles",
+      cat: "На точность, вес и ловкость",
+      icon: "🕯️",
+      title: "Задуй свечи",
+      prop: "Свечи (5–10 шт.), зажигалка",
+      rules: `
+        <ol>
+          <li>Поставьте свечи в ряд и зажгите.</li>
+          <li>Нажмите «Сгенерировать задание» (например, задуть максимум или ровно 3 из 7) — или просто соревнуйтесь на максимум с одного выдоха.</li>
+          <li>Кто выполнил точнее всех — получает <b>+1 балл</b>.</li>
+        </ol>
+      `
+    },
+    {
+      id: "bottle_candy",
+      cat: "На точность, вес и ловкость",
+      icon: "🍾",
+      title: "Попади конфеткой в бутылку (вдвоём)",
+      prop: "Бутылка, лента, мармеладка/карандаш",
+      rules: `
+        <ol>
+          <li>Привяжите ленту к поясу двоих игроков так, чтобы грузик (мармеладка, карандаш или макаронина) висел ровно посередине между вами.</li>
+          <li>Без помощи рук, двигаясь синхронно, опустите грузик в горлышко бутылки на полу.</li>
+          <li>Засеките время на секундомере. Самая быстрая пара получает по <b>+1 баллу</b>.</li>
+        </ol>
+      `
+    },
+    // Category 3
+    {
+      id: "sound_alias",
+      cat: "Словесные и угадайки",
+      icon: "🔊",
+      title: "Звуковой Alias",
+      prop: "Только телефоны",
+      rules: `
+        <ol>
+          <li>Тот, кто объясняет, нажимает <b>«Я объясняю»</b> — только у него на экране появятся задания! У остальных будет виден только общий таймер.</li>
+          <li>Объяснять можно <b>ТОЛЬКО звуками</b> (без слов и без жестов!).</li>
+          <li>Угадали — жмите «Угадали (+1)», сложно — «Пропустить». Когда время выйдет, передайте ход следующему игроку.</li>
+        </ol>
+      `
+    },
+    {
+      id: "undercover",
+      cat: "Словесные и угадайки",
+      icon: "🕵️",
+      title: "Под прикрытием (Undercover)",
+      prop: "Только телефоны",
+      rules: `
+        <ol>
+          <li>Нажмите <b>«Раздать слова»</b>. Приложение отправит <b>всем личные слова</b>: у большинства оно одинаковое (напр., <i>Секрет</i>), а у 1 игрока — похожее (<i>Сплетня</i>). Никто не знает, какая у него роль!</li>
+          <li><b>Как обсуждать:</b> по кругу каждый говорит ровно <b>одно слово-ассоциацию</b> (или 2–3 слова) к своему слову. Нельзя говорить слишком прямо (шпион поймёт), и нельзя слишком туманно (свои выгонят).</li>
+          <li>После круга все голосуют, кто лишний, и отмечают его выбывшим.</li>
+          <li>Если выгнали шпиона — победили мирные (+1 каждому). Если шпион дожил до момента, когда осталось <b>2 игрока</b> — победил шпион (+3 балла)!</li>
+        </ol>
+      `
+    },
+    {
+      id: "codenames",
+      cat: "Словесные и угадайки",
+      icon: "🔥",
+      title: "Кодовые имена 18+ (Deep Undercover)",
+      prop: "Только телефоны",
+      rules: `
+        <ol>
+          <li>Разделитесь на 2 команды (<b>Красные</b> и <b>Синие</b>). В каждой — 1 <b>Капитан</b> и остальные <b>Агенты</b>.</li>
+          <li>Капитаны включают у себя режим <b>«Капитан»</b> (видят цвета карточек), Агенты остаются в режиме <b>«Агент»</b>.</li>
+          <li>Капитан даёт подсказку из <b>одного слова и цифры</b> (сколько слов на поле связано с подсказкой).</li>
+          <li>Команда совещается и нажимает на карточки — они открываются одновременно у всех! Попали в своё — играете дальше; в нейтральное — ход переходит; в чужое — помогаете соперникам; в <b>чёрное (Убийца)</b> — мгновенный проигрыш.</li>
+        </ol>
+      `
+    }
+  ];
+
+  // --- DATABASES ---
+  const SOUND_ALIAS_WORDS = [
+    "Скрипучая кровать у соседей сверху",
+    "Пытаешься открыть очень тугую банку с огурцами",
+    "Закончилась туалетная бумага, а ты уже сел",
+    "Утро первого января: попытка встать с дивана",
+    "Кошка собирается тошнить на ковёр в 3 ночи",
+    "Попал мизинцем ноги об угол тумбочки",
+    "Зарядка на телефоне постоянно отходит",
+    "Стиральная машина на максимальном отжиме",
+    "Зубная щётка (электрическая)",
+    "Шампанское открывается и заливает стол",
+    "Застрявшая молния на куртке",
+    "Комар летает прямо около уха в темноте",
+    "Пылесос засасывает носок",
+    "Кофемашина варит утренний эспрессо",
+    "Шепчешься с подругой на вечеринке",
+    "Новогодние куранты",
+    "Микроволновка греет еду и пищит",
+    "Лифт, который застрял",
+    "Дрель соседа в воскресенье утром",
+    "Прыжок в холодный бассейн",
+    "Будильник, который ты пытаешься выключить",
+    "Храп в плацкарте",
+    "Кто-то чихает, но не может чихнуть",
+    "Собака радостно пьёт воду из миски",
+    "Открытие банки чипсов",
+    "Шуршание подарочной упаковки",
+    "Жарящаяся яичница",
+    "Снегоуборщик под окном"
+  ];
+
+  const UNDERCOVER_PAIRS = [
+    // Selected by user
+    ["Секрет", "Сплетня"],
+    ["Поцелуй", "Объятия"],
+    ["Запой", "Похмелье"],
+    ["Караоке", "Концерт"],
+    ["Диета", "Голодание"],
+    ["Ночь", "Бессонница"],
+    // Additional similar short pairs
+    ["Флирт", "Комплимент"],
+    ["Массаж", "Спа"],
+    ["Коктейль", "Шот"],
+    ["Шампанское", "Просекко"],
+    ["Курорт", "Отпуск"],
+    ["Оливье", "Крабовый салат"],
+    ["Дед Мороз", "Санта-Клаус"],
+    ["Салют", "Фейерверк"],
+    ["Кофе", "Чай"],
+    ["Бассейн", "Ванна"],
+    ["Лыжи", "Сноуборд"],
+    ["Свеча", "Аромапалочка"],
+    ["Танцы", "Бал"],
+    ["Сон", "Дрёма"]
+  ];
+
+  const CODENAMES_18_WORDS = [
+    "ДУПЛО","ЗАПОЙ","ОГУРЕЦ","СТВОЛ","КРЕМ","ПАЛКА","ДЫРКА","СМАЗКА","УЗЕЛ","БАНАН",
+    "ХВОСТ","КОНЕЦ","ШАРЫ","ЩЕЛЬ","ГЛУБИНА","ОРЕХ","ПОРОК","БУЛОЧКА","ШПАГАТ","ЯЗЫК",
+    "СВЕЧА","БРЕВНО","ВОСК","ДРОЖЬ","СТРАСТЬ","ТРУБА","ШЛАНГ","ПЕЧЬ","КОРОНА","МОКРЫЙ",
+    "ТВЁРДЫЙ","СКОЛЬЗКИЙ","ГУБЫ","БЕДРО","ПЛЁТКА","КОЖА","МАСЛО","СЛИВКИ","ПЕРСИК","ВАЛИК",
+    "КОРЕНЬ","ШТЫРЬ","КАПЛЯ","ПРИКУС","ПЕНКА","УЗДЕЧКА","БАССЕЙН","НОЧЬ","ПАНЦИРЬ","УЖИН",
+    "ЛИФТ","ШЕСТОЙ","САНТА","ОЛИВЬЕ","ПРОБКА","БУТЫЛКА","КОРПОРАТИВ","ШУБА","ШОРТЫ","СТОЛ",
+    "ДИВАН","МАССАЖ","БАРМЕН","ТАКСИ","ЗАМОК","КЛЮЧ","ДЫМ","ОГОНЬ","ПОСТЕЛЬ","СОСЕД",
+    "РЕМЕНЬ","ГАЛСТУК","ЧУЛОК","МАСКА","ПОВОДОК","СВИСТОК","ИГЛА","ШИП","КНУТ","ШРАМ",
+    "ГРЯЗЬ","ШОКОЛАД","МЁД","ВИШНЯ","ПЛОД","СЕМЯ","ТРАВКА","ГОРОХ","СТРУЧОК","ГРИБ",
+    "КАБАН","БЫК","ЖЕРЕБЕЦ","КИСКА","КРОЛИК","ЖАЛО","РОГ","ПЕРЬЯ","ШКУРА","КЛЫК",
+    "ГОРЛО","ШЕЯ","СПИНА","ПЯТКА","ПАЛЕЦ","КУЛАК","ЛАДОНЬ","НОГОТЬ","УКУС","СИНЯК",
+    "ПОТ","СЛЁЗЫ","ГОЛОС","СТОП","КРИК","ШЁПОТ","ТУМАН","ЖАР","ЛЁД","СНЕГ",
+    "ШАМПАНСКОЕ","РОМ","ВОДКА","ТОНИК","ЛАЙМ","ПЕРЕЦ","СОЛЬ","САХАР","ЖЕЛЕ","СИРОП",
+    "ТАБЛЕТКА","ШПРИЦ","УКОЛ","ХАЛАТ","МЕДСЕСТРА","ДОКТОР","КАМЕРА","ШТАТИВ","ФОКУС","СЪЁМКА",
+    "СЕКРЕТ","ДОЛГ","ШТРАФ","ВЗЯТКА","ОБМАН","ИЗМЕНА","РАЗВОД","СВАДЬБА","КОЛЬЦО","БУКЕТ"
+  ];
+
+  // --- STATE ---
+  let myId = localStorage.getItem("nyp_id") || ("u_" + Math.random().toString(36).slice(2, 9));
+  localStorage.setItem("nyp_id", myId);
+  let myName = localStorage.getItem("nyp_name") || "";
+  let roomCode = localStorage.getItem("nyp_room") || "2027";
+  let currentView = "menu";
+  let currentGameId = null;
+  let roomData = {};
+  let roomUnsub = null;
+  let timerInterval = null;
+  let cnIsCaptain = false;
+  let localAliasIndex = 0;
+  let localAliasList = [];
+
+  // Fill saved inputs
+  document.getElementById("inputName").value = myName;
+  document.getElementById("inputRoom").value = roomCode;
+
+  if (myName && roomCode) {
+    // Auto-join if returning
+    joinRoom(true);
+  }
+
+  window.joinRoom = function(silent = false) {
+    const n = document.getElementById("inputName").value.trim();
+    const r = document.getElementById("inputRoom").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!n || !r) {
+      if (!silent) alert("Введите имя и код комнаты");
+      return;
+    }
+    myName = n;
+    roomCode = r;
+    localStorage.setItem("nyp_name", myName);
+    localStorage.setItem("nyp_room", roomCode);
+
+    // Register player
+    update(ref(db, `rooms/${roomCode}/players/${myId}`), {
+      name: myName,
+      joinedAt: Date.now()
+    });
+
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("appScreen").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.remove("hidden");
+    document.getElementById("roomLabel").textContent = roomCode;
+    document.getElementById("meLabel").textContent = myName;
+
+    if (roomUnsub) roomUnsub();
+    roomUnsub = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
+      roomData = snap.val() || {};
+      renderCurrentView();
+    });
+
+    renderMenu();
+    navigate("menu");
+  };
+
+  window.logout = function() {
+    if (roomUnsub) roomUnsub();
+    localStorage.removeItem("nyp_name");
+    document.getElementById("appScreen").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  };
+
+  window.navigate = function(view, gameId = null) {
+    currentView = view;
+    if (gameId) currentGameId = gameId;
+
+    document.getElementById("viewMenu").classList.toggle("hidden", view !== "menu");
+    document.getElementById("viewGame").classList.toggle("hidden", view !== "game");
+    document.getElementById("viewScores").classList.toggle("hidden", view !== "scores");
+
+    document.getElementById("navMenu").classList.toggle("active", view === "menu" || view === "game");
+    document.getElementById("navScores").classList.toggle("active", view === "scores");
+
+    if (view === "game") {
+      cnIsCaptain = false;
+      renderGameShell();
+    }
+    renderCurrentView();
+    window.scrollTo(0, 0);
+  };
+
+  window.pickRandomGame = function() {
+    const g = GAMES[Math.floor(Math.random() * GAMES.length)];
+    navigate("game", g.id);
+  };
+
+  function renderMenu() {
+    const container = document.getElementById("gamesMenuContainer");
+    const cats = [...new Set(GAMES.map(g => g.cat))];
+    container.innerHTML = cats.map(cat => `
+      <div class="section-title">${cat}</div>
+      <div class="grid-games">
+        ${GAMES.filter(g => g.cat === cat).map(g => `
+          <div class="game-card" onclick="navigate('game','${g.id}')">
+            <div class="game-title">${g.icon} ${g.title}</div>
+            <span class="badge ${g.prop === 'Только телефоны' ? 'badge-blue' : ''}">${g.prop}</span>
+          </div>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function renderGameShell() {
+    const g = GAMES.find(x => x.id === currentGameId);
+    if (!g) return;
+    document.getElementById("gameTitle").textContent = `${g.icon} ${g.title}`;
+    document.getElementById("gameBadge").textContent = g.prop;
+    document.getElementById("gameRules").innerHTML = g.rules;
+  }
+
+  function renderCurrentView() {
+    if (currentView === "scores") renderTotalScores();
+    if (currentView === "game" && currentGameId) {
+      renderGameScores();
+      renderGameInteractive();
+    }
+  }
+
+  // --- SCORES ---
+  function getPlayers() {
+    const p = roomData.players || {};
+    return Object.entries(p).map(([id, data]) => ({ id, name: data.name || "Игрок" }));
+  }
+
+  window.changeScore = function(gameId, playerId, delta) {
+    const cur = (((roomData.scores || {})[gameId] || {})[playerId]) || 0;
+    set(ref(db, `rooms/${roomCode}/scores/${gameId}/${playerId}`), cur + delta);
+  };
+
+  window.resetCurrentGameScores = function() {
+    if (!confirm("Сбросить счёт только в этой игре?")) return;
+    remove(ref(db, `rooms/${roomCode}/scores/${currentGameId}`));
+  };
+
+  window.removePlayer = function(playerId) {
+    if (!confirm("Удалить этого игрока из комнаты?")) return;
+    remove(ref(db, `rooms/${roomCode}/players/${playerId}`));
+  };
+
+  function renderGameScores() {
+    const list = document.getElementById("gameScoreList");
+    const players = getPlayers();
+    const gScores = (roomData.scores || {})[currentGameId] || {};
+    list.innerHTML = players.map(p => `
+      <div class="score-row">
+        <span class="score-name">${p.name}</span>
+        <div class="row">
+          <button class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
+          <span class="score-val">${gScores[p.id] || 0}</span>
+          <button class="btn btn-sm btn-primary" onclick="changeScore('${currentGameId}','${p.id}',1)">+1</button>
+        </div>
+      </div>
+    `).join("") || `<p>Пока никого нет</p>`;
+  }
+
+  function renderTotalScores() {
+    const players = getPlayers();
+    const allScores = roomData.scores || {};
+    const totals = players.map(p => {
+      let sum = 0;
+      for (const gid of Object.keys(allScores)) {
+        sum += (allScores[gid][p.id] || 0);
+      }
+      return { ...p, sum };
+    }).sort((a, b) => b.sum - a.sum);
+
+    const maxSum = totals.length ? totals[0].sum : 0;
+    document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => `
+      <div class="score-row">
+        <span class="score-name">${(p.sum > 0 && p.sum === maxSum) ? "👑 " : `${idx + 1}. `}${p.name}</span>
+        <span class="score-val">${p.sum}</span>
+      </div>
+    `).join("") || `<p>Нет данных</p>`;
+
+    document.getElementById("playersManageList").innerHTML = players.map(p => `
+      <div class="score-row">
+        <span class="score-name">${p.name} ${p.id === myId ? "(вы)" : ""}</span>
+        <button class="btn btn-sm btn-danger" onclick="removePlayer('${p.id}')">Удалить</button>
+      </div>
+    `).join("");
+  }
+
+  // --- SYNC TIMER HELPERS ---
+  function startSyncedTimer(seconds, label = "") {
+    set(ref(db, `rooms/${roomCode}/timer`), {
+      mode: "countdown",
+      duration: seconds,
+      endAt: Date.now() + seconds * 1000,
+      running: true,
+      label
+    });
+  }
+
+  function startSyncedStopwatch() {
+    set(ref(db, `rooms/${roomCode}/timer`), {
+      mode: "stopwatch",
+      startAt: Date.now(),
+      running: true,
+      elapsed: 0
+    });
+  }
+
+  function stopSyncedTimer() {
+    const t = roomData.timer || {};
+    if (!t.running) return;
+    if (t.mode === "stopwatch") {
+      set(ref(db, `rooms/${roomCode}/timer`), {
+        ...t,
+        running: false,
+        elapsed: Date.now() - (t.startAt || Date.now())
+      });
+    } else {
+      set(ref(db, `rooms/${roomCode}/timer`), {
+        ...t,
+        running: false,
+        remaining: Math.max(0, (t.endAt || Date.now()) - Date.now())
+      });
+    }
+  }
+
+  function formatMs(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  }
+
+  function formatStopwatch(ms) {
+    const tenths = Math.floor((ms % 1000) / 100);
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${tenths}`;
+  }
+
+  // Global tick to update displayed timer smoothly without re-rendering whole DOM
+  setInterval(() => {
+    const el = document.getElementById("syncTimerDisplay");
+    if (!el) return;
+    const t = roomData.timer;
+    if (!t) {
+      el.textContent = "00:00";
+      return;
+    }
+    if (t.mode === "stopwatch") {
+      const ms = t.running ? (Date.now() - (t.startAt || Date.now())) : (t.elapsed || 0);
+      el.textContent = formatStopwatch(ms);
+    } else {
+      const ms = t.running ? Math.max(0, (t.endAt || Date.now()) - Date.now()) : (t.remaining || 0);
+      el.textContent = formatMs(ms);
+      if (t.running && ms === 0) {
+        el.style.color = "#e05263";
+      } else {
+        el.style.color = "var(--accent)";
+      }
+    }
+  }, 100);
+
+  window.startSyncedTimer = startSyncedTimer;
+  window.startSyncedStopwatch = startSyncedStopwatch;
+  window.stopSyncedTimer = stopSyncedTimer;
+
+  // --- INTERACTIVE PANELS PER GAME ---
+  function renderGameInteractive() {
+    const box = document.getElementById("gameInteractive");
+    const gid = currentGameId;
+
+    // 1. Games with simple stopwatch
+    if (["obstacle", "bottle_candy"].includes(gid)) {
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">Общий секундомер</div>
+            <div class="timer-display" id="syncTimerDisplay">00:00.0</div>
+            <div class="row">
+              <button class="btn btn-primary" onclick="startSyncedStopwatch()">▶ Старт</button>
+              <button class="btn btn-danger" onclick="stopSyncedTimer()">⏸ Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 2. Games with countdown timer
+    if (["cup_jump", "back_draw"].includes(gid)) {
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">Общий таймер</div>
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button>
+              <button class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button>
+              <button class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 3. Exquisite corpse
+    if (gid === "corpse") {
+      const mode = ((roomData.corpse || {}).mode) || "six";
+      const step = ((roomData.corpse || {}).step) || 1;
+      const stepText = step === 1 ? "Рисуем ГОЛОВУ (верх)" : step === 2 ? "Рисуем ТУЛОВИЩЕ (середина)" : "Рисуем НОГИ (низ)";
+      box.innerHTML = `
+        <div class="card">
+          <div class="pill-tabs">
+            <div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div>
+            <div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div>
+          </div>
+          <div style="text-align:center;font-size:18px;font-weight:800;margin:8px 0;color:var(--accent);">${stepText}</div>
+          <div class="timer-box">
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" onclick="corpseStep(1)">1. Голова (45с)</button>
+              <button class="btn btn-primary btn-sm" onclick="corpseStep(2)">2. Туловище (45с)</button>
+              <button class="btn btn-primary btn-sm" onclick="corpseStep(3)">3. Ноги (45с)</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 4. Find weight
+    if (gid === "find_weight") {
+      const target = (roomData.findWeight || {}).target || "—";
+      box.innerHTML = `
+        <div class="card">
+          <div style="text-align:center;color:var(--muted);font-size:13px;">Цель раунда</div>
+          <div class="big-value">${target === "—" ? "—" : target + " г"}</div>
+          <div class="row" style="margin-bottom:14px;">
+            <button class="btn btn-sm" onclick="genWeight(50, 250)">Лёгкий (50–250г)</button>
+            <button class="btn btn-sm btn-primary" onclick="genWeight(200, 700)">Средний (200–700г)</button>
+            <button class="btn btn-sm" onclick="genWeight(600, 1500)">Тяжёлый (600–1500г)</button>
+          </div>
+          <div class="timer-box">
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button>
+              <button class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 5. Perfect half calculator
+    if (gid === "perfect_half") {
+      box.innerHTML = `
+        <div class="card">
+          <h3>Калькулятор разницы</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" id="halfA" placeholder="1-я половинка (г)" oninput="calcHalf()" />
+            <input type="number" id="halfB" placeholder="2-я половинка (г)" oninput="calcHalf()" />
+          </div>
+          <div id="halfResult" style="text-align:center;font-size:22px;font-weight:800;color:var(--accent);">Разница: —</div>
+        </div>
+      `;
+      return;
+    }
+
+    // 6. Candles
+    if (gid === "candles") {
+      const task = (roomData.candles || {}).task || "Нажми кнопку ниже";
+      box.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div style="font-size:13px;color:var(--muted);">Задание</div>
+          <div style="font-size:22px;font-weight:800;margin:12px 0;color:var(--accent);">${task}</div>
+          <button class="btn btn-primary" onclick="genCandleTask()">🎲 Сгенерировать задание</button>
+        </div>
+      `;
+      return;
+    }
+
+    // 7. Sound Alias
+    if (gid === "sound_alias") {
+      const sa = roomData.soundAlias || {};
+      const isMe = sa.speakerId === myId;
+      const curWord = sa.currentWord || "—";
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">
+              ${sa.speakerName ? `Объясняет: <b style="color:#fff;">${sa.speakerName}</b>` : "Никто ещё не начал раунд"}
+            </div>
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div style="font-size:14px;margin-bottom:10px;">Угадано за раунд: <b style="color:var(--accent);">${sa.roundScore || 0}</b></div>
+            <div class="row">
+              ${!isMe ? `<button class="btn btn-primary" onclick="startAliasRound()">🎙 Я объясняю (60с)</button>` : `<button class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Закончить</button>`}
+            </div>
+          </div>
+
+          ${isMe ? `
+            <div class="secret-word" style="font-size:22px;">${curWord}</div>
+            <div class="row">
+              <button class="btn btn-danger" style="flex:1;" onclick="aliasNext(false)">Пропустить</button>
+              <button class="btn btn-success" style="flex:1;" onclick="aliasNext(true)">Угадали (+1)</button>
+            </div>
+          ` : `
+            <p style="text-align:center;margin:0;">Слово видит только тот, кто сейчас объясняет звуками!</p>
+          `}
+        </div>
+      `;
+      return;
+    }
+
+    // 8. Undercover
+    if (gid === "undercover") {
+      const uc = roomData.undercover || {};
+      const roles = uc.roles || {};
+      const myWord = roles[myId];
+      const players = getPlayers();
+      const eliminated = uc.eliminated || {};
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="row" style="margin-bottom:12px;">
+            <button class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button>
+            <button class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button>
+            <button class="btn btn-sm" onclick="startSyncedTimer(120)">⏱ 2 мин</button>
+          </div>
+
+          ${myWord ? `
+            <div style="text-align:center;font-size:13px;color:var(--muted);">Ваше секретное слово (никому не показывайте!):</div>
+            <div class="secret-word">${myWord}</div>
+          ` : `<p style="text-align:center;">Нажмите «Раздать слова», чтобы каждому пришло его личное слово.</p>`}
+
+          <div class="timer-box" style="padding:10px;">
+            <div class="timer-display" id="syncTimerDisplay" style="font-size:32px;margin:0;">00:00</div>
+          </div>
+
+          <h3 style="margin-top:8px;">Голосование / Выбывшие</h3>
+          ${players.map(p => {
+            const isOut = !!eliminated[p.id];
+            return `
+              <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
+                <span class="score-name">${isOut ? '❌ ' : ''}${p.name} ${isOut && roles[p.id] ? `(${roles[p.id]})` : ''}</span>
+                <button class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
+                  ${isOut ? 'Вернуть' : 'Выгнали'}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return;
+    }
+
+    // 9. Codenames 18+
+    if (gid === "codenames") {
+      const cn = roomData.codenames || {};
+      const board = cn.board || [];
+      const redLeft = board.filter(c => c.team === "red" && !c.revealed).length;
+      const blueLeft = board.filter(c => c.team === "blue" && !c.revealed).length;
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
+            <div class="row">
+              <span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">Красные: ${redLeft}</span>
+              <span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">Синие: ${blueLeft}</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="newCodenamesBoard()">🔄 Новое поле</button>
+          </div>
+
+          <div class="pill-tabs">
+            <div class="pill-tab ${!cnIsCaptain ? 'active' : ''}" onclick="setCnRole(false)">Агент (без цветов)</div>
+            <div class="pill-tab ${cnIsCaptain ? 'active' : ''}" onclick="setCnRole(true)">Капитан (вижу ключ)</div>
+          </div>
+
+          ${board.length === 25 ? `
+            <div class="cn-grid">
+              ${board.map((c, idx) => {
+                let cls = "cn-cell";
+                if (c.revealed) {
+                  cls += ` rev-${c.team}`;
+                } else if (cnIsCaptain) {
+                  cls += ` cap-${c.team}`;
+                }
+                return `<div class="${cls}" onclick="revealCnCell(${idx})">${c.word}</div>`;
+              }).join("")}
+            </div>
+            <p style="font-size:12px;text-align:center;margin:6px 0 0 0;">
+              ${cn.startTeam === 'red' ? 'Первыми ходят <b style="color:#fca5a5;">Красные</b> (9 слов)' : 'Первыми ходят <b style="color:#93c5fd;">Синие</b> (9 слов)'}
+            </p>
+          ` : `
+            <p style="text-align:center;padding:20px 0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов.</p>
+          `}
+        </div>
+      `;
+    }
+  }
+
+  // --- GAME ACTIONS ---
+  window.setCorpseMode = (mode) => update(ref(db, `rooms/${roomCode}/corpse`), { mode });
+  window.corpseStep = (step) => {
+    update(ref(db, `rooms/${roomCode}/corpse`), { step });
+    startSyncedTimer(45);
+  };
+
+  window.genWeight = (min, max) => {
+    const val = Math.round((min + Math.random() * (max - min)) / 5) * 5;
+    set(ref(db, `rooms/${roomCode}/findWeight`), { target: val });
+  };
+
+  window.calcHalf = () => {
+    const a = parseFloat(document.getElementById("halfA").value);
+    const b = parseFloat(document.getElementById("halfB").value);
+    const out = document.getElementById("halfResult");
+    if (isNaN(a) || isNaN(b)) {
+      out.textContent = "Разница: —";
+      return;
+    }
+    const diff = Math.abs(a - b).toFixed(1).replace(/\.0$/, "");
+    out.textContent = `Разница: ${diff} г`;
+  };
+
+  window.genCandleTask = () => {
+    const tasks = [
+      "Задуть МАКСИМУМ свечей с одного выдоха",
+      "Задуть РОВНО 3 свечи",
+      "Задуть РОВНО 4 свечи",
+      "Задуть РОВНО 2 свечи",
+      "Оставить гореть ровно 1 свечу",
+      "Задуть свечи с расстояния вытянутой руки"
+    ];
+    const t = tasks[Math.floor(Math.random() * tasks.length)];
+    set(ref(db, `rooms/${roomCode}/candles`), { task: t });
+  };
+
+  window.startAliasRound = () => {
+    localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
+    localAliasIndex = 0;
+    set(ref(db, `rooms/${roomCode}/soundAlias`), {
+      speakerId: myId,
+      speakerName: myName,
+      currentWord: localAliasList[0],
+      roundScore: 0
+    });
+    startSyncedTimer(60);
+  };
+
+  window.aliasNext = (guessed) => {
+    if (!localAliasList.length) localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
+    localAliasIndex = (localAliasIndex + 1) % localAliasList.length;
+    const sa = roomData.soundAlias || {};
+    const newScore = (sa.roundScore || 0) + (guessed ? 1 : 0);
+    update(ref(db, `rooms/${roomCode}/soundAlias`), {
+      currentWord: localAliasList[localAliasIndex],
+      roundScore: newScore
+    });
+    if (guessed) changeScore("sound_alias", myId, 1);
+  };
+
+  window.dealUndercover = () => {
+    const players = getPlayers();
+    if (players.length < 3) {
+      alert("Нужно минимум 3 игрока в комнате!");
+      return;
+    }
+    const pair = UNDERCOVER_PAIRS[Math.floor(Math.random() * UNDERCOVER_PAIRS.length)];
+    const [mainWord, spyWord] = Math.random() < 0.5 ? pair : [pair[1], pair[0]];
+    const spyIdx = Math.floor(Math.random() * players.length);
+    const roles = {};
+    players.forEach((p, i) => {
+      roles[p.id] = i === spyIdx ? spyWord : mainWord;
+    });
+    set(ref(db, `rooms/${roomCode}/undercover`), {
+      roles,
+      eliminated: {},
+      dealtAt: Date.now()
+    });
+  };
+
+  window.toggleEliminate = (pid) => {
+    const cur = !!(((roomData.undercover || {}).eliminated || {})[pid]);
+    set(ref(db, `rooms/${roomCode}/undercover/eliminated/${pid}`), cur ? null : true);
+  };
+
+  window.setCnRole = (isCap) => {
+    cnIsCaptain = isCap;
+    renderGameInteractive();
+  };
+
+  window.newCodenamesBoard = () => {
+    const words = [...CODENAMES_18_WORDS].sort(() => Math.random() - 0.5).slice(0, 25);
+    const startTeam = Math.random() < 0.5 ? "red" : "blue";
+    const otherTeam = startTeam === "red" ? "blue" : "red";
+    const teams = [
+      ...Array(9).fill(startTeam),
+      ...Array(8).fill(otherTeam),
+      ...Array(7).fill("neutral"),
+      "assassin"
+    ].sort(() => Math.random() - 0.5);
+    const board = words.map((word, i) => ({ word, team: teams[i], revealed: false }));
+    set(ref(db, `rooms/${roomCode}/codenames`), {
+      board,
+      startTeam,
+      createdAt: Date.now()
+    });
+  };
+
+  window.revealCnCell = (idx) => {
+    const cn = roomData.codenames || {};
+    const c = (cn.board || [])[idx];
+    if (!c) return;
+    set(ref(db, `rooms/${roomCode}/codenames/board/${idx}/revealed`), !c.revealed);
+  };
+</script>
+</body>
+</html>
