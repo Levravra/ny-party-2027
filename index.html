@@ -909,4 +909,715 @@
     "Зубная щётка (электрическая)",
     "Шампанское открывается и заливает стол",
     "Застрявшая молния на куртке",
-    "
+    "Комар летает прямо около уха в темноте",
+    "Пылесос засасывает носок",
+    "Кофемашина варит утренний эспрессо",
+    "Шепчешься с подругой на вечеринке",
+    "Новогодние куранты",
+    "Микроволновка греет еду и пищит",
+    "Лифт, который застрял",
+    "Дрель соседа в воскресенье утром",
+    "Прыжок в холодный бассейн",
+    "Будильник, который ты пытаешься выключить",
+    "Храп в плацкарте",
+    "Кто-то чихает, но не может чихнуть",
+    "Собака радостно пьёт воду из миски",
+    "Открытие банки чипсов",
+    "Шуршание подарочной упаковки",
+    "Жарящаяся яичница",
+    "Снегоуборщик под окном"
+  ];
+
+  const UNDERCOVER_PAIRS = [
+    ["Секрет", "Сплетня"],
+    ["Поцелуй", "Объятия"],
+    ["Запой", "Похмелье"],
+    ["Караоке", "Концерт"],
+    ["Диета", "Голодание"],
+    ["Ночь", "Бессонница"],
+    ["Флирт", "Комплимент"],
+    ["Массаж", "Спа"],
+    ["Коктейль", "Шот"],
+    ["Шампанское", "Просекко"],
+    ["Курорт", "Отпуск"],
+    ["Оливье", "Крабовый салат"],
+    ["Дед Мороз", "Санта-Клаус"],
+    ["Салют", "Фейерверк"],
+    ["Кофе", "Чай"],
+    ["Бассейн", "Ванна"],
+    ["Лыжи", "Сноуборд"],
+    ["Свеча", "Аромапалочка"],
+    ["Танцы", "Бал"],
+    ["Сон", "Дрёма"]
+  ];
+
+  const CODENAMES_18_WORDS = [
+    "ДУПЛО","ЗАПОЙ","ОГУРЕЦ","СТВОЛ","КРЕМ","ПАЛКА","ДЫРКА","СМАЗКА","УЗЕЛ","БАНАН",
+    "ХВОСТ","КОНЕЦ","ШАРЫ","ЩЕЛЬ","ГЛУБИНА","ОРЕХ","ПОРОК","БУЛОЧКА","ШПАГАТ","ЯЗЫК",
+    "СВЕЧА","БРЕВНО","ВОСК","ДРОЖЬ","СТРАСТЬ","ТРУБА","ШЛАНГ","ПЕЧЬ","КОРОНА","МОКРЫЙ",
+    "ТВЁРДЫЙ","СКОЛЬЗКИЙ","ГУБЫ","БЕДРО","ПЛЁТКА","КОЖА","МАСЛО","СЛИВКИ","ПЕРСИК","ВАЛИК",
+    "КОРЕНЬ","ШТЫРЬ","КАПЛЯ","ПРИКУС","ПЕНКА","УЗДЕЧКА","БАССЕЙН","НОЧЬ","ПАНЦИРЬ","УЖИН",
+    "ЛИФТ","ШЕСТОЙ","САНТА","ОЛИВЬЕ","ПРОБКА","БУТЫЛКА","КОРПОРАТИВ","ШУБА","ШОРТЫ","СТОЛ",
+    "ДИВАН","МАССАЖ","БАРМЕН","ТАКСИ","ЗАМОК","КЛЮЧ","ДЫМ","ОГОНЬ","ПОСТЕЛЬ","СОСЕД",
+    "РЕМЕНЬ","ГАЛСТУК","ЧУЛОК","МАСКА","ПОВОДОК","СВИСТОК","ИГЛА","ШИП","КНУТ","ШРАМ",
+    "ГРЯЗЬ","ШОКОЛАД","МЁД","ВИШНЯ","ПЛОД","СЕМЯ","ТРАВКА","ГОРОХ","СТРУЧОК","ГРИБ",
+    "КАБАН","БЫК","ЖЕРЕБЕЦ","КИСКА","КРОЛИК","ЖАЛО","РОГ","ПЕРЬЯ","ШКУРА","КЛЫК",
+    "ГОРЛО","ШЕЯ","СПИНА","ПЯТКА","ПАЛЕЦ","КУЛАК","ЛАДОНЬ","НОГОТЬ","УКУС","СИНЯК",
+    "ПОТ","СЛЁЗЫ","ГОЛОС","СТОП","КРИК","ШЁПОТ","ТУМАН","ЖАР","ЛЁД","СНЕГ",
+    "ШАМПАНСКОЕ","РОМ","ВОДКА","ТОНИК","ЛАЙМ","ПЕРЕЦ","СОЛЬ","САХАР","ЖЕЛЕ","СИРОП",
+    "ТАБЛЕТКА","ШПРИЦ","УКОЛ","ХАЛАТ","МЕДСЕСТРА","ДОКТОР","КАМЕРА","ШТАТИВ","ФОКУС","СЪЁМКА",
+    "СЕКРЕТ","ДОЛГ","ШТРАФ","ВЗЯТКА","ОБМАН","ИЗМЕНА","РАЗВОД","СВАДЬБА","КОЛЬЦО","БУКЕТ"
+  ];
+
+  // --- STATE ---
+  let myId = localStorage.getItem("nyp_id") || ("u_" + Math.random().toString(36).slice(2, 9));
+  localStorage.setItem("nyp_id", myId);
+  let myName = localStorage.getItem("nyp_name") || "";
+  let roomCode = localStorage.getItem("nyp_room") || "2027";
+  let currentView = "menu";
+  let currentGameId = null;
+  let roomData = {};
+  let roomUnsub = null;
+  let cnIsCaptain = false;
+  let localAliasIndex = 0;
+  let localAliasList = [];
+
+  document.getElementById("inputName").value = myName;
+  document.getElementById("inputRoom").value = roomCode;
+
+  function joinRoom(silent = false) {
+    const n = document.getElementById("inputName").value.trim();
+    const r = document.getElementById("inputRoom").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!n || !r) {
+      if (!silent) alert("Введите имя и код комнаты");
+      return;
+    }
+    myName = n;
+    roomCode = r;
+    localStorage.setItem("nyp_name", myName);
+    localStorage.setItem("nyp_room", roomCode);
+
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("appScreen").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.remove("hidden");
+    document.getElementById("roomLabel").textContent = roomCode;
+    document.getElementById("meLabel").textContent = myName;
+
+    update(ref(db, `rooms/${roomCode}/players/${myId}`), {
+      name: myName,
+      headId,
+      bodyId,
+      joinedAt: Date.now()
+    }).catch((err) => {
+      console.error("Firebase write error:", err);
+    });
+
+    if (roomUnsub) roomUnsub();
+    roomUnsub = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
+      roomData = snap.val() || {};
+      renderCurrentView();
+    }, (err) => {
+      console.error("Firebase read error:", err);
+    });
+
+    renderMenu();
+    navigate("menu");
+  }
+
+  function logout() {
+    if (roomUnsub) roomUnsub();
+    localStorage.removeItem("nyp_name");
+    document.getElementById("appScreen").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+    renderAvatar();
+  }
+
+  function navigate(view, gameId = null) {
+    currentView = view;
+    if (gameId) currentGameId = gameId;
+
+    document.getElementById("viewMenu").classList.toggle("hidden", view !== "menu");
+    document.getElementById("viewGame").classList.toggle("hidden", view !== "game");
+    document.getElementById("viewScores").classList.toggle("hidden", view !== "scores");
+
+    document.getElementById("navMenu").classList.toggle("active", view === "menu" || view === "game");
+    document.getElementById("navScores").classList.toggle("active", view === "scores");
+
+    if (view === "game") {
+      cnIsCaptain = false;
+      renderGameShell();
+    }
+    renderCurrentView();
+    window.scrollTo(0, 0);
+  }
+
+  function pickRandomGame() {
+    const g = GAMES[Math.floor(Math.random() * GAMES.length)];
+    navigate("game", g.id);
+  }
+
+  // Bind static UI buttons
+  document.getElementById("btnJoinRoom").addEventListener("click", () => joinRoom(false));
+  document.getElementById("btnPickRandom").addEventListener("click", pickRandomGame);
+  document.getElementById("btnBackToMenu").addEventListener("click", () => navigate("menu"));
+  document.getElementById("btnResetGameScores").addEventListener("click", () => window.resetCurrentGameScores());
+  document.getElementById("navMenu").addEventListener("click", () => navigate("menu"));
+  document.getElementById("navScores").addEventListener("click", () => navigate("scores"));
+  document.getElementById("navLogout").addEventListener("click", logout);
+
+  // Also allow Enter key to join
+  document.getElementById("inputName").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") joinRoom(false);
+  });
+  document.getElementById("inputRoom").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") joinRoom(false);
+  });
+
+  // Expose globally for dynamically rendered game cards/controls
+  window.joinRoom = joinRoom;
+  window.logout = logout;
+  window.navigate = navigate;
+  window.pickRandomGame = pickRandomGame;
+  window.stepPart = stepPart;
+  window.randomFreak = randomFreak;
+
+  if (myName && roomCode) {
+    joinRoom(true);
+  }
+
+  function renderMenu() {
+    const container = document.getElementById("gamesMenuContainer");
+    const cats = [...new Set(GAMES.map(g => g.cat))];
+    container.innerHTML = cats.map(cat => `
+      <div class="section-title">${cat}</div>
+      <div class="grid-games">
+        ${GAMES.filter(g => g.cat === cat).map(g => `
+          <div class="game-card" onclick="navigate('game','${g.id}')">
+            <div class="game-title">${g.icon} ${g.title}</div>
+            <span class="badge ${g.prop === 'Только телефоны' ? 'badge-blue' : ''}">${g.prop}</span>
+          </div>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function renderGameShell() {
+    const g = GAMES.find(x => x.id === currentGameId);
+    if (!g) return;
+    document.getElementById("gameTitle").textContent = `${g.icon} ${g.title}`;
+    document.getElementById("gameBadge").textContent = g.prop;
+    document.getElementById("gameRules").innerHTML = g.rules;
+  }
+
+  function renderCurrentView() {
+    if (currentView === "scores") renderTotalScores();
+    if (currentView === "game" && currentGameId) {
+      renderGameScores();
+      renderGameInteractive();
+    }
+  }
+
+  // --- SCORES ---
+  function getPlayers() {
+    const p = roomData.players || {};
+    return Object.entries(p).map(([id, data]) => ({
+      id,
+      name: data.name || "Игрок",
+      headId: data.headId || 1,
+      bodyId: data.bodyId || 1
+    }));
+  }
+
+  window.changeScore = function(gameId, playerId, delta) {
+    const cur = (((roomData.scores || {})[gameId] || {})[playerId]) || 0;
+    set(ref(db, `rooms/${roomCode}/scores/${gameId}/${playerId}`), cur + delta);
+  };
+
+  window.resetCurrentGameScores = function() {
+    if (!confirm("Сбросить счёт только в этой игре?")) return;
+    remove(ref(db, `rooms/${roomCode}/scores/${currentGameId}`));
+  };
+
+  window.removePlayer = function(playerId) {
+    if (!confirm("Удалить этого игрока из комнаты?")) return;
+    remove(ref(db, `rooms/${roomCode}/players/${playerId}`));
+  };
+
+  function renderGameScores() {
+    const list = document.getElementById("gameScoreList");
+    const players = getPlayers();
+    const gScores = (roomData.scores || {})[currentGameId] || {};
+    list.innerHTML = players.map(p => `
+      <div class="score-row">
+        <div class="player-info">
+          ${avatarMiniHtml(p.headId, p.bodyId)}
+          <span class="score-name">${escapeHtml(p.name)}</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
+          <span class="score-val">${gScores[p.id] || 0}</span>
+          <button type="button" class="btn btn-sm btn-primary" onclick="changeScore('${currentGameId}','${p.id}',1)">+1</button>
+        </div>
+      </div>
+    `).join("") || `<p>Пока никого нет</p>`;
+  }
+
+  function renderTotalScores() {
+    const players = getPlayers();
+    const allScores = roomData.scores || {};
+    const totals = players.map(p => {
+      let sum = 0;
+      for (const gid of Object.keys(allScores)) {
+        sum += (allScores[gid][p.id] || 0);
+      }
+      return { ...p, sum };
+    }).sort((a, b) => b.sum - a.sum);
+
+    const maxSum = totals.length ? totals[0].sum : 0;
+    document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => `
+      <div class="score-row">
+        <div class="player-info">
+          ${avatarMiniHtml(p.headId, p.bodyId)}
+          <span class="score-name">${(p.sum > 0 && p.sum === maxSum) ? "👑 " : `${idx + 1}. `}${escapeHtml(p.name)}</span>
+        </div>
+        <span class="score-val">${p.sum}</span>
+      </div>
+    `).join("") || `<p>Нет данных</p>`;
+
+    document.getElementById("playersManageList").innerHTML = players.map(p => `
+      <div class="score-row">
+        <div class="player-info">
+          ${avatarMiniHtml(p.headId, p.bodyId)}
+          <span class="score-name">${escapeHtml(p.name)} ${p.id === myId ? "(вы)" : ""}</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger" onclick="removePlayer('${p.id}')">Удалить</button>
+      </div>
+    `).join("");
+  }
+
+  // --- SYNC TIMER HELPERS ---
+  function startSyncedTimer(seconds, label = "") {
+    set(ref(db, `rooms/${roomCode}/timer`), {
+      mode: "countdown",
+      duration: seconds,
+      endAt: Date.now() + seconds * 1000,
+      running: true,
+      label
+    });
+  }
+
+  function startSyncedStopwatch() {
+    set(ref(db, `rooms/${roomCode}/timer`), {
+      mode: "stopwatch",
+      startAt: Date.now(),
+      running: true,
+      elapsed: 0
+    });
+  }
+
+  function stopSyncedTimer() {
+    const t = roomData.timer || {};
+    if (!t.running) return;
+    if (t.mode === "stopwatch") {
+      set(ref(db, `rooms/${roomCode}/timer`), {
+        ...t,
+        running: false,
+        elapsed: Date.now() - (t.startAt || Date.now())
+      });
+    } else {
+      set(ref(db, `rooms/${roomCode}/timer`), {
+        ...t,
+        running: false,
+        remaining: Math.max(0, (t.endAt || Date.now()) - Date.now())
+      });
+    }
+  }
+
+  function formatMs(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  }
+
+  function formatStopwatch(ms) {
+    const tenths = Math.floor((ms % 1000) / 100);
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${tenths}`;
+  }
+
+  setInterval(() => {
+    const el = document.getElementById("syncTimerDisplay");
+    if (!el) return;
+    const t = roomData.timer;
+    if (!t) {
+      el.textContent = "00:00";
+      return;
+    }
+    if (t.mode === "stopwatch") {
+      const ms = t.running ? (Date.now() - (t.startAt || Date.now())) : (t.elapsed || 0);
+      el.textContent = formatStopwatch(ms);
+    } else {
+      const ms = t.running ? Math.max(0, (t.endAt || Date.now()) - Date.now()) : (t.remaining || 0);
+      el.textContent = formatMs(ms);
+      el.style.color = (t.running && ms === 0) ? "#e05263" : "var(--accent)";
+    }
+  }, 100);
+
+  window.startSyncedTimer = startSyncedTimer;
+  window.startSyncedStopwatch = startSyncedStopwatch;
+  window.stopSyncedTimer = stopSyncedTimer;
+
+  // --- INTERACTIVE PANELS PER GAME ---
+  function renderGameInteractive() {
+    const box = document.getElementById("gameInteractive");
+    const gid = currentGameId;
+
+    if (["obstacle", "bottle_candy"].includes(gid)) {
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">Общий секундомер</div>
+            <div class="timer-display" id="syncTimerDisplay">00:00.0</div>
+            <div class="row">
+              <button type="button" class="btn btn-primary" onclick="startSyncedStopwatch()">▶ Старт</button>
+              <button type="button" class="btn btn-danger" onclick="stopSyncedTimer()">⏸ Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (["cup_jump", "back_draw"].includes(gid)) {
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">Общий таймер</div>
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button>
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "corpse") {
+      const mode = ((roomData.corpse || {}).mode) || "six";
+      const step = ((roomData.corpse || {}).step) || 1;
+      const stepText = step === 1 ? "Рисуем ГОЛОВУ (верх)" : step === 2 ? "Рисуем ТУЛОВИЩЕ (середина)" : "Рисуем НОГИ (низ)";
+      box.innerHTML = `
+        <div class="card">
+          <div class="pill-tabs">
+            <div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div>
+            <div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div>
+          </div>
+          <div style="text-align:center;font-size:18px;font-weight:800;margin:8px 0;color:var(--accent);">${stepText}</div>
+          <div class="timer-box">
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(1)">1. Голова (45с)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(2)">2. Туловище (45с)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(3)">3. Ноги (45с)</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "find_weight") {
+      const target = (roomData.findWeight || {}).target || "—";
+      box.innerHTML = `
+        <div class="card">
+          <div style="text-align:center;color:var(--muted);font-size:13px;">Цель раунда</div>
+          <div class="big-value">${target === "—" ? "—" : target + " г"}</div>
+          <div class="row" style="margin-bottom:14px;">
+            <button type="button" class="btn btn-sm" onclick="genWeight(50, 250)">Лёгкий (50–250г)</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="genWeight(200, 700)">Средний (200–700г)</button>
+            <button type="button" class="btn btn-sm" onclick="genWeight(600, 1500)">Тяжёлый (600–1500г)</button>
+          </div>
+          <div class="timer-box">
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button>
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "perfect_half") {
+      box.innerHTML = `
+        <div class="card">
+          <h3>Калькулятор разницы</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" id="halfA" placeholder="1-я половинка (г)" oninput="calcHalf()" />
+            <input type="number" id="halfB" placeholder="2-я половинка (г)" oninput="calcHalf()" />
+          </div>
+          <div id="halfResult" style="text-align:center;font-size:22px;font-weight:800;color:var(--accent);">Разница: —</div>
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "candles") {
+      const task = (roomData.candles || {}).task || "Нажми кнопку ниже";
+      box.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div style="font-size:13px;color:var(--muted);">Задание</div>
+          <div style="font-size:22px;font-weight:800;margin:12px 0;color:var(--accent);">${task}</div>
+          <button type="button" class="btn btn-primary" onclick="genCandleTask()">🎲 Сгенерировать задание</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "sound_alias") {
+      const sa = roomData.soundAlias || {};
+      const isMe = sa.speakerId === myId;
+      const curWord = sa.currentWord || "—";
+      box.innerHTML = `
+        <div class="card">
+          <div class="timer-box">
+            <div style="font-size:13px;color:var(--muted);">
+              ${sa.speakerName ? `Объясняет: <b style="color:#fff;">${escapeHtml(sa.speakerName)}</b>` : "Никто ещё не начал раунд"}
+            </div>
+            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div style="font-size:14px;margin-bottom:10px;">Угадано за раунд: <b style="color:var(--accent);">${sa.roundScore || 0}</b></div>
+            <div class="row">
+              ${!isMe ? `<button type="button" class="btn btn-primary" onclick="startAliasRound()">🎙 Я объясняю (60с)</button>` : `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Закончить</button>`}
+            </div>
+          </div>
+
+          ${isMe ? `
+            <div class="secret-word" style="font-size:22px;">${curWord}</div>
+            <div class="row">
+              <button type="button" class="btn btn-danger" style="flex:1;" onclick="aliasNext(false)">Пропустить</button>
+              <button type="button" class="btn btn-success" style="flex:1;" onclick="aliasNext(true)">Угадали (+1)</button>
+            </div>
+          ` : `
+            <p style="text-align:center;margin:0;">Слово видит только тот, кто сейчас объясняет звуками!</p>
+          `}
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "undercover") {
+      const uc = roomData.undercover || {};
+      const roles = uc.roles || {};
+      const myWord = roles[myId];
+      const players = getPlayers();
+      const eliminated = uc.eliminated || {};
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="row" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button>
+            <button type="button" class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button>
+            <button type="button" class="btn btn-sm" onclick="startSyncedTimer(120)">⏱ 2 мин</button>
+          </div>
+
+          ${myWord ? `
+            <div style="text-align:center;font-size:13px;color:var(--muted);">Ваше секретное слово (никому не показывайте!):</div>
+            <div class="secret-word">${escapeHtml(myWord)}</div>
+          ` : `<p style="text-align:center;">Нажмите «Раздать слова», чтобы каждому пришло его личное слово.</p>`}
+
+          <div class="timer-box" style="padding:10px;">
+            <div class="timer-display" id="syncTimerDisplay" style="font-size:32px;margin:0;">00:00</div>
+          </div>
+
+          <h3 style="margin-top:8px;">Голосование / Выбывшие</h3>
+          ${players.map(p => {
+            const isOut = !!eliminated[p.id];
+            return `
+              <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
+                <div class="player-info">
+                  ${avatarMiniHtml(p.headId, p.bodyId)}
+                  <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span>
+                </div>
+                <button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
+                  ${isOut ? 'Вернуть' : 'Выгнали'}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return;
+    }
+
+    if (gid === "codenames") {
+      const cn = roomData.codenames || {};
+      const board = cn.board || [];
+      const redLeft = board.filter(c => c.team === "red" && !c.revealed).length;
+      const blueLeft = board.filter(c => c.team === "blue" && !c.revealed).length;
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
+            <div class="row">
+              <span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">Красные: ${redLeft}</span>
+              <span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">Синие: ${blueLeft}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="newCodenamesBoard()">🔄 Новое поле</button>
+          </div>
+
+          <div class="pill-tabs">
+            <div class="pill-tab ${!cnIsCaptain ? 'active' : ''}" onclick="setCnRole(false)">Агент (без цветов)</div>
+            <div class="pill-tab ${cnIsCaptain ? 'active' : ''}" onclick="setCnRole(true)">Капитан (вижу ключ)</div>
+          </div>
+
+          ${board.length === 25 ? `
+            <div class="cn-grid">
+              ${board.map((c, idx) => {
+                let cls = "cn-cell";
+                if (c.revealed) {
+                  cls += ` rev-${c.team}`;
+                } else if (cnIsCaptain) {
+                  cls += ` cap-${c.team}`;
+                }
+                return `<div class="${cls}" onclick="revealCnCell(${idx})">${c.word}</div>`;
+              }).join("")}
+            </div>
+            <p style="font-size:12px;text-align:center;margin:6px 0 0 0;">
+              ${cn.startTeam === 'red' ? 'Первыми ходят <b style="color:#fca5a5;">Красные</b> (9 слов)' : 'Первыми ходят <b style="color:#93c5fd;">Синие</b> (9 слов)'}
+            </p>
+          ` : `
+            <p style="text-align:center;padding:20px 0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов.</p>
+          `}
+        </div>
+      `;
+    }
+  }
+
+  // --- GAME ACTIONS ---
+  window.setCorpseMode = (mode) => update(ref(db, `rooms/${roomCode}/corpse`), { mode });
+  window.corpseStep = (step) => {
+    update(ref(db, `rooms/${roomCode}/corpse`), { step });
+    startSyncedTimer(45);
+  };
+
+  window.genWeight = (min, max) => {
+    const val = Math.round((min + Math.random() * (max - min)) / 5) * 5;
+    set(ref(db, `rooms/${roomCode}/findWeight`), { target: val });
+  };
+
+  window.calcHalf = () => {
+    const a = parseFloat(document.getElementById("halfA").value);
+    const b = parseFloat(document.getElementById("halfB").value);
+    const out = document.getElementById("halfResult");
+    if (isNaN(a) || isNaN(b)) {
+      out.textContent = "Разница: —";
+      return;
+    }
+    const diff = Math.abs(a - b).toFixed(1).replace(/\.0$/, "");
+    out.textContent = `Разница: ${diff} г`;
+  };
+
+  window.genCandleTask = () => {
+    const tasks = [
+      "Задуть МАКСИМУМ свечей с одного выдоха",
+      "Задуть РОВНО 3 свечи",
+      "Задуть РОВНО 4 свечи",
+      "Задуть РОВНО 2 свечи",
+      "Оставить гореть ровно 1 свечу",
+      "Задуть свечи с расстояния вытянутой руки"
+    ];
+    const t = tasks[Math.floor(Math.random() * tasks.length)];
+    set(ref(db, `rooms/${roomCode}/candles`), { task: t });
+  };
+
+  window.startAliasRound = () => {
+    localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
+    localAliasIndex = 0;
+    set(ref(db, `rooms/${roomCode}/soundAlias`), {
+      speakerId: myId,
+      speakerName: myName,
+      currentWord: localAliasList[0],
+      roundScore: 0
+    });
+    startSyncedTimer(60);
+  };
+
+  window.aliasNext = (guessed) => {
+    if (!localAliasList.length) localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
+    localAliasIndex = (localAliasIndex + 1) % localAliasList.length;
+    const sa = roomData.soundAlias || {};
+    const newScore = (sa.roundScore || 0) + (guessed ? 1 : 0);
+    update(ref(db, `rooms/${roomCode}/soundAlias`), {
+      currentWord: localAliasList[localAliasIndex],
+      roundScore: newScore
+    });
+    if (guessed) changeScore("sound_alias", myId, 1);
+  };
+
+  window.dealUndercover = () => {
+    const players = getPlayers();
+    if (players.length < 3) {
+      alert("Нужно минимум 3 игрока в комнате!");
+      return;
+    }
+    const pair = UNDERCOVER_PAIRS[Math.floor(Math.random() * UNDERCOVER_PAIRS.length)];
+    const [mainWord, spyWord] = Math.random() < 0.5 ? pair : [pair[1], pair[0]];
+    const spyIdx = Math.floor(Math.random() * players.length);
+    const roles = {};
+    players.forEach((p, i) => {
+      roles[p.id] = i === spyIdx ? spyWord : mainWord;
+    });
+    set(ref(db, `rooms/${roomCode}/undercover`), {
+      roles,
+      eliminated: {},
+      dealtAt: Date.now()
+    });
+  };
+
+  window.toggleEliminate = (pid) => {
+    const cur = !!(((roomData.undercover || {}).eliminated || {})[pid]);
+    set(ref(db, `rooms/${roomCode}/undercover/eliminated/${pid}`), cur ? null : true);
+  };
+
+  window.setCnRole = (isCap) => {
+    cnIsCaptain = isCap;
+    renderGameInteractive();
+  };
+
+  window.newCodenamesBoard = () => {
+    const words = [...CODENAMES_18_WORDS].sort(() => Math.random() - 0.5).slice(0, 25);
+    const startTeam = Math.random() < 0.5 ? "red" : "blue";
+    const otherTeam = startTeam === "red" ? "blue" : "red";
+    const teams = [
+      ...Array(9).fill(startTeam),
+      ...Array(8).fill(otherTeam),
+      ...Array(7).fill("neutral"),
+      "assassin"
+    ].sort(() => Math.random() - 0.5);
+    const board = words.map((word, i) => ({ word, team: teams[i], revealed: false }));
+    set(ref(db, `rooms/${roomCode}/codenames`), {
+      board,
+      startTeam,
+      createdAt: Date.now()
+    });
+  };
+
+  window.revealCnCell = (idx) => {
+    const cn = roomData.codenames || {};
+    const c = (cn.board || [])[idx];
+    if (!c) return;
+    set(ref(db, `rooms/${roomCode}/codenames/board/${idx}/revealed`), !c.revealed);
+  };
+</script>
+</body>
+</html>
