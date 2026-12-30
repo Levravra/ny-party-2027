@@ -6,20 +6,21 @@
   <title>Новогодняя вечеринка 2027</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-2: #121a33;
-      --card: #182240;
-      --card-hover: #1e2a4d;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f6ff;
-      --muted: #9eb0d6;
+      --bg: #070911;
+      --bg-2: rgba(18, 22, 38, 0.78);
+      --card: rgba(20, 24, 40, 0.72);
+      --card-hover: rgba(30, 36, 60, 0.84);
+      --border: rgba(255, 224, 150, 0.16);
+      --border-strong: rgba(245, 185, 66, 0.42);
+      --text: #f7f4eb;
+      --muted: #b8c0d9;
       --accent: #f5b942;
       --accent-dark: #c98f1d;
       --red: #e05263;
       --blue: #3b82f6;
       --green: #22c55e;
       --neutral: #64748b;
-      --radius: 16px;
+      --radius: 18px;
     }
 
     * {
@@ -30,14 +31,86 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1b2750 0%, var(--bg) 55%);
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(245, 185, 66, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 22%, rgba(255, 168, 76, 0.12) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 95%, rgba(217, 130, 43, 0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0e18 0%, #070910 55%, #05060b 100%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
+      overflow-x: hidden;
+    }
+
+    /* Animated golden bokeh & twinkling stars layer */
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.45;
+      animation: floatBokeh var(--dur, 12s) ease-in-out infinite alternate;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff4d2;
+      box-shadow: 0 0 8px rgba(255, 214, 112, 0.9), 0 0 16px rgba(245, 185, 66, 0.55);
+      animation: twinkle var(--dur, 3.5s) ease-in-out infinite;
+    }
+
+    .star-spark {
+      position: absolute;
+      width: var(--sz, 14px);
+      height: var(--sz, 14px);
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    }
+
+    .star-spark::before,
+    .star-spark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #fff7df, transparent);
+    }
+
+    .star-spark::before {
+      width: 100%;
+      height: 2px;
+    }
+
+    .star-spark::after {
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, #fff7df, transparent);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(0.95); opacity: 0.28; }
+      100% { transform: translate(12px, -18px) scale(1.08); opacity: 0.55; }
     }
 
     .container {
-      max-width: 720px;
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -48,8 +121,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(11, 16, 32, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 10, 18, 0.78);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -63,17 +136,19 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      text-shadow: 0 0 18px rgba(245, 185, 66, 0.35);
     }
 
     .status-pill {
       font-size: 12px;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--muted);
       display: flex;
       align-items: center;
       gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .status-dot {
@@ -81,10 +156,12 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
     }
 
     .status-dot.off {
       background: var(--red);
+      box-shadow: 0 0 8px rgba(224, 82, 99, 0.7);
     }
 
     h1, h2, h3 {
@@ -100,34 +177,48 @@
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     /* Avatar Constructor */
     .avatar-stage {
       position: relative;
-      width: 190px;
+      width: 196px;
       aspect-ratio: 960 / 1080;
       margin: 10px auto 12px;
-      border-radius: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      border: 2px solid var(--border-strong);
       overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #2a334a, #151a27);
+      background: radial-gradient(circle at 50% 35%, rgba(245, 185, 66, 0.22), rgba(20, 24, 42, 0.92));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       user-select: none;
     }
 
-    .avatar-mini {
+    .avatar-lg {
       position: relative;
-      width: 42px;
+      width: 96px;
       aspect-ratio: 960 / 1080;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 224, 150, 0.25);
       overflow: hidden;
-      background: #1d2642;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 185, 66, 0.16), rgba(18, 22, 38, 0.95));
+      flex-shrink: 0;
+    }
+
+    .avatar-md {
+      position: relative;
+      width: 72px;
+      aspect-ratio: 960 / 1080;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 224, 150, 0.22);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 185, 66, 0.14), rgba(18, 22, 38, 0.95));
       flex-shrink: 0;
     }
 
@@ -153,16 +244,113 @@
 
     .btn-random-avatar {
       width: 100%;
-      background: linear-gradient(135deg, #ff5d8f, #ff9770);
+      background: linear-gradient(135deg, #ff6b95, #ffa06a);
       color: #121521;
       border: none;
       margin-bottom: 14px;
     }
 
+    /* Lobby (Kahoot-style) */
+    .lobby-hero {
+      text-align: center;
+      padding: 18px 16px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(20, 24, 40, 0.8));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .room-code-big {
+      display: inline-block;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(245, 185, 66, 0.45);
+      margin: 4px 0 6px;
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+
+    .lobby-player-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      animation: popIn 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .lobby-player-card.is-me {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35), 0 8px 24px rgba(245, 185, 66, 0.15);
+    }
+
+    .lobby-player-name {
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.84); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Big score cards inside games */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .score-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .score-card {
+      background: rgba(14, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-card-name {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .score-card-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
     .player-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
 
@@ -175,8 +363,8 @@
       font-weight: 700;
       cursor: pointer;
       color: #fff;
-      background: var(--card-hover);
-      border: 1px solid var(--border);
+      background: rgba(34, 41, 66, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       transition: transform 0.08s ease, background 0.15s ease;
       display: inline-flex;
       align-items: center;
@@ -189,9 +377,10 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f5b942, #d9911a);
+      background: linear-gradient(135deg, #f9c854, #d9911a);
       color: #161103;
       border: none;
+      box-shadow: 0 4px 16px rgba(245, 185, 66, 0.25);
     }
 
     .btn-danger {
@@ -202,11 +391,6 @@
     .btn-success {
       background: var(--green);
       color: #05210f;
-      border: none;
-    }
-
-    .btn-blue {
-      background: var(--blue);
       border: none;
     }
 
@@ -225,7 +409,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-2);
+      background: rgba(10, 14, 24, 0.85);
       color: var(--text);
       font-size: 16px;
       outline: none;
@@ -250,18 +434,21 @@
 
     .game-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
     }
 
     .game-card:hover {
       background: var(--card-hover);
+      border-color: var(--border-strong);
     }
 
     .game-card:active {
@@ -282,30 +469,31 @@
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(245, 185, 66, 0.15);
+      background: rgba(245, 185, 66, 0.18);
       color: var(--accent);
       width: fit-content;
     }
 
     .badge-blue {
-      background: rgba(59, 130, 246, 0.18);
-      color: #8ab8ff;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 12.5px;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--muted);
+      letter-spacing: 1px;
+      color: rgba(245, 210, 130, 0.85);
       margin: 18px 0 8px 2px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     details.rules {
-      background: rgba(255,255,255,0.04);
+      background: rgba(20, 24, 40, 0.65);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
     }
 
@@ -319,18 +507,13 @@
       align-items: center;
     }
 
-    details.rules summary::after {
-      content: "▾";
-    }
-
-    details.rules[open] summary::after {
-      content: "▴";
-    }
+    details.rules summary::after { content: "▾"; }
+    details.rules[open] summary::after { content: "▴"; }
 
     .rules-body {
       margin-top: 10px;
       font-size: 14px;
-      color: #dbe4ff;
+      color: #e4e9fa;
       line-height: 1.5;
     }
 
@@ -342,7 +525,7 @@
     .timer-box {
       text-align: center;
       padding: 16px;
-      background: var(--bg-2);
+      background: rgba(10, 14, 24, 0.68);
       border-radius: 14px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
@@ -377,21 +560,26 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 12px;
-      background: var(--bg-2);
-      border-radius: 12px;
-      margin-bottom: 8px;
+      background: rgba(12, 16, 28, 0.72);
+      border-radius: 14px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .score-row.leader {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(18, 22, 38, 0.85));
     }
 
     .score-name {
-      font-weight: 700;
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 16px;
     }
 
     .score-val {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 900;
       min-width: 34px;
       text-align: center;
       color: var(--accent);
@@ -415,8 +603,8 @@
 
     .cn-cell {
       aspect-ratio: 1 / 0.82;
-      background: #222e54;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(30, 38, 66, 0.85);
+      border: 1px solid rgba(255,255,255,0.14);
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -440,13 +628,10 @@
       }
     }
 
-    .cn-cell:active {
-      transform: scale(0.95);
-    }
-
-    .cn-cell.cap-red { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.22); }
-    .cn-cell.cap-blue { border: 2px solid #3b82f6; background: rgba(59, 130, 246, 0.22); }
-    .cn-cell.cap-neutral { border: 2px solid #94a3b8; background: rgba(148, 163, 184, 0.16); }
+    .cn-cell:active { transform: scale(0.95); }
+    .cn-cell.cap-red { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.25); }
+    .cn-cell.cap-blue { border: 2px solid #3b82f6; background: rgba(59, 130, 246, 0.25); }
+    .cn-cell.cap-neutral { border: 2px solid #94a3b8; background: rgba(148, 163, 184, 0.18); }
     .cn-cell.cap-assassin { border: 2px solid #ffffff; background: #09090b; color: #f87171; }
 
     .cn-cell.rev-red { background: #dc2626 !important; color: #fff; border-color: #fca5a5; }
@@ -460,8 +645,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(11, 16, 32, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 10, 18, 0.92);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -473,19 +658,17 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      padding: 4px 12px;
+      padding: 4px 10px;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
-    }
+    .nav-btn.active { color: var(--accent); }
 
     .hidden { display: none !important; }
 
@@ -495,7 +678,7 @@
       text-align: center;
       padding: 24px 12px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(245,185,66,0.16), rgba(59,130,246,0.16));
+      background: linear-gradient(135deg, rgba(245,185,66,0.18), rgba(59,130,246,0.18));
       border: 1px dashed var(--accent);
       margin: 12px 0;
       color: #fff;
@@ -513,7 +696,7 @@
       text-align: center;
       padding: 8px 10px;
       border-radius: 10px;
-      background: var(--bg-2);
+      background: rgba(12, 16, 28, 0.8);
       border: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
@@ -529,6 +712,8 @@
   </style>
 </head>
 <body>
+
+<div class="bg-fx" id="bgFx" aria-hidden="true"></div>
 
 <header>
   <div class="brand">🎄 NY Party 2027</div>
@@ -568,8 +753,21 @@
 
   <!-- MAIN APP -->
   <div id="appScreen" class="hidden">
+    <!-- VIEW: LOBBY (Kahoot-style) -->
+    <div id="viewLobby">
+      <div class="lobby-hero">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">Код комнаты</div>
+        <div class="room-code-big" id="lobbyRoomCode">2027</div>
+        <div id="lobbyCount" style="font-size:15px;font-weight:700;color:var(--text);">В комнате: 0 игроков</div>
+      </div>
+
+      <div class="lobby-grid" id="lobbyPlayersGrid"></div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnStartParty" style="font-size:17px;padding:14px;">🚀 Начать вечеринку</button>
+    </div>
+
     <!-- VIEW: MENU -->
-    <div id="viewMenu">
+    <div id="viewMenu" class="hidden">
       <div class="row-between" style="margin-bottom:10px;">
         <div>
           <h2 style="margin:0;">Игры вечера</h2>
@@ -600,7 +798,7 @@
 
       <!-- Per-game score panel -->
       <div class="card">
-        <div class="row-between" style="margin-bottom:8px;">
+        <div class="row-between" style="margin-bottom:12px;">
           <h3 style="margin:0;">Счёт в этой игре</h3>
           <button type="button" class="btn btn-sm" id="btnResetGameScores">Сбросить</button>
         </div>
@@ -624,9 +822,10 @@
 
 <!-- Bottom navigation -->
 <div class="bottom-nav hidden" id="bottomNav">
-  <button type="button" class="nav-btn active" id="navMenu">🎮<span>Игры</span></button>
+  <button type="button" class="nav-btn active" id="navLobby">👥<span>Лобби</span></button>
+  <button type="button" class="nav-btn" id="navMenu">🎮<span>Игры</span></button>
   <button type="button" class="nav-btn" id="navScores">🏆<span>Счёт</span></button>
-  <button type="button" class="nav-btn" id="navLogout">🚪<span>Сменить имя</span></button>
+  <button type="button" class="nav-btn" id="navLogout">🚪<span>Сменить</span></button>
 </div>
 
 <script type="module">
@@ -639,6 +838,57 @@
     onValue,
     remove
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // --- DECORATIVE GOLDEN BOKEH & STARS ---
+  (function initBgFx() {
+    const fx = document.getElementById("bgFx");
+    if (!fx) return;
+    // Soft golden bokeh circles
+    const bokehColors = [
+      "rgba(255, 224, 150, 0.22)",
+      "rgba(245, 185, 66, 0.18)",
+      "rgba(255, 170, 90, 0.16)",
+      "rgba(255, 245, 210, 0.14)"
+    ];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("div");
+      b.className = "bokeh";
+      const size = 28 + Math.random() * 90;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = Math.random() * 100 + "%";
+      b.style.top = Math.random() * 100 + "%";
+      const col = bokehColors[Math.floor(Math.random() * bokehColors.length)];
+      b.style.background = `radial-gradient(circle, ${col} 0%, transparent 72%)`;
+      b.style.setProperty("--dur", (9 + Math.random() * 10) + "s");
+      b.style.animationDelay = (-Math.random() * 10) + "s";
+      fx.appendChild(b);
+    }
+    // Small twinkling dots
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement("div");
+      s.className = "star-dot";
+      const size = 2 + Math.random() * 3.5;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.setProperty("--dur", (2.2 + Math.random() * 3.8) + "s");
+      s.style.animationDelay = (-Math.random() * 5) + "s";
+      fx.appendChild(s);
+    }
+    // Four-point sparkle stars
+    for (let i = 0; i < 12; i++) {
+      const sp = document.createElement("div");
+      sp.className = "star-spark";
+      sp.style.setProperty("--sz", (12 + Math.random() * 16) + "px");
+      sp.style.left = Math.random() * 100 + "%";
+      sp.style.top = Math.random() * 100 + "%";
+      sp.style.setProperty("--dur", (2.8 + Math.random() * 3.5) + "s");
+      sp.style.animationDelay = (-Math.random() * 4) + "s";
+      fx.appendChild(sp);
+    }
+  })();
 
   const firebaseConfig = {
     apiKey: "AIzaSyASvWfFojqBmhmyvfmtGUTFiPDZK3p6Kaw",
@@ -682,11 +932,11 @@
     localStorage.setItem("nyp_body", String(bodyId));
   }
 
-  function avatarMiniHtml(h, b) {
+  function avatarHtml(h, b, sizeClass = "avatar-md") {
     const safeH = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(h || 1, 10) || 1)));
     const safeB = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(b || 1, 10) || 1)));
     return `
-      <div class="avatar-mini">
+      <div class="${sizeClass}">
         <img class="avatar-layer avatar-body" src="avatars/body_${safeB}.png" alt="">
         <img class="avatar-layer avatar-head" src="avatars/head_${safeH}.png" alt="">
       </div>
@@ -974,7 +1224,7 @@
   localStorage.setItem("nyp_id", myId);
   let myName = localStorage.getItem("nyp_name") || "";
   let roomCode = localStorage.getItem("nyp_room") || "2027";
-  let currentView = "menu";
+  let currentView = "lobby";
   let currentGameId = null;
   let roomData = {};
   let roomUnsub = null;
@@ -1001,6 +1251,7 @@
     document.getElementById("appScreen").classList.remove("hidden");
     document.getElementById("bottomNav").classList.remove("hidden");
     document.getElementById("roomLabel").textContent = roomCode;
+    document.getElementById("lobbyRoomCode").textContent = roomCode;
     document.getElementById("meLabel").textContent = myName;
 
     update(ref(db, `rooms/${roomCode}/players/${myId}`), {
@@ -1021,7 +1272,7 @@
     });
 
     renderMenu();
-    navigate("menu");
+    navigate("lobby");
   }
 
   function logout() {
@@ -1037,10 +1288,12 @@
     currentView = view;
     if (gameId) currentGameId = gameId;
 
+    document.getElementById("viewLobby").classList.toggle("hidden", view !== "lobby");
     document.getElementById("viewMenu").classList.toggle("hidden", view !== "menu");
     document.getElementById("viewGame").classList.toggle("hidden", view !== "game");
     document.getElementById("viewScores").classList.toggle("hidden", view !== "scores");
 
+    document.getElementById("navLobby").classList.toggle("active", view === "lobby");
     document.getElementById("navMenu").classList.toggle("active", view === "menu" || view === "game");
     document.getElementById("navScores").classList.toggle("active", view === "scores");
 
@@ -1057,16 +1310,16 @@
     navigate("game", g.id);
   }
 
-  // Bind static UI buttons
   document.getElementById("btnJoinRoom").addEventListener("click", () => joinRoom(false));
+  document.getElementById("btnStartParty").addEventListener("click", () => navigate("menu"));
   document.getElementById("btnPickRandom").addEventListener("click", pickRandomGame);
   document.getElementById("btnBackToMenu").addEventListener("click", () => navigate("menu"));
   document.getElementById("btnResetGameScores").addEventListener("click", () => window.resetCurrentGameScores());
+  document.getElementById("navLobby").addEventListener("click", () => navigate("lobby"));
   document.getElementById("navMenu").addEventListener("click", () => navigate("menu"));
   document.getElementById("navScores").addEventListener("click", () => navigate("scores"));
   document.getElementById("navLogout").addEventListener("click", logout);
 
-  // Also allow Enter key to join
   document.getElementById("inputName").addEventListener("keydown", (e) => {
     if (e.key === "Enter") joinRoom(false);
   });
@@ -1074,7 +1327,6 @@
     if (e.key === "Enter") joinRoom(false);
   });
 
-  // Expose globally for dynamically rendered game cards/controls
   window.joinRoom = joinRoom;
   window.logout = logout;
   window.navigate = navigate;
@@ -1084,6 +1336,20 @@
 
   if (myName && roomCode) {
     joinRoom(true);
+  }
+
+  function renderLobby() {
+    const players = getPlayers();
+    document.getElementById("lobbyRoomCode").textContent = roomCode;
+    const word = players.length === 1 ? "игрок" : (players.length >= 2 && players.length <= 4 ? "игрока" : "игроков");
+    document.getElementById("lobbyCount").textContent = `В комнате: ${players.length} ${word}`;
+
+    document.getElementById("lobbyPlayersGrid").innerHTML = players.map(p => `
+      <div class="lobby-player-card ${p.id === myId ? "is-me" : ""}">
+        ${avatarHtml(p.headId, p.bodyId, "avatar-lg")}
+        <div class="lobby-player-name">${escapeHtml(p.name)}${p.id === myId ? " (вы)" : ""}</div>
+      </div>
+    `).join("") || `<p style="grid-column:1/-1;text-align:center;">Ожидание игроков...</p>`;
   }
 
   function renderMenu() {
@@ -1111,6 +1377,7 @@
   }
 
   function renderCurrentView() {
+    if (currentView === "lobby") renderLobby();
     if (currentView === "scores") renderTotalScores();
     if (currentView === "game" && currentGameId) {
       renderGameScores();
@@ -1148,19 +1415,19 @@
     const list = document.getElementById("gameScoreList");
     const players = getPlayers();
     const gScores = (roomData.scores || {})[currentGameId] || {};
-    list.innerHTML = players.map(p => `
-      <div class="score-row">
-        <div class="player-info">
-          ${avatarMiniHtml(p.headId, p.bodyId)}
-          <span class="score-name">${escapeHtml(p.name)}</span>
-        </div>
-        <div class="row">
-          <button type="button" class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
-          <span class="score-val">${gScores[p.id] || 0}</span>
-          <button type="button" class="btn btn-sm btn-primary" onclick="changeScore('${currentGameId}','${p.id}',1)">+1</button>
-        </div>
-      </div>
-    `).join("") || `<p>Пока никого нет</p>`;
+    list.innerHTML = players.length
+      ? `<div class="score-grid">${players.map(p => `
+          <div class="score-card">
+            ${avatarHtml(p.headId, p.bodyId, "avatar-lg")}
+            <div class="score-card-name">${escapeHtml(p.name)}</div>
+            <div class="score-card-controls">
+              <button type="button" class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
+              <span class="score-val">${gScores[p.id] || 0}</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="changeScore('${currentGameId}','${p.id}',1)">+1</button>
+            </div>
+          </div>
+        `).join("")}</div>`
+      : `<p>Пока никого нет</p>`;
   }
 
   function renderTotalScores() {
@@ -1175,20 +1442,23 @@
     }).sort((a, b) => b.sum - a.sum);
 
     const maxSum = totals.length ? totals[0].sum : 0;
-    document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => `
-      <div class="score-row">
-        <div class="player-info">
-          ${avatarMiniHtml(p.headId, p.bodyId)}
-          <span class="score-name">${(p.sum > 0 && p.sum === maxSum) ? "👑 " : `${idx + 1}. `}${escapeHtml(p.name)}</span>
+    document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => {
+      const isLeader = p.sum > 0 && p.sum === maxSum;
+      return `
+        <div class="score-row ${isLeader ? "leader" : ""}">
+          <div class="player-info">
+            ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
+            <span class="score-name">${isLeader ? "👑 " : `${idx + 1}. `}${escapeHtml(p.name)}</span>
+          </div>
+          <span class="score-val">${p.sum}</span>
         </div>
-        <span class="score-val">${p.sum}</span>
-      </div>
-    `).join("") || `<p>Нет данных</p>`;
+      `;
+    }).join("") || `<p>Нет данных</p>`;
 
     document.getElementById("playersManageList").innerHTML = players.map(p => `
       <div class="score-row">
         <div class="player-info">
-          ${avatarMiniHtml(p.headId, p.bodyId)}
+          ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
           <span class="score-name">${escapeHtml(p.name)} ${p.id === myId ? "(вы)" : ""}</span>
         </div>
         <button type="button" class="btn btn-sm btn-danger" onclick="removePlayer('${p.id}')">Удалить</button>
@@ -1445,7 +1715,7 @@
             return `
               <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
                 <div class="player-info">
-                  ${avatarMiniHtml(p.headId, p.bodyId)}
+                  ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
                   <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span>
                 </div>
                 <button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
