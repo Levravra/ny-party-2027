@@ -3,24 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Новогодняя вечеринка 2027</title>
+  <title>Новогодняя вечеринка 2027 · NY Party</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d47d9' stroke='%23070b14' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%23f7fbff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2326c9e8'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23070b14'/%3E%3Ccircle cx='14.4' cy='14.2' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Festive Cyrillic Google Fonts matching V3 Character Constructor -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@600;700;800;900&family=Shantell+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #070911;
-      --bg-2: rgba(18, 22, 38, 0.78);
-      --card: rgba(20, 24, 40, 0.72);
-      --card-hover: rgba(30, 36, 60, 0.84);
-      --border: rgba(255, 224, 150, 0.16);
-      --border-strong: rgba(245, 185, 66, 0.42);
-      --text: #f7f4eb;
-      --muted: #b8c0d9;
-      --accent: #f5b942;
-      --accent-dark: #c98f1d;
-      --red: #e05263;
+      --bg-night: #0a101d;
+      --bg-panel: #151f33;
+      --bg-card: rgba(21, 31, 51, 0.92);
+      --bg-card-solid: #18233a;
+      --bg-card-hover: #223150;
+      --bg-deep: #0f1728;
+      --ink: #070b14;
+      --border: #32446a;
+      --border-strong: rgba(255, 212, 73, 0.65);
+      --text: #f7f9ff;
+      --muted: #9eb0d4;
+      --accent: #ffd449;
+      --accent-dark: #e8a417;
+      --cranberry: #ff4f73;
+      --nazar: #25d6c8;
+      --pine: #2ec27e;
+      --red: #e54861;
       --blue: #3b82f6;
       --green: #22c55e;
       --neutral: #64748b;
-      --radius: 18px;
+      --radius: 20px;
+      --radius-md: 14px;
+      --shadow-comic: 4px 4px 0 #060911;
+      --shadow-sm: 2.5px 2.5px 0 #060911;
+      --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+      --font-comic: "Shantell Sans", "Comic Sans MS", cursive, sans-serif;
+      --font-ui: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -30,20 +49,34 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(ellipse at 18% 12%, rgba(245, 185, 66, 0.14) 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 22%, rgba(255, 168, 76, 0.12) 0%, transparent 48%),
-        radial-gradient(ellipse at 50% 95%, rgba(217, 130, 43, 0.10) 0%, transparent 50%),
-        linear-gradient(180deg, #0b0e18 0%, #070910 55%, #05060b 100%);
+      font-family: var(--font-ui);
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(46, 194, 126, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 79, 115, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(37, 214, 200, 0.13), transparent 44%),
+        radial-gradient(rgba(255, 224, 150, 0.085) 1px, transparent 1px);
+      background-size: auto, auto, auto, 28px 28px;
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 96px;
       overflow-x: hidden;
     }
 
-    /* Animated golden bokeh & twinkling stars layer */
+    /* Gentle snowfall canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.35s ease;
+    }
+    #snowCanvas.paused { opacity: 0; }
+
+    /* Twinkling golden bokeh & stars layer */
     .bg-fx {
       position: fixed;
       inset: 0;
@@ -51,100 +84,133 @@
       overflow: hidden;
       z-index: 0;
     }
-
     .bokeh {
       position: absolute;
       border-radius: 50%;
       filter: blur(2px);
-      opacity: 0.45;
+      opacity: 0.36;
       animation: floatBokeh var(--dur, 12s) ease-in-out infinite alternate;
     }
-
     .star-dot {
       position: absolute;
       border-radius: 50%;
       background: #fff4d2;
-      box-shadow: 0 0 8px rgba(255, 214, 112, 0.9), 0 0 16px rgba(245, 185, 66, 0.55);
+      box-shadow: 0 0 8px rgba(255, 214, 112, 0.85);
       animation: twinkle var(--dur, 3.5s) ease-in-out infinite;
     }
-
-    .star-spark {
-      position: absolute;
-      width: var(--sz, 14px);
-      height: var(--sz, 14px);
-      animation: twinkle var(--dur, 4s) ease-in-out infinite;
-    }
-
-    .star-spark::before,
-    .star-spark::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #fff7df, transparent);
-    }
-
-    .star-spark::before { width: 100%; height: 2px; }
-    .star-spark::after {
-      width: 2px;
-      height: 100%;
-      background: linear-gradient(180deg, transparent, #fff7df, transparent);
-    }
-
     @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(0.75); }
-      50% { opacity: 1; transform: scale(1.15); }
+      0%, 100% { opacity: 0.18; transform: scale(0.75); }
+      50% { opacity: 0.95; transform: scale(1.15); }
     }
-
     @keyframes floatBokeh {
-      0% { transform: translate(0, 0) scale(0.95); opacity: 0.28; }
-      100% { transform: translate(12px, -18px) scale(1.08); opacity: 0.55; }
+      0% { transform: translate(0, 0) scale(0.95); opacity: 0.22; }
+      100% { transform: translate(12px, -16px) scale(1.06); opacity: 0.45; }
     }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px;
+    /* Top festive twinkling garland + sticky header */
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 16, 29, 0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 3px solid var(--ink);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .garland-strip {
+      width: 100%;
+      height: 22px;
+      overflow: hidden;
+      pointer-events: none;
+      display: block;
+    }
+    .garland-svg { width: 100%; height: 22px; display: block; }
+    .bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbTwinkle 2.7s ease-in-out infinite;
+    }
+    .bulb:nth-child(3n)   { animation-delay: 0.6s; animation-duration: 3.1s; }
+    .bulb:nth-child(3n+1) { animation-delay: 1.3s; animation-duration: 2.4s; }
+    .bulb:nth-child(4n)   { animation-delay: 2.0s; animation-duration: 3.3s; }
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+      50%      { opacity: 0.48; filter: drop-shadow(0 0 1px currentColor); }
     }
 
     header {
+      max-width: 860px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      background: rgba(8, 10, 18, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      padding: 4px 14px 10px;
     }
 
     .brand {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      text-shadow: 0 0 18px rgba(245, 185, 66, 0.35);
+      gap: 9px;
+      min-width: 0;
     }
+
+    .nazar-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(1px 2px 0 #060911);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 4.2vw, 22px);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      background: linear-gradient(180deg, #fffdf4 0%, #ffe078 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(2px 2px 0 #060911);
+      white-space: nowrap;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .snow-pill {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .snow-pill.off { opacity: 0.55; color: var(--muted); }
 
     .status-pill {
       font-size: 12px;
-      padding: 5px 10px;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
+      background: var(--bg-panel);
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
     }
 
     .status-dot {
@@ -152,79 +218,191 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
     }
-
     .status-dot.off {
       background: var(--red);
-      box-shadow: 0 0 8px rgba(224, 82, 99, 0.7);
+      box-shadow: 0 0 8px rgba(229, 72, 97, 0.8);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 14px 18px;
     }
 
     h1, h2, h3 {
       margin: 0 0 10px 0;
-      line-height: 1.25;
+      line-height: 1.22;
     }
-
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(19px, 4.6vw, 25px);
+      letter-spacing: 0.3px;
+      color: #fffdf5;
+      text-shadow: 2px 2px 0 #060911;
+    }
+    h3 {
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--accent);
+    }
     p {
       margin: 0 0 10px 0;
       color: var(--muted);
       line-height: 1.45;
+      font-weight: 600;
     }
 
+    /* FESTIVE COMIC CARD */
     .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      position: relative;
+      background: linear-gradient(180deg, rgba(25, 36, 61, 0.94) 0%, rgba(17, 25, 44, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--ink);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-comic), inset 0 1px 0 rgba(255, 224, 150, 0.12);
+      overflow: hidden;
     }
 
-    /* Avatar Constructor — clean transparent character without inner box */
+    .card-festive::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cranberry), var(--accent), var(--nazar), var(--pine), var(--accent));
+    }
+
+    /* === LOGIN / 40x40x40 AVATAR CONSTRUCTOR === */
+    .constructor-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .constructor-layout {
+        grid-template-columns: 290px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
     .avatar-stage {
       position: relative;
-      width: 240px;
-      aspect-ratio: 960 / 1080;
-      margin: 6px auto 12px;
-      border: none;
-      background: transparent;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+      width: 100%;
+      max-width: 276px;
+      aspect-ratio: 8 / 9;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(45, 64, 108, 0.72), rgba(14, 21, 38, 0.95));
       user-select: none;
     }
 
-    .avatar-lg {
-      position: relative;
-      width: 150px;
-      aspect-ratio: 960 / 1080;
-      margin: 0 auto;
-      border: none;
-      background: transparent;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
-      flex-shrink: 0;
+    .avatar-stage.no-bg {
+      background:
+        linear-gradient(45deg, #1b2439 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2439 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2439 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2439 75%);
+      background-color: #24304b;
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
 
-    .avatar-score {
-      position: relative;
-      width: 128px;
-      aspect-ratio: 960 / 1080;
-      margin: 0 auto;
-      border: none;
-      background: transparent;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
-      flex-shrink: 0;
+    .stage-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .stage-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, rgba(8, 12, 24, 0.08) 0%, rgba(6, 10, 20, 0.30) 100%);
+    }
+    .avatar-stage.no-bg .stage-bg-layer,
+    .avatar-stage.no-bg .stage-bg-scrim { display: none; }
+
+    .stage-char-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      filter:
+        drop-shadow(0 10px 18px rgba(4, 7, 16, 0.64))
+        drop-shadow(0 0 2px rgba(255, 248, 232, 0.28));
     }
 
-    .avatar-md {
-      position: relative;
-      width: 82px;
-      aspect-ratio: 960 / 1080;
-      border: none;
-      background: transparent;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
-      flex-shrink: 0;
+    .stage-badges {
+      position: absolute;
+      top: 8px; left: 8px; right: 8px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .stage-chip {
+      background: rgba(10, 15, 26, 0.88);
+      color: var(--accent);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 2.5px 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .stage-chip-scene {
+      color: #eef5ff;
+      font-family: var(--font-comic);
+      font-weight: 700;
+      max-width: 64%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    .char-caption {
+      width: 100%;
+      max-width: 276px;
+      text-align: center;
+      font-family: var(--font-comic);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #fffef6;
+      background: var(--bg-deep);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 7px 10px;
+      box-shadow: var(--shadow-sm);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Avatar renderer sizes everywhere in the app (3-layer LEGO sandwich + optional framed BG!) */
     .avatar-layer {
       position: absolute;
       inset: 0;
@@ -234,78 +412,448 @@
       pointer-events: none;
       -webkit-user-drag: none;
     }
+    .avatar-body   { z-index: 1; }
+    .avatar-head   { z-index: 2; }
+    .avatar-collar { z-index: 3; }
 
-    .avatar-body { z-index: 1; }
-    .avatar-head { z-index: 2; }
+    .avatar-lg {
+      position: relative;
+      width: 146px;
+      aspect-ratio: 8 / 9;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+    .avatar-lg.has-frame {
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+      background: #121a2d;
+    }
+    .avatar-lg.frameless {
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58));
+    }
 
-    .avatar-controls {
+    .avatar-score {
+      position: relative;
+      width: 118px;
+      aspect-ratio: 8 / 9;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+    .avatar-score.has-frame {
+      border-radius: 13px;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      background: #121a2d;
+    }
+    .avatar-score.frameless {
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
+    }
+
+    .avatar-md {
+      position: relative;
+      width: 72px;
+      aspect-ratio: 8 / 9;
+      flex-shrink: 0;
+    }
+    .avatar-md.has-frame {
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      background: #121a2d;
+    }
+    .avatar-md.frameless {
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48));
+    }
+
+    .avatar-bg-mini {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .avatar-bg-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, rgba(8, 12, 24, 0.08) 0%, rgba(6, 10, 20, 0.32) 100%);
+    }
+    .avatar-fg-stack {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      filter: drop-shadow(0 6px 10px rgba(4, 7, 16, 0.55));
+    }
+
+    /* Random + Match + Presets inside constructor */
+    .ctor-cta-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
       gap: 8px;
       margin-bottom: 8px;
     }
 
     .btn-random-avatar {
-      width: 100%;
-      background: linear-gradient(135deg, #ff6b95, #ffa06a);
-      color: #121521;
-      border: none;
-      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffe366 0%, #f4b217 100%) !important;
+      color: #140e02 !important;
+      border: 3px solid var(--ink) !important;
+      box-shadow: var(--shadow-comic) !important;
+      font-family: var(--font-display);
+      font-weight: 400 !important;
+      font-size: 15px !important;
+      letter-spacing: 0.3px;
+      padding: 11px 14px !important;
     }
 
-    /* Lobby (Kahoot-style) — frameless floating characters */
+    .party-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) {
+      .party-presets { grid-template-columns: repeat(2, 1fr); }
+    }
+    .preset-btn {
+      background: linear-gradient(180deg, #1d2b49 0%, #131d33 100%);
+      color: #eef4ff;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      padding: 6px 6px;
+      font-family: var(--font-comic);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .preset-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .preset-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    /* Compact 3-Tab Visual Picker (Head / Body / Scene) */
+    .picker-shell {
+      background: var(--bg-deep);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .picker-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2.5px solid var(--ink);
+      background: #121b30;
+    }
+    .picker-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-comic);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 6px;
+      cursor: pointer;
+      border-right: 2px solid var(--ink);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .picker-tab:last-child { border-right: none; }
+    .picker-tab.active[data-tab="head"] {
+      background: linear-gradient(180deg, rgba(255, 79, 115, 0.30), rgba(255, 79, 115, 0.12));
+      color: #fff;
+    }
+    .picker-tab.active[data-tab="body"] {
+      background: linear-gradient(180deg, rgba(37, 214, 200, 0.30), rgba(37, 214, 200, 0.12));
+      color: #fff;
+    }
+    .picker-tab.active[data-tab="bg"] {
+      background: linear-gradient(180deg, rgba(255, 212, 73, 0.28), rgba(255, 212, 73, 0.10));
+      color: var(--accent);
+    }
+
+    .picker-body { padding: 10px; }
+
+    .avatar-stepper {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+    .stepper-label {
+      text-align: center;
+      background: #162138;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-family: var(--font-comic);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 204px;
+      overflow-y: auto;
+      padding: 3px 4px 3px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #465882 #0c1220;
+    }
+    @media (max-width: 440px) {
+      .thumb-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .thumb-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid #35476e;
+      background: radial-gradient(circle at 50% 42%, #2b3c64 0%, #151e34 100%);
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .thumb-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(255, 212, 73, 0.35);
+    }
+
+    /* Circular ornament medallions for heads — faces centered! */
+    .thumb-head { border-radius: 50%; }
+    .thumb-head img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 50%;
+      transform-origin: 50% 50%;
+      transform: scale(1.78) translateY(15.5%);
+      display: block; pointer-events: none;
+    }
+    .thumb-head .thumb-num {
+      left: 50%; right: auto; bottom: 1.5px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      padding: 0 4.5px; font-size: 8.5px;
+    }
+
+    /* Rounded cards for bodies */
+    .thumb-body { border-radius: 11px; }
+    .thumb-body img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 50%;
+      transform-origin: 50% 50%;
+      transform: scale(1.24) translateY(-19%);
+      display: block; pointer-events: none;
+    }
+
+    .thumb-num {
+      position: absolute;
+      right: 2px; bottom: 2px;
+      font-size: 9px; font-weight: 900;
+      color: #fff;
+      background: rgba(7, 11, 20, 0.88);
+      padding: 0.5px 4px; border-radius: 4px;
+      line-height: 1.2; pointer-events: none;
+    }
+
+    /* Background scene filter pills + 4-col grid */
+    .scene-filters {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .filter-pill {
+      background: #141e33;
+      color: var(--muted);
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #24355a;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-height: 192px;
+      overflow-y: auto;
+      padding: 3px 4px 3px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #465882 #0c1220;
+    }
+    @media (max-width: 440px) {
+      .scene-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .scene-btn {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 9px;
+      border: 2.5px solid var(--ink);
+      overflow: hidden;
+      cursor: pointer;
+      background: #162038;
+      padding: 0;
+    }
+    .scene-btn img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .scene-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .scene-btn-none {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      background:
+        linear-gradient(45deg, #1b2439 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2439 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2439 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2439 75%);
+      background-color: #25314d;
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+    .scene-badge-mini {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 17, 0.92) 100%);
+      padding: 8px 4px 2px;
+      font-size: 9px; font-weight: 800;
+      color: #f4f7ff; text-align: left;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .join-fields {
+      display: grid;
+      grid-template-columns: 1fr 124px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) {
+      .join-fields { grid-template-columns: 1fr 104px; }
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* === LOBBY (Kahoot-style festive cards) === */
     .lobby-hero {
+      position: relative;
       text-align: center;
       padding: 18px 16px;
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(20, 24, 40, 0.8));
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(255, 212, 73, 0.14) 0%, rgba(21, 31, 51, 0.95) 55%, rgba(37, 214, 200, 0.12) 100%);
+      border: 3px solid var(--ink);
       border-radius: var(--radius);
-      margin-bottom: 14px;
-      backdrop-filter: blur(14px);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+    }
+    .lobby-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cranberry), var(--accent), var(--nazar), var(--pine));
+    }
+
+    .lobby-pill-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f1728;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: var(--font-comic);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--nazar);
+      margin-bottom: 6px;
     }
 
     .room-code-big {
-      display: inline-block;
-      font-size: 40px;
-      font-weight: 900;
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 9vw, 48px);
+      font-weight: 400;
       letter-spacing: 3px;
       color: var(--accent);
-      text-shadow: 0 0 24px rgba(245, 185, 66, 0.45);
-      margin: 4px 0 6px;
+      text-shadow: 3px 3px 0 #060911, 0 0 26px rgba(255, 212, 73, 0.35);
+      margin: 2px 0 6px;
     }
 
     .lobby-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 16px;
-      margin: 18px 0 22px;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
       justify-items: center;
     }
 
     .lobby-player-card {
-      background: transparent;
-      border: none;
-      padding: 4px;
       text-align: center;
       animation: popIn 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lobby-player-card.is-me .avatar-lg.has-frame {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow-comic);
     }
 
     .lobby-player-name {
-      margin-top: 6px;
+      margin-top: 7px;
       display: inline-block;
-      padding: 5px 14px;
+      padding: 4px 13px;
       border-radius: 999px;
-      background: rgba(20, 24, 40, 0.85);
-      border: 1px solid var(--border);
-      font-weight: 800;
-      font-size: 15px;
+      background: var(--bg-panel);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 14px;
       color: var(--text);
       word-break: break-word;
     }
-
     .lobby-player-card.is-me .lobby-player-name {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: linear-gradient(180deg, #ffe066, #f0ac1a);
+      color: #140e02;
     }
 
     @keyframes popIn {
@@ -313,38 +861,243 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Big score cards inside games */
+    /* === BUTTONS & INPUTS === */
+    .btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
+      padding: 11px 15px;
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(180deg, #253456 0%, #1a2642 100%);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s ease, filter 0.14s ease, border-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffe366 0%, #f0a818 100%);
+      color: #140e02;
+      box-shadow: var(--shadow-comic), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-display {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+    .btn-danger {
+      background: linear-gradient(180deg, #ff5d78 0%, #d4324e 100%);
+      color: #fff;
+    }
+    .btn-success {
+      background: linear-gradient(180deg, #32d583 0%, #17a35e 100%);
+      color: #051c10;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 10px; }
+    .btn-lg { padding: 15px 24px; font-size: 18px; border-radius: 15px; }
+    .btn-block { width: 100%; }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 2.5px solid var(--border);
+      background: #0d1424;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 212, 73, 0.18); }
+
+    /* === GAMES MENU === */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin: 18px 0 9px 2px;
+      font-weight: 400;
+      text-shadow: 1.5px 1.5px 0 #060911;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-games {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    @media (max-width: 520px) {
+      .grid-games { grid-template-columns: 1fr; }
+    }
+
+    .game-card {
+      position: relative;
+      background: linear-gradient(180deg, #1b2844 0%, #131d32 100%);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 14px 13px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: var(--cat-color, var(--accent));
+    }
+    .game-card:hover {
+      background: linear-gradient(180deg, #243558 0%, #182540 100%);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .game-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #060911; }
+
+    .game-title {
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #fffef8;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.25;
+    }
+    .game-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #0e1628;
+      border: 2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 212, 73, 0.16);
+      border: 1.5px solid rgba(255, 212, 73, 0.35);
+      color: var(--accent);
+      width: fit-content;
+    }
+    .badge-blue {
+      background: rgba(37, 214, 200, 0.16);
+      border-color: rgba(37, 214, 200, 0.38);
+      color: var(--nazar);
+    }
+
+    /* === RULES & TIMERS === */
+    details.rules {
+      background: linear-gradient(180deg, #17223a 0%, #11192c 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    details.rules summary {
+      cursor: pointer;
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.rules summary::after { content: "▾"; font-size: 16px; }
+    details.rules[open] summary::after { content: "▴"; }
+    .rules-body { margin-top: 10px; font-size: 14px; color: #e4ecff; line-height: 1.5; }
+    .rules-body ol, .rules-body ul { padding-left: 20px; margin: 6px 0; }
+    .rules-body li { margin-bottom: 4px; }
+
+    .timer-box {
+      text-align: center;
+      padding: 16px;
+      background: #0d1424;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 212, 73, 0.14);
+      margin-bottom: 12px;
+    }
+    .timer-display {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin: 6px 0 12px 0;
+      color: var(--accent);
+      text-shadow: 3px 3px 0 #060911;
+    }
+    .timer-box.timer-huge {
+      padding: 26px 14px;
+      border-color: var(--accent);
+    }
+    .timer-box.timer-huge .timer-display {
+      font-size: clamp(50px, 14vw, 78px);
+      margin: 10px 0 18px;
+      text-shadow: 3px 3px 0 #060911, 0 0 26px rgba(255, 212, 73, 0.35);
+    }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* === SCORE CARDS & LEADERBOARD === */
     .score-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
-
     @media (min-width: 560px) {
-      .score-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .score-grid { grid-template-columns: repeat(3, 1fr); }
     }
-
     .score-card {
-      background: rgba(14, 18, 32, 0.55);
-      border: 1px solid var(--border);
+      background: #10182b;
+      border: 2.5px solid var(--ink);
       border-radius: 16px;
-      padding: 12px 8px;
+      padding: 11px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
+      box-shadow: var(--shadow-sm);
     }
-
     .score-card-name {
-      font-weight: 800;
-      font-size: 15px;
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 14.5px;
       line-height: 1.2;
       word-break: break-word;
     }
-
     .score-card-controls {
       display: flex;
       align-items: center;
@@ -356,353 +1109,360 @@
     .player-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
-
-    .btn {
-      appearance: none;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      text-decoration: none;
-      background: rgba(34, 41, 66, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: transform 0.08s ease, background 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #f9c854, #d9911a);
-      color: #161103;
-      border: none;
-      box-shadow: 0 4px 16px rgba(245, 185, 66, 0.25);
-    }
-
-    .btn-danger { background: var(--red); border: none; }
-    .btn-success { background: var(--green); color: #05210f; border: none; }
-    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
-    .btn-lg { padding: 16px 24px; font-size: 18px; border-radius: 14px; }
-    .btn-block { width: 100%; }
-
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(10, 14, 24, 0.85);
-      color: var(--text);
-      font-size: 16px;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    input:focus { border-color: var(--accent); }
-
-    .grid-games {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .grid-games { grid-template-columns: 1fr; }
-    }
-
-    .game-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-    }
-
-    .game-card:hover { background: var(--card-hover); border-color: var(--border-strong); }
-    .game-card:active { transform: scale(0.98); }
-
-    .game-title {
-      font-weight: 700;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(245, 185, 66, 0.18);
-      color: var(--accent);
-      width: fit-content;
-    }
-
-    .badge-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-
-    .section-title {
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: rgba(245, 210, 130, 0.85);
-      margin: 18px 0 8px 2px;
-      font-weight: 800;
-    }
-
-    details.rules {
-      background: rgba(20, 24, 40, 0.65);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    details.rules summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--accent);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    details.rules summary::after { content: "▾"; }
-    details.rules[open] summary::after { content: "▴"; }
-
-    .rules-body { margin-top: 10px; font-size: 14px; color: #e4e9fa; line-height: 1.5; }
-    .rules-body ol, .rules-body ul { padding-left: 20px; margin: 6px 0; }
-
-    .timer-box {
-      text-align: center;
-      padding: 16px;
-      background: rgba(10, 14, 24, 0.68);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .timer-display {
-      font-size: 46px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
-      margin: 6px 0 12px 0;
-      color: var(--accent);
-    }
-
-    /* Extra-large stopwatch for Obstacle Course */
-    .timer-box.timer-huge {
-      padding: 26px 16px;
-      border-color: var(--border-strong);
-    }
-
-    .timer-box.timer-huge .timer-display {
-      font-size: clamp(56px, 15vw, 84px);
-      margin: 10px 0 20px;
-      text-shadow: 0 0 24px rgba(245, 185, 66, 0.35);
-    }
-
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .score-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      background: rgba(12, 16, 28, 0.72);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
+      background: #10182b;
+      border-radius: 15px;
+      margin-bottom: 9px;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
       gap: 10px;
     }
-
     .score-row.leader {
       border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(18, 22, 38, 0.85));
+      background: linear-gradient(135deg, rgba(255, 212, 73, 0.18), rgba(18, 27, 46, 0.96));
     }
 
-    .score-name { font-weight: 800; font-size: 16px; }
-    .score-val { font-size: 22px; font-weight: 900; min-width: 34px; text-align: center; color: var(--accent); }
-    .big-value { font-size: 46px; font-weight: 900; text-align: center; color: var(--accent); margin: 12px 0; }
+    .score-name {
+      font-family: var(--font-comic);
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+    .score-val {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      min-width: 36px;
+      text-align: center;
+      color: var(--accent);
+      text-shadow: 2px 2px 0 #060911;
+    }
+    .big-value {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 400;
+      text-align: center;
+      color: var(--accent);
+      margin: 10px 0;
+      text-shadow: 3px 3px 0 #060911;
+    }
 
-    /* Codenames grid — light warm cream cards with bold dark text */
+    /* === CODENAMES 18+ FESTIVE COMIC CARDS === */
     .cn-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 7px;
       margin: 12px 0;
     }
-
     .cn-cell {
-      aspect-ratio: 1 / 0.82;
-      background: #f5efe0;
-      color: #181c28;
-      border: 2px solid #dfd2b6;
+      aspect-ratio: 1 / 0.84;
+      background: linear-gradient(180deg, #fcf6e6 0%, #efe4c8 100%);
+      color: #161b29;
+      border: 2.5px solid var(--ink);
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 5px;
+      font-family: var(--font-ui);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       text-transform: uppercase;
       cursor: pointer;
       user-select: none;
       word-break: break-word;
-      line-height: 1.1;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      line-height: 1.08;
+      box-shadow: 2.5px 2.5px 0 #060911;
       transition: transform 0.08s ease;
     }
-
     @media (max-width: 480px) {
+      .cn-grid { gap: 4px; }
       .cn-cell {
-        font-size: 10.5px;
+        font-size: 8.8px;
+        letter-spacing: -0.025em;
         aspect-ratio: 1 / 0.96;
-        padding: 3px;
+        padding: 2px;
+        border-radius: 8px;
+        border-width: 2px;
       }
     }
-
-    .cn-cell:active { transform: scale(0.95); }
+    .cn-cell:active { transform: translate(2px, 2px); box-shadow: none; }
     .cn-cell.cap-red { border: 3px solid #dc2626; background: #fee2e2; color: #7f1d1d; }
     .cn-cell.cap-blue { border: 3px solid #2563eb; background: #dbeafe; color: #1e3a8a; }
     .cn-cell.cap-neutral { border: 3px solid #94a3b8; background: #e2e8f0; color: #334155; }
-    .cn-cell.cap-assassin { border: 3px solid #0f172a; background: #1e1b24; color: #fca5a5; }
+    .cn-cell.cap-assassin { border: 3px solid #ef4444; background: #18141f; color: #fca5a5; }
 
-    .cn-cell.rev-red { background: #dc2626 !important; color: #fff !important; border-color: #fca5a5 !important; }
-    .cn-cell.rev-blue { background: #2563eb !important; color: #fff !important; border-color: #93c5fd !important; }
-    .cn-cell.rev-neutral { background: #64748b !important; color: #f1f5f9 !important; border-color: #cbd5e1 !important; opacity: 0.78; }
+    .cn-cell.rev-red { background: linear-gradient(180deg, #ef4444, #b91c1c) !important; color: #fff !important; border-color: #070b14 !important; }
+    .cn-cell.rev-blue { background: linear-gradient(180deg, #3b82f6, #1d4ed8) !important; color: #fff !important; border-color: #070b14 !important; }
+    .cn-cell.rev-neutral { background: #64748b !important; color: #f1f5f9 !important; border-color: #070b14 !important; opacity: 0.78; }
     .cn-cell.rev-assassin { background: #09090b !important; color: #f87171 !important; border: 3px solid #ef4444 !important; }
 
     .role-banner {
       text-align: center;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 13px;
+      font-family: var(--font-comic);
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 12px;
-      border: 1px solid var(--border);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
     }
-    .role-banner.red { background: rgba(220, 38, 38, 0.22); border-color: #ef4444; color: #fecaca; }
-    .role-banner.blue { background: rgba(37, 99, 235, 0.22); border-color: #3b82f6; color: #bfdbfe; }
-    .role-banner.win { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #bbf7d0; }
+    .role-banner.red  { background: rgba(220, 38, 38, 0.28); border-color: #ef4444; color: #ffe4e6; }
+    .role-banner.blue { background: rgba(37, 99, 235, 0.28); border-color: #3b82f6; color: #dbeafe; }
+    .role-banner.win  { background: rgba(34, 197, 94, 0.26); border-color: #22c55e; color: #dcfce7; }
 
-    /* Bottom nav */
+    .secret-word {
+      font-family: var(--font-comic);
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      padding: 22px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 212, 73, 0.20), rgba(37, 214, 200, 0.16));
+      border: 2.5px dashed var(--accent);
+      box-shadow: var(--shadow-sm);
+      margin: 12px 0;
+      color: #fffef5;
+      text-shadow: 2px 2px 0 #060911;
+    }
+
+    .pill-tabs { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pill-tab {
+      flex: 1;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: #101728;
+      border: 2px solid var(--ink);
+      color: var(--muted);
+      font-family: var(--font-comic);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .pill-tab.active {
+      background: linear-gradient(180deg, #ffe066, #f0ac1a);
+      color: #140e02;
+    }
+
+    /* === BOTTOM NAVIGATION DOCK === */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(8, 10, 18, 0.92);
+      background: rgba(11, 17, 31, 0.96);
       backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      border-top: 3px solid var(--ink);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
       z-index: 60;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
     }
 
     .nav-btn {
-      background: none;
-      border: none;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 12px;
       color: var(--muted);
+      font-family: var(--font-ui);
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
-      padding: 4px 10px;
+      padding: 4px 12px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(255, 212, 73, 0.14);
+      border-color: rgba(255, 212, 73, 0.42);
     }
 
-    .nav-btn.active { color: var(--accent); }
     .hidden { display: none !important; }
 
-    .secret-word {
-      font-size: 30px;
-      font-weight: 900;
-      text-align: center;
-      padding: 24px 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(245,185,66,0.18), rgba(59,130,246,0.18));
-      border: 1px dashed var(--accent);
-      margin: 12px 0;
-      color: #fff;
-    }
-
-    .pill-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .pill-tab {
-      flex: 1;
-      text-align: center;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(12, 16, 28, 0.8);
-      border: 1px solid var(--border);
-      color: var(--muted);
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #101728;
+      color: #fffdf5;
+      border: 2.5px solid var(--accent);
+      border-radius: 13px;
+      padding: 9px 16px;
+      font-family: var(--font-comic);
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      text-align: center;
     }
-    .pill-tab.active { background: var(--accent); color: #161103; border-color: var(--accent); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
 <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<header>
-  <div class="brand">🎄 NY Party 2027</div>
-  <div class="status-pill" id="connPill">
-    <span class="status-dot off" id="connDot"></span>
-    <span id="connText">Подключение...</span>
+<div class="top-chrome">
+  <div class="garland-strip" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1000 22" preserveAspectRatio="none">
+      <path d="M0,2 Q80,14 166,5 T332,6 T498,5 T664,6 T830,5 T1000,4" fill="none" stroke="#2c3e62" stroke-width="2" stroke-linecap="round"/>
+      <g>
+        <circle class="bulb" cx="55"  cy="9"  r="4" fill="#ffd449" style="color:#ffd449"/>
+        <circle class="bulb" cx="130" cy="8"  r="4" fill="#ff4f73" style="color:#ff4f73"/>
+        <circle class="bulb" cx="215" cy="7"  r="4" fill="#25d6c8" style="color:#25d6c8"/>
+        <circle class="bulb" cx="295" cy="10" r="4" fill="#ffd449" style="color:#ffd449"/>
+        <circle class="bulb" cx="385" cy="7"  r="4" fill="#2ec27e" style="color:#2ec27e"/>
+        <circle class="bulb" cx="465" cy="10" r="4" fill="#ff4f73" style="color:#ff4f73"/>
+        <circle class="bulb" cx="555" cy="7"  r="4" fill="#ffd449" style="color:#ffd449"/>
+        <circle class="bulb" cx="635" cy="10" r="4" fill="#25d6c8" style="color:#25d6c8"/>
+        <circle class="bulb" cx="725" cy="7"  r="4" fill="#ff4f73" style="color:#ff4f73"/>
+        <circle class="bulb" cx="805" cy="10" r="4" fill="#2ec27e" style="color:#2ec27e"/>
+        <circle class="bulb" cx="890" cy="7"  r="4" fill="#ffd449" style="color:#ffd449"/>
+        <circle class="bulb" cx="955" cy="9"  r="4" fill="#25d6c8" style="color:#25d6c8"/>
+      </g>
+    </svg>
   </div>
-</header>
+  <header>
+    <div class="brand" title="Талисман на 2027 год: от сглаза, плохой погоды и кривого ВНЖ">
+      <svg class="nazar-icon" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="13" fill="#0d47d9" stroke="#060911" stroke-width="2"/>
+        <circle cx="14" cy="14" r="8.2" fill="#f7fbff"/>
+        <circle cx="14" cy="14" r="5.2" fill="#26c9e8"/>
+        <circle cx="14" cy="14" r="2.7" fill="#070b14"/>
+        <circle cx="12.6" cy="12.5" r="1" fill="#ffffff"/>
+      </svg>
+      <span class="brand-title">NY Party 2027</span>
+    </div>
+    <div class="header-pills">
+      <button type="button" class="snow-pill" id="btnSnow" title="Включить или выключить снег">❄️</button>
+      <div class="status-pill" id="connPill">
+        <span class="status-dot off" id="connDot"></span>
+        <span id="connText">Подключение...</span>
+      </div>
+    </div>
+  </header>
+</div>
 
 <div class="container">
-  <!-- LOGIN / ROOM SCREEN -->
+  <!-- LOGIN / 40x40x40 CHARACTER CONSTRUCTOR SCREEN -->
   <div id="loginScreen">
-    <div class="card">
-      <h2>Собери своего персонажа</h2>
-      <p>Выбери голову и тело, введи имя и код комнаты, чтобы зайти в общее лобби.</p>
-
-      <div class="avatar-stage">
-        <img id="loginBodyImg" class="avatar-layer avatar-body" src="avatars/body_01.png" alt="Тело">
-        <img id="loginHeadImg" class="avatar-layer avatar-head" src="avatars/head_01.png" alt="Голова">
+    <div class="card card-festive">
+      <div class="row-between" style="margin-bottom:6px;flex-wrap:wrap;">
+        <h2 style="margin:0;">Собери своего урода 🎄</h2>
+        <span class="badge">40×40×40 · НГ 2027</span>
       </div>
+      <p style="font-size:13.5px;margin-bottom:12px;">Выбери голову, тело и фон, введи имя — и залетай в общее лобби!</p>
 
-      <div class="avatar-controls">
-        <button type="button" class="btn btn-sm" id="btnHeadPrev">◀ Голова</button>
-        <button type="button" class="btn btn-sm" id="btnHeadNext">Голова ▶</button>
-        <button type="button" class="btn btn-sm" id="btnBodyPrev">◀ Тело</button>
-        <button type="button" class="btn btn-sm" id="btnBodyNext">Тело ▶</button>
+      <div class="constructor-layout">
+        <!-- Left/Top: Live 4-layer Character Stage -->
+        <div class="stage-col">
+          <div class="avatar-stage" id="loginStage">
+            <div class="stage-badges">
+              <span class="stage-chip" id="loginStageTag">H01 × B01</span>
+              <span class="stage-chip stage-chip-scene" id="loginSceneTag">🎄 Ёлка и оливье</span>
+            </div>
+            <img id="loginBgImg" class="stage-bg-layer" src="backgrounds/bg_01.jpg?v=5" alt="" />
+            <div class="stage-bg-scrim" aria-hidden="true"></div>
+            <div class="stage-char-wrap" id="loginCharWrap">
+              <img id="loginBodyImg" class="avatar-layer avatar-body" src="avatars/body_01.png?v=5" alt="Тело" />
+              <img id="loginHeadImg" class="avatar-layer avatar-head" src="avatars/head_01.png?v=5" alt="Голова" />
+              <img id="loginCollarImg" class="avatar-layer avatar-collar" src="avatars/collar_01.png?v=5" alt="" />
+            </div>
+          </div>
+          <div class="char-caption" id="loginCharCaption">Крутой парень в кожаной косухе с хлопушкой</div>
+        </div>
+
+        <!-- Right/Bottom: Randomizers, Presets, 3-Tab Visual Picker & Join -->
+        <div>
+          <div class="ctor-cta-row">
+            <button type="button" class="btn btn-random-avatar" id="btnRandomFreak">🎲 Случайный урод</button>
+            <button type="button" class="btn btn-sm" id="btnMatchPair" title="Родное тело и фон к голове">✨ Пара</button>
+          </div>
+
+          <div class="party-presets">
+            <button type="button" class="preset-btn" id="presetTurkey">🧿 TR НГ</button>
+            <button type="button" class="preset-btn" id="presetFeast">🥂 Застолье</button>
+            <button type="button" class="preset-btn" id="presetPolice">🚓 Участок</button>
+            <button type="button" class="preset-btn" id="presetCouch">🛋️ Диван</button>
+          </div>
+
+          <div class="picker-shell">
+            <div class="picker-tabs" role="tablist">
+              <button type="button" class="picker-tab active" data-tab="head">🎅 Голова</button>
+              <button type="button" class="picker-tab" data-tab="body">🎁 Тело</button>
+              <button type="button" class="picker-tab" data-tab="bg">🎬 Фон</button>
+            </div>
+
+            <!-- Tab: HEAD (40 circular medallions) -->
+            <div class="picker-body" id="tabPaneHead">
+              <div class="avatar-stepper">
+                <button type="button" class="btn btn-sm" id="btnHeadPrev" aria-label="Предыдущая голова">◀</button>
+                <div class="stepper-label" id="headStepperLabel">1/40 · Крутой парень</div>
+                <button type="button" class="btn btn-sm" id="btnHeadNext" aria-label="Следующая голова">▶</button>
+              </div>
+              <div class="thumb-grid" id="headPickerGrid"></div>
+            </div>
+
+            <!-- Tab: BODY (40 cards) -->
+            <div class="picker-body hidden" id="tabPaneBody">
+              <div class="avatar-stepper">
+                <button type="button" class="btn btn-sm" id="btnBodyPrev" aria-label="Предыдущее тело">◀</button>
+                <div class="stepper-label" id="bodyStepperLabel">1/40 · Кожаная косуха</div>
+                <button type="button" class="btn btn-sm" id="btnBodyNext" aria-label="Следующее тело">▶</button>
+              </div>
+              <div class="thumb-grid" id="bodyPickerGrid"></div>
+            </div>
+
+            <!-- Tab: BACKGROUNDS (40 scenes + transparent + categories) -->
+            <div class="picker-body hidden" id="tabPaneBg">
+              <div class="scene-filters" id="sceneFilters">
+                <button type="button" class="filter-pill active" data-cat="all">Все (40)</button>
+                <button type="button" class="filter-pill" data-cat="tr">🧿 TR</button>
+                <button type="button" class="filter-pill" data-cat="pop">🎬 Кино</button>
+                <button type="button" class="filter-pill" data-cat="meme">🤪 Всратые</button>
+                <button type="button" class="filter-pill" data-cat="ny">🎄 НГ</button>
+              </div>
+              <div class="scene-grid" id="scenePickerGrid"></div>
+            </div>
+          </div>
+
+          <div class="join-fields">
+            <div>
+              <label class="field-label" for="inputName">Ваше имя</label>
+              <input type="text" id="inputName" placeholder="Введите имя" maxlength="20" />
+            </div>
+            <div>
+              <label class="field-label" for="inputRoom">Комната</label>
+              <input type="text" id="inputRoom" value="2027" maxlength="12" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-display btn-block" id="btnJoinRoom" style="padding:14px;font-size:17px;">🎄 Войти в комнату</button>
+        </div>
       </div>
-      <button type="button" class="btn btn-sm btn-random-avatar" id="btnRandomFreak">🎲 Случайный урод</button>
-
-      <label style="font-size:13px;color:var(--muted);font-weight:600;">Ваше имя</label>
-      <input type="text" id="inputName" placeholder="Введите имя" maxlength="20" />
-      <label style="font-size:13px;color:var(--muted);font-weight:600;">Код комнаты</label>
-      <input type="text" id="inputRoom" value="2027" maxlength="12" />
-      <button type="button" class="btn btn-primary btn-block" id="btnJoinRoom">Войти в комнату</button>
     </div>
   </div>
 
@@ -711,27 +1471,30 @@
     <!-- VIEW: LOBBY (Kahoot-style) -->
     <div id="viewLobby">
       <div class="lobby-hero">
-        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">Код комнаты</div>
+        <div class="lobby-pill-sub">🧿 Оливье, турецкий чай и ноль сглаза</div>
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-weight:800;">Код комнаты</div>
         <div class="room-code-big" id="lobbyRoomCode">2027</div>
-        <div id="lobbyCount" style="font-size:15px;font-weight:700;color:var(--text);">В комнате: 0 игроков</div>
+        <div id="lobbyCount" style="font-family:var(--font-comic);font-size:15.5px;font-weight:700;color:var(--text);">В комнате: 0 игроков</div>
       </div>
 
       <div class="lobby-grid" id="lobbyPlayersGrid"></div>
 
       <div class="row" style="flex-direction:column;gap:10px;">
-        <button type="button" class="btn btn-primary btn-block" id="btnStartParty" style="font-size:17px;padding:14px;">🚀 Начать вечеринку</button>
-        <button type="button" class="btn btn-sm" id="btnEditAvatar">✏️ Изменить персонажа или имя</button>
+        <button type="button" class="btn btn-primary btn-display btn-block" id="btnStartParty" style="font-size:17px;padding:15px;">🚀 Начать вечеринку</button>
+        <button type="button" class="btn btn-sm" id="btnEditAvatar">✏️ Изменить персонажа, фон или имя</button>
       </div>
     </div>
 
     <!-- VIEW: MENU -->
     <div id="viewMenu" class="hidden">
-      <div class="row-between" style="margin-bottom:10px;">
-        <div>
-          <h2 style="margin:0;">Игры вечера</h2>
-          <p style="margin:0;font-size:13px;">Комната: <b id="roomLabel" style="color:var(--accent);"></b> · Вы: <b id="meLabel"></b></p>
+      <div class="card card-festive" style="padding:13px 15px;margin-bottom:12px;">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0 0 2px;">Игры вечера 🎄</h2>
+            <p style="margin:0;font-size:13px;">Комната: <b id="roomLabel" style="color:var(--accent);"></b> · Вы: <b id="meLabel" style="color:#fff;"></b></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm btn-display" id="btnPickRandom">🎲 Случайная</button>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnPickRandom">🎲 Случайная</button>
       </div>
 
       <div id="gamesMenuContainer"></div>
@@ -740,7 +1503,7 @@
     <!-- VIEW: GAME DETAIL -->
     <div id="viewGame" class="hidden">
       <div class="row-between" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-sm" id="btnBackToMenu">← Назад к играм</button>
+        <button type="button" class="btn btn-sm" id="btnBackToMenu">← К играм</button>
         <span class="badge" id="gameBadge"></span>
       </div>
 
@@ -754,7 +1517,7 @@
       <div id="gameInteractive"></div>
 
       <!-- Manual score panel: shown ONLY for find_weight -->
-      <div class="card hidden" id="manualScoreCard">
+      <div class="card card-festive hidden" id="manualScoreCard">
         <div class="row-between" style="margin-bottom:12px;">
           <h3 style="margin:0;">Счёт в этой игре</h3>
           <button type="button" class="btn btn-sm" id="btnResetGameScores">Сбросить</button>
@@ -765,11 +1528,11 @@
 
     <!-- VIEW: SCOREBOARD -->
     <div id="viewScores" class="hidden">
-      <h2>🏆 Общий зачёт вечера</h2>
+      <h2>🏆 Общий зачёт 2027</h2>
       <p>Автоматическая сумма баллов по всем играм с подсчётом очков в реальном времени.</p>
-      <div class="card" id="totalScoreList"></div>
+      <div class="card card-festive" id="totalScoreList"></div>
       <div class="card">
-        <h3>Игроки в комнате</h3>
+        <h3>👥 Игроки в комнате</h3>
         <p style="font-size:13px;">Если кто-то случайно зашёл дважды, можно удалить лишнего игрока.</p>
         <div id="playersManageList"></div>
       </div>
@@ -784,6 +1547,8 @@
   <button type="button" class="nav-btn" id="navScores">🏆<span>Счёт</span></button>
   <button type="button" class="nav-btn" id="navLogout">✏️<span>Персонаж</span></button>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -801,15 +1566,15 @@
     const fx = document.getElementById("bgFx");
     if (!fx) return;
     const bokehColors = [
-      "rgba(255, 224, 150, 0.22)",
-      "rgba(245, 185, 66, 0.18)",
-      "rgba(255, 170, 90, 0.16)",
+      "rgba(255, 212, 73, 0.22)",
+      "rgba(255, 79, 115, 0.16)",
+      "rgba(37, 214, 200, 0.16)",
       "rgba(255, 245, 210, 0.14)"
     ];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 14; i++) {
       const b = document.createElement("div");
       b.className = "bokeh";
-      const size = 28 + Math.random() * 90;
+      const size = 28 + Math.random() * 78;
       b.style.width = size + "px";
       b.style.height = size + "px";
       b.style.left = Math.random() * 100 + "%";
@@ -820,10 +1585,10 @@
       b.style.animationDelay = (-Math.random() * 10) + "s";
       fx.appendChild(b);
     }
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 28; i++) {
       const s = document.createElement("div");
       s.className = "star-dot";
-      const size = 2 + Math.random() * 3.5;
+      const size = 2 + Math.random() * 3;
       s.style.width = size + "px";
       s.style.height = size + "px";
       s.style.left = Math.random() * 100 + "%";
@@ -832,18 +1597,64 @@
       s.style.animationDelay = (-Math.random() * 5) + "s";
       fx.appendChild(s);
     }
-    for (let i = 0; i < 12; i++) {
-      const sp = document.createElement("div");
-      sp.className = "star-spark";
-      sp.style.setProperty("--sz", (12 + Math.random() * 16) + "px");
-      sp.style.left = Math.random() * 100 + "%";
-      sp.style.top = Math.random() * 100 + "%";
-      sp.style.setProperty("--dur", (2.8 + Math.random() * 3.5) + "s");
-      sp.style.animationDelay = (-Math.random() * 4) + "s";
-      fx.appendChild(sp);
-    }
   })();
 
+  // --- SUBTLE FESTIVE SNOWFALL ---
+  (function initSnow() {
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    const btnSnow = document.getElementById("btnSnow");
+    let running = true;
+    let flakes = [];
+    let rafId = null;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(54, Math.max(24, Math.floor(window.innerWidth / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.1 + Math.random() * 2.2,
+        vy: 0.35 + Math.random() * 0.72,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.18 + Math.random() * 0.40,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function tick() {
+      if (!running) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.phase += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.26;
+        if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+        if (f.x < -6) f.x = canvas.width + 6;
+        if (f.x > canvas.width + 6) f.x = -6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 250, 255, ${f.a.toFixed(2)})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    btnSnow.addEventListener("click", () => {
+      running = !running;
+      canvas.classList.toggle("paused", !running);
+      btnSnow.classList.toggle("off", !running);
+      if (running) tick();
+      else if (rafId) cancelAnimationFrame(rafId);
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    tick();
+  })();
+
+  // --- FIREBASE REALTIME DATABASE (PRESERVED 100%) ---
   const firebaseConfig = {
     apiKey: "AIzaSyASvWfFojqBmhmyvfmtGUTFiPDZK3p6Kaw",
     authDomain: "ny-party-2027-35939.firebaseapp.com",
@@ -869,36 +1680,295 @@
     }
   });
 
-  // --- AVATAR CONSTRUCTOR ---
-  const TOTAL_PARTS = 10;
+  // --- TOAST ---
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  // --- 40x40x40 CHARACTER CONSTRUCTOR DATA ---
+  const TOTAL_PARTS = 40;
+  const TOTAL_SCENES = 40;
+  const ASSET_VER = "5";
+
+  const HEAD_LIST = [
+    { id: 1,  name: "Крутой парень",              pairScene: 1  },
+    { id: 2,  name: "Бледный интроверт",          pairScene: 32 },
+    { id: 3,  name: "Нервный волшебник",          pairScene: 17 },
+    { id: 4,  name: "Ворчливый монстр",           pairScene: 21 },
+    { id: 5,  name: "Весёлый эльф",               pairScene: 9  },
+    { id: 6,  name: "Готическая девушка",         pairScene: 10 },
+    { id: 7,  name: "Гламурная блондинка",        pairScene: 19 },
+    { id: 8,  name: "Озорная бунтарка",           pairScene: 39 },
+    { id: 9,  name: "Дерзкая брюнетка",           pairScene: 34 },
+    { id: 10, name: "Трёхглазый инопланетянин",   pairScene: 2  },
+    { id: 11, name: "Тёмный Лорд",                pairScene: 18 },
+    { id: 12, name: "Паук-герой",                 pairScene: 28 },
+    { id: 13, name: "Ночной Рыцарь",              pairScene: 24 },
+    { id: 14, name: "Громила в респираторе",      pairScene: 31 },
+    { id: 15, name: "Женщина-Кошка",              pairScene: 15 },
+    { id: 16, name: "Пафосный Супергерой",        pairScene: 40 },
+    { id: 17, name: "Новогодний Клоун",           pairScene: 30 },
+    { id: 18, name: "Крепкий Орешек",             pairScene: 28 },
+    { id: 19, name: "Зелёный Мудрец",             pairScene: 3  },
+    { id: 20, name: "Всратая Бабуля",             pairScene: 11 },
+    { id: 21, name: "Усатый Сантехник",           pairScene: 27 },
+    { id: 22, name: "Странник с Дюны",            pairScene: 26 },
+    { id: 23, name: "Весёлый Зомбак",             pairScene: 37 },
+    { id: 24, name: "Болтливый Наёмник",          pairScene: 38 },
+    { id: 25, name: "Похмельный Санта",           pairScene: 36 },
+    { id: 26, name: "Жестяной Робот-Циник",       pairScene: 29 },
+    { id: 27, name: "Пухлый Ситком-Батя",         pairScene: 20 },
+    { id: 28, name: "Безумный Учёный",            pairScene: 22 },
+    { id: 29, name: "Психованный Енот",           pairScene: 13 },
+    { id: 30, name: "Призрак-Крик",               pairScene: 7  },
+    { id: 31, name: "Чёрный Властелин",           pairScene: 14 },
+    { id: 32, name: "Мастер Кунг-Фу",             pairScene: 35 },
+    { id: 33, name: "Космическая Принцесса",      pairScene: 9  },
+    { id: 34, name: "Королева Драконов",          pairScene: 25 },
+    { id: 35, name: "Снегурочка",                 pairScene: 12 },
+    { id: 36, name: "Дива-Праздник",              pairScene: 33 },
+    { id: 37, name: "Игрок #067",                 pairScene: 4  },
+    { id: 38, name: "Розовый Охранник",           pairScene: 23 },
+    { id: 39, name: "Киборг-Терминатор",          pairScene: 5  },
+    { id: 40, name: "Ведьмак-Охотник",            pairScene: 16 }
+  ];
+
+  const BODY_LIST = [
+    { id: 1,  name: "Кожаная косуха",              inPhrase: "в кожаной косухе с хлопушкой" },
+    { id: 2,  name: "Чёрный плащ",                 inPhrase: "в чёрном плаще с шампанским" },
+    { id: 3,  name: "Тёмная мантия",               inPhrase: "в мантии с полосатым шарфом" },
+    { id: 4,  name: "Новогодняя шуба",             inPhrase: "в новогодней шубе с зелёным пузом" },
+    { id: 5,  name: "Космический костюм",          inPhrase: "в космическом костюме с мишурой" },
+    { id: 6,  name: "Готическое платье",           inPhrase: "в готическом платье с пауком" },
+    { id: 7,  name: "Розовая шуба",                inPhrase: "в розовой шубе с золотыми цепями" },
+    { id: 8,  name: "Спортивная олимпийка",        inPhrase: "в олимпийке с полосатым леденцом" },
+    { id: 9,  name: "Бирюзовая майка",             inPhrase: "в бирюзовой майке с бенгальским огнём" },
+    { id: 10, name: "Леопардовая шуба",            inPhrase: "в леопардовой шубе с шампанским" },
+    { id: 11, name: "Броня Тёмного Лорда",         inPhrase: "в броне Тёмного Лорда с посохом-леденцом" },
+    { id: 12, name: "Костюм Паука-героя",          inPhrase: "в костюме Паука с клубком гирлянд" },
+    { id: 13, name: "Броня Ночного Рыцаря",        inPhrase: "в броне Рыцаря с кружкой какао" },
+    { id: 14, name: "Дублёнка с трубками",         inPhrase: "в дублёнке Бэйна с бокалом" },
+    { id: 15, name: "Комбез Кошки",                inPhrase: "в комбезе Кошки с бриллиантом" },
+    { id: 16, name: "Костюм Супергероя",           inPhrase: "в костюме Супергероя со снежным шаром" },
+    { id: 17, name: "Наряд Клоуна",                inPhrase: "в костюме Клоуна с шариком" },
+    { id: 18, name: "Майка Крепкого Орешка",       inPhrase: "в грязной майке с рацией" },
+    { id: 19, name: "Балахон Мудреца",             inPhrase: "в балахоне Мудреца с посохом" },
+    { id: 20, name: "Розовая ночнушка бабули",     inPhrase: "в розовой ночнушке бабули" },
+    { id: 21, name: "Комбинезон Сантехника",       inPhrase: "в комбинезоне Марио со звездой" },
+    { id: 22, name: "Стилсьют с Дюны",             inPhrase: "в стилсьюте Дюны с мартини" },
+    { id: 23, name: "Дырявый свитер зомби",        inPhrase: "в дырявом свитере зомби с подарком" },
+    { id: 24, name: "Свитер Наёмника",             inPhrase: "в свитере Наёмника с катанами и тако" },
+    { id: 25, name: "Халат Санты",                 inPhrase: "в халате Похмельного Санты с шампанским" },
+    { id: 26, name: "Корпус Робота",               inPhrase: "в корпусе Робота с пивом и заначкой" },
+    { id: 27, name: "Рубашка Ситком-Бати",         inPhrase: "в рубашке Ситком-Бати с кружкой пива" },
+    { id: 28, name: "Халат Безумного Учёного",     inPhrase: "в халате Учёного со светящейся колбой" },
+    { id: 29, name: "Жилет Енота",                 inPhrase: "в жилете Енота с пушкой-конфетти" },
+    { id: 30, name: "Балахон Призрака",            inPhrase: "в балахоне Призрака с огромным леденцом" },
+    { id: 31, name: "Портупея Властелина",         inPhrase: "в синей кожаной портупее с бокалом" },
+    { id: 32, name: "Жёлтый костюм Кунг-Фу",       inPhrase: "в жёлтом костюме Кунг-Фу с нунчаками" },
+    { id: 33, name: "Белое платье Принцессы",      inPhrase: "в белом платье Принцессы с бластером" },
+    { id: 34, name: "Мантия с драконом",           inPhrase: "в мантии Королевы с ручным дракончиком" },
+    { id: 35, name: "Шуба Снегурочки",             inPhrase: "в шубе Снегурочки с шампанским" },
+    { id: 36, name: "Диско-платье Дивы",           inPhrase: "в диско-платье Дивы с микрофоном" },
+    { id: 37, name: "Костюм игрока #067",          inPhrase: "в зелёном костюме #067 с печеньем" },
+    { id: 38, name: "Розовый комбинезон",          inPhrase: "в розовом костюме Охранника с подарком" },
+    { id: 39, name: "Косуха Киборга",              inPhrase: "в косухе Киборга с шарами и хлопушкой" },
+    { id: 40, name: "Доспех Ведьмака",             inPhrase: "в броне Ведьмака с мечами и эликсиром" }
+  ];
+
+  const SCENES = [
+    { id: 1,  cat: "ny",   emoji: "🎄", name: "Ёлка и оливье" },
+    { id: 2,  cat: "tr",   emoji: "🌴", name: "НГ под пальмой" },
+    { id: 3,  cat: "tr",   emoji: "🫖", name: "Балкон с чаем" },
+    { id: 4,  cat: "tr",   emoji: "🛂", name: "Очередь за ВНЖ" },
+    { id: 5,  cat: "meme", emoji: "🧶", name: "Ковёр 2027" },
+    { id: 6,  cat: "meme", emoji: "🐧", name: "Пингвин-нигилист" },
+    { id: 7,  cat: "meme", emoji: "🚪", name: "Бэкрумс 2027" },
+    { id: 8,  cat: "ny",   emoji: "🍺", name: "Ситком-бар" },
+    { id: 9,  cat: "pop",  emoji: "🛸", name: "Космо-диско" },
+    { id: 10, cat: "pop",  emoji: "🏰", name: "Готический замок" },
+    { id: 11, cat: "ny",   emoji: "🥂", name: "Застолье с роднёй" },
+    { id: 12, cat: "tr",   emoji: "🏠", name: "Турецкий дом" },
+    { id: 13, cat: "meme", emoji: "🚓", name: "Участок 2027" },
+    { id: 14, cat: "meme", emoji: "🛋️", name: "Тот самый диван" },
+    { id: 15, cat: "meme", emoji: "🏢", name: "Двор панелек" },
+    { id: 16, cat: "ny",   emoji: "🧖", name: "Зимняя баня" },
+    { id: 17, cat: "pop",  emoji: "🕯️", name: "Зал магии" },
+    { id: 18, cat: "pop",  emoji: "🛰️", name: "Мостик станции" },
+    { id: 19, cat: "pop",  emoji: "☕", name: "Кофейня 90-х" },
+    { id: 20, cat: "pop",  emoji: "📎", name: "Бумажный офис" },
+    { id: 21, cat: "pop",  emoji: "🖼️", name: "Гостиная ситкома" },
+    { id: 22, cat: "pop",  emoji: "🔬", name: "Гараж с порталом" },
+    { id: 23, cat: "pop",  emoji: "🔺", name: "Розовые лестницы" },
+    { id: 24, cat: "pop",  emoji: "🦇", name: "Тайная пещера" },
+    { id: 25, cat: "pop",  emoji: "⚔️", name: "Трон из мечей" },
+    { id: 26, cat: "pop",  emoji: "🏜️", name: "Пески и червь" },
+    { id: 27, cat: "pop",  emoji: "🍄", name: "Грибной мир" },
+    { id: 28, cat: "pop",  emoji: "🏙️", name: "Крыша небоскрёба" },
+    { id: 29, cat: "pop",  emoji: "🚀", name: "Мегаполис 3000" },
+    { id: 30, cat: "pop",  emoji: "🎪", name: "Жуткий цирк" },
+    { id: 31, cat: "pop",  emoji: "🚐", name: "Трейлер в пустыне" },
+    { id: 32, cat: "pop",  emoji: "🟢", name: "Цифровой дождь" },
+    { id: 33, cat: "tr",   emoji: "🏨", name: "Отель 5★ Турция" },
+    { id: 34, cat: "tr",   emoji: "🦩", name: "Бассейн All-Inc" },
+    { id: 35, cat: "tr",   emoji: "🏮", name: "Базар специй" },
+    { id: 36, cat: "meme", emoji: "🚃", name: "Плацкарт в НГ" },
+    { id: 37, cat: "meme", emoji: "🚌", name: "Маршрутка 2027" },
+    { id: 38, cat: "meme", emoji: "🛒", name: "Касса 31 декабря" },
+    { id: 39, cat: "meme", emoji: "🪩", name: "Клубный туалет" },
+    { id: 40, cat: "meme", emoji: "🎤", name: "Голубой огонёк" }
+  ];
+
   let headId = Math.min(TOTAL_PARTS, Math.max(1, parseInt(localStorage.getItem("nyp_head") || "1", 10) || 1));
   let bodyId = Math.min(TOTAL_PARTS, Math.max(1, parseInt(localStorage.getItem("nyp_body") || "1", 10) || 1));
+  let bgId = Math.min(TOTAL_SCENES, Math.max(0, parseInt(localStorage.getItem("nyp_bg") ?? "1", 10) || 0));
+  let activeSceneCat = "all";
 
   function pad2(n) { return String(n).padStart(2, "0"); }
-
-  function renderAvatar() {
-    document.getElementById("loginHeadImg").src = `avatars/head_${pad2(headId)}.png`;
-    document.getElementById("loginBodyImg").src = `avatars/body_${pad2(bodyId)}.png`;
-    localStorage.setItem("nyp_head", String(headId));
-    localStorage.setItem("nyp_body", String(bodyId));
-  }
-
-  function avatarHtml(h, b, sizeClass = "avatar-md") {
-    const safeH = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(h || 1, 10) || 1)));
-    const safeB = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(b || 1, 10) || 1)));
-    return `
-      <div class="${sizeClass}">
-        <img class="avatar-layer avatar-body" src="avatars/body_${safeB}.png" alt="">
-        <img class="avatar-layer avatar-head" src="avatars/head_${safeH}.png" alt="">
-      </div>
-    `;
-  }
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, (m) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
   }
+
+  // 3-layer LEGO avatar renderer (+ optional framed background scene for Lobby / Score cards!)
+  function avatarHtml(h, b, sizeClass = "avatar-md", playerBgId = 0) {
+    const safeH = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(h || 1, 10) || 1)));
+    const safeB = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(b || 1, 10) || 1)));
+    const safeBg = Math.min(TOTAL_SCENES, Math.max(0, parseInt(playerBgId || 0, 10) || 0));
+    const showBg = safeBg >= 1 && (sizeClass === "avatar-lg" || sizeClass === "avatar-score");
+    const frameClass = showBg ? "has-frame" : "frameless";
+    return `
+      <div class="${sizeClass} ${frameClass}">
+        ${showBg ? `<img class="avatar-bg-mini" src="backgrounds/bg_${pad2(safeBg)}.jpg?v=${ASSET_VER}" alt="" loading="lazy" decoding="async"><div class="avatar-bg-veil"></div>` : ""}
+        <div class="${showBg ? "avatar-fg-stack" : ""}" style="${showBg ? "" : "position:absolute;inset:0;"}">
+          <img class="avatar-layer avatar-body" src="avatars/body_${safeB}.png?v=${ASSET_VER}" alt="" loading="lazy" decoding="async">
+          <img class="avatar-layer avatar-head" src="avatars/head_${safeH}.png?v=${ASSET_VER}" alt="" loading="lazy" decoding="async">
+          <img class="avatar-layer avatar-collar" src="avatars/collar_${safeB}.png?v=${ASSET_VER}" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAvatar() {
+    const hObj = HEAD_LIST[headId - 1] || HEAD_LIST[0];
+    const bObj = BODY_LIST[bodyId - 1] || BODY_LIST[0];
+    const scObj = bgId >= 1 ? SCENES[bgId - 1] : null;
+
+    document.getElementById("loginHeadImg").src = `avatars/head_${pad2(headId)}.png?v=${ASSET_VER}`;
+    document.getElementById("loginBodyImg").src = `avatars/body_${pad2(bodyId)}.png?v=${ASSET_VER}`;
+    document.getElementById("loginCollarImg").src = `avatars/collar_${pad2(bodyId)}.png?v=${ASSET_VER}`;
+
+    const stage = document.getElementById("loginStage");
+    if (scObj) {
+      stage.classList.remove("no-bg");
+      document.getElementById("loginBgImg").src = `backgrounds/bg_${pad2(bgId)}.jpg?v=${ASSET_VER}`;
+      document.getElementById("loginSceneTag").textContent = `${scObj.emoji} ${scObj.name}`;
+    } else {
+      stage.classList.add("no-bg");
+      document.getElementById("loginSceneTag").textContent = "Прозрачный";
+    }
+
+    document.getElementById("loginStageTag").textContent = `H${pad2(headId)} × B${pad2(bodyId)}`;
+    document.getElementById("loginCharCaption").textContent = `${hObj.name} ${bObj.inPhrase}`;
+    document.getElementById("headStepperLabel").textContent = `${headId}/${TOTAL_PARTS} · ${hObj.name}`;
+    document.getElementById("bodyStepperLabel").textContent = `${bodyId}/${TOTAL_PARTS} · ${bObj.name}`;
+
+    localStorage.setItem("nyp_head", String(headId));
+    localStorage.setItem("nyp_body", String(bodyId));
+    localStorage.setItem("nyp_bg", String(bgId));
+
+    // Sync active rings in grids
+    document.querySelectorAll("#headPickerGrid .thumb-btn").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.id) === headId);
+    });
+    document.querySelectorAll("#bodyPickerGrid .thumb-btn").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.id) === bodyId);
+    });
+    document.querySelectorAll("#scenePickerGrid .scene-btn").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.id) === bgId);
+    });
+  }
+
+  function buildConstructorGrids() {
+    const hGrid = document.getElementById("headPickerGrid");
+    hGrid.innerHTML = HEAD_LIST.map((h) => `
+      <button type="button" class="thumb-btn thumb-head" data-id="${h.id}" title="${h.id}. ${escapeHtml(h.name)}">
+        <img src="avatars/head_${pad2(h.id)}.png?v=${ASSET_VER}" alt="" loading="lazy" decoding="async" />
+        <span class="thumb-num">${h.id}</span>
+      </button>
+    `).join("");
+    hGrid.querySelectorAll(".thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        headId = Number(btn.dataset.id);
+        renderAvatar();
+      });
+    });
+
+    const bGrid = document.getElementById("bodyPickerGrid");
+    bGrid.innerHTML = BODY_LIST.map((b) => `
+      <button type="button" class="thumb-btn thumb-body" data-id="${b.id}" title="${b.id}. ${escapeHtml(b.name)}">
+        <img src="avatars/body_${pad2(b.id)}.png?v=${ASSET_VER}" alt="" loading="lazy" decoding="async" />
+        <span class="thumb-num">${b.id}</span>
+      </button>
+    `).join("");
+    bGrid.querySelectorAll(".thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bodyId = Number(btn.dataset.id);
+        renderAvatar();
+      });
+    });
+
+    buildScenePickerGrid();
+  }
+
+  function buildScenePickerGrid() {
+    const sGrid = document.getElementById("scenePickerGrid");
+    const items = SCENES.filter((s) => activeSceneCat === "all" || s.cat === activeSceneCat);
+    const noneBtn = activeSceneCat === "all" ? `
+      <button type="button" class="scene-btn scene-btn-none" data-id="0" title="Без фона (прозрачный персонаж)">
+        <span>🚫</span><span>Без фона</span>
+      </button>
+    ` : "";
+    sGrid.innerHTML = noneBtn + items.map((sc) => `
+      <button type="button" class="scene-btn" data-id="${sc.id}" title="${sc.id}. ${sc.emoji} ${escapeHtml(sc.name)}">
+        <img src="backgrounds/bg_${pad2(sc.id)}.jpg?v=${ASSET_VER}" alt="" loading="lazy" decoding="async" />
+        <span class="scene-badge-mini">${sc.emoji} ${escapeHtml(sc.name)}</span>
+      </button>
+    `).join("");
+    sGrid.querySelectorAll(".scene-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bgId = Number(btn.dataset.id);
+        renderAvatar();
+      });
+    });
+    renderAvatar();
+  }
+
+  // Picker tabs switching
+  document.querySelectorAll(".picker-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll(".picker-tab").forEach((t) => t.classList.toggle("active", t === tab));
+      document.getElementById("tabPaneHead").classList.toggle("hidden", target !== "head");
+      document.getElementById("tabPaneBody").classList.toggle("hidden", target !== "body");
+      document.getElementById("tabPaneBg").classList.toggle("hidden", target !== "bg");
+    });
+  });
+
+  document.querySelectorAll("#sceneFilters .filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeSceneCat = pill.dataset.cat;
+      document.querySelectorAll("#sceneFilters .filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
+      buildScenePickerGrid();
+    });
+  });
 
   function stepPart(type, dir) {
     if (type === "head") {
@@ -909,16 +1979,27 @@
     renderAvatar();
   }
 
-  function randomFreak() {
-    let nextH, nextB;
-    let guard = 0;
+  function pickFrom(arr, exclude) {
+    const pool = arr.filter((x) => x !== exclude);
+    return pool[Math.floor(Math.random() * pool.length)] ?? arr[0];
+  }
+
+  function randomFreak(forceBgPool = null) {
+    let nextH, nextB, guard = 0;
     do {
       nextH = Math.floor(Math.random() * TOTAL_PARTS) + 1;
       nextB = Math.floor(Math.random() * TOTAL_PARTS) + 1;
       guard++;
-    } while ((nextH === nextB || (nextH === headId && nextB === bodyId)) && guard < 30);
+    } while ((nextH === nextB || (nextH === headId && nextB === bodyId)) && guard < 40);
     headId = nextH;
     bodyId = nextB;
+    if (forceBgPool) {
+      bgId = pickFrom(forceBgPool, bgId);
+    } else if (bgId > 0) {
+      let nextBg = bgId;
+      while (nextBg === bgId) nextBg = Math.floor(Math.random() * TOTAL_SCENES) + 1;
+      bgId = nextBg;
+    }
     renderAvatar();
   }
 
@@ -926,11 +2007,41 @@
   document.getElementById("btnHeadNext").addEventListener("click", () => stepPart("head", 1));
   document.getElementById("btnBodyPrev").addEventListener("click", () => stepPart("body", -1));
   document.getElementById("btnBodyNext").addEventListener("click", () => stepPart("body", 1));
-  document.getElementById("btnRandomFreak").addEventListener("click", randomFreak);
+  document.getElementById("btnRandomFreak").addEventListener("click", () => randomFreak());
+  document.getElementById("btnMatchPair").addEventListener("click", () => {
+    bodyId = headId;
+    bgId = (HEAD_LIST[headId - 1] || {}).pairScene || 1;
+    renderAvatar();
+    showToast("✨ Подобраны родное тело и тематический фон!");
+  });
 
-  renderAvatar();
+  document.getElementById("presetTurkey").addEventListener("click", () => {
+    randomFreak([2, 3, 4, 12, 33, 34, 35]);
+    showToast("🧿 Турецкий НГ 2027: 5★, пальмы, чай и ноль сглаза!");
+  });
+  document.getElementById("presetFeast").addEventListener("click", () => {
+    randomFreak([5, 11, 15, 16, 36, 37, 38, 40]);
+    showToast("🥂 Всратая классика 2027: родня, плацкарт, оливье и баня!");
+  });
+  document.getElementById("presetPolice").addEventListener("click", () => {
+    randomFreak([13]);
+    showToast("🚓 Встречаем 2027 в украшенном участке!");
+  });
+  document.getElementById("presetCouch").addEventListener("click", () => {
+    if (bgId !== 14) {
+      headId = 31;
+      bodyId = pickFrom([20, 31, 35, 36, 15, 6], bodyId);
+      bgId = 14;
+      renderAvatar();
+    } else {
+      randomFreak([14]);
+    }
+    showToast("🛋️ Тот самый новогодний диван — все в колпаках!");
+  });
 
-  // --- DATA: GAMES (12 games) ---
+  buildConstructorGrids();
+
+  // --- DATA: GAMES (12 games — 100% preserved rules & mechanics!) ---
   const GAMES = [
     {
       id: "cup_jump", cat: "Вслепую и на движение", icon: "🥤", title: "Раздави стаканчик вслепую", prop: "Повязка, стаканчики",
@@ -1043,6 +2154,12 @@
     }
   ];
 
+  const CAT_META = {
+    "Вслепую и на движение":     { icon: "🎄", color: "#ff4f73" },
+    "На точность, вес и ловкость": { icon: "⚖️", color: "#ffd449" },
+    "Словесные и угадайки":      { icon: "🎭", color: "#25d6c8" }
+  };
+
   const OPERA_TRACKS = [
     { title: "Моцарт — Ария Царицы Ночи (высокие писки)", q: "Queen of the Night aria Mozart" },
     { title: "Россини — Каватина Фигаро (Фигаро-Фигаро!)", q: "Largo al factotum Figaro" },
@@ -1129,6 +2246,7 @@
       name: myName,
       headId,
       bodyId,
+      bgId,
       joinedAt: Date.now()
     }).catch((err) => console.error("Firebase write error:", err));
 
@@ -1194,7 +2312,7 @@
   document.getElementById("btnEditAvatar").addEventListener("click", openCharacterEditor);
   document.getElementById("btnPickRandom").addEventListener("click", pickRandomGame);
   document.getElementById("btnBackToMenu").addEventListener("click", () => navigate("menu"));
-  document.getElementById("btnResetGameScores").addEventListener("click", () => window.resetCurrentGameScores());
+  document.getElementById("btnResetGameScores").addEventListener("click", () => resetCurrentGameScores());
   document.getElementById("navLobby").addEventListener("click", () => navigate("lobby"));
   document.getElementById("navMenu").addEventListener("click", () => navigate("menu"));
   document.getElementById("navScores").addEventListener("click", () => navigate("scores"));
@@ -1218,8 +2336,8 @@
 
     document.getElementById("lobbyPlayersGrid").innerHTML = players.map(p => `
       <div class="lobby-player-card ${p.id === myId ? "is-me" : ""}">
-        ${avatarHtml(p.headId, p.bodyId, "avatar-lg")}
-        <div class="lobby-player-name">${escapeHtml(p.name)}${p.id === myId ? " (вы)" : ""}</div>
+        ${avatarHtml(p.headId, p.bodyId, "avatar-lg", p.bgId)}
+        <div class="lobby-player-name">${p.id === myId ? "⭐ " : ""}${escapeHtml(p.name)}${p.id === myId ? " (вы)" : ""}</div>
       </div>
     `).join("") || `<p style="grid-column:1/-1;text-align:center;">Ожидание игроков...</p>`;
   }
@@ -1227,17 +2345,20 @@
   function renderMenu() {
     const container = document.getElementById("gamesMenuContainer");
     const cats = [...new Set(GAMES.map(g => g.cat))];
-    container.innerHTML = cats.map(cat => `
-      <div class="section-title">${cat}</div>
-      <div class="grid-games">
-        ${GAMES.filter(g => g.cat === cat).map(g => `
-          <div class="game-card" onclick="navigate('game','${g.id}')">
-            <div class="game-title">${g.icon} ${g.title}</div>
-            <span class="badge ${g.prop === 'Только телефоны' ? 'badge-blue' : ''}">${g.prop}</span>
-          </div>
-        `).join("")}
-      </div>
-    `).join("");
+    container.innerHTML = cats.map(cat => {
+      const meta = CAT_META[cat] || { icon: "🎄", color: "#ffd449" };
+      return `
+        <div class="section-title">${meta.icon} ${cat}</div>
+        <div class="grid-games">
+          ${GAMES.filter(g => g.cat === cat).map(g => `
+            <div class="game-card" style="--cat-color:${meta.color};" onclick="navigate('game','${g.id}')">
+              <div class="game-title"><span class="game-icon-pill">${g.icon}</span><span>${g.title}</span></div>
+              <span class="badge ${g.prop === 'Только телефоны' ? 'badge-blue' : ''}">${g.prop}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }).join("");
   }
 
   function renderGameShell() {
@@ -1264,24 +2385,28 @@
       id,
       name: data.name || "Игрок",
       headId: data.headId || 1,
-      bodyId: data.bodyId || 1
+      bodyId: data.bodyId || 1,
+      bgId: data.bgId || 0
     }));
   }
 
-  window.changeScore = function(gameId, playerId, delta) {
+  function changeScore(gameId, playerId, delta) {
     const cur = (((roomData.scores || {})[gameId] || {})[playerId]) || 0;
     set(ref(db, `rooms/${roomCode}/scores/${gameId}/${playerId}`), cur + delta);
-  };
+  }
+  window.changeScore = changeScore;
 
-  window.resetCurrentGameScores = function() {
+  function resetCurrentGameScores() {
     if (!confirm("Сбросить счёт только в этой игре?")) return;
     remove(ref(db, `rooms/${roomCode}/scores/${currentGameId}`));
-  };
+  }
+  window.resetCurrentGameScores = resetCurrentGameScores;
 
-  window.removePlayer = function(playerId) {
+  function removePlayer(playerId) {
     if (!confirm("Удалить этого игрока из комнаты?")) return;
     remove(ref(db, `rooms/${roomCode}/players/${playerId}`));
-  };
+  }
+  window.removePlayer = removePlayer;
 
   function renderGameScores() {
     const list = document.getElementById("gameScoreList");
@@ -1290,7 +2415,7 @@
     list.innerHTML = players.length
       ? `<div class="score-grid">${players.map(p => `
           <div class="score-card">
-            ${avatarHtml(p.headId, p.bodyId, "avatar-score")}
+            ${avatarHtml(p.headId, p.bodyId, "avatar-score", p.bgId)}
             <div class="score-card-name">${escapeHtml(p.name)}</div>
             <div class="score-card-controls">
               <button type="button" class="btn btn-sm" onclick="changeScore('${currentGameId}','${p.id}',-1)">−1</button>
@@ -1316,26 +2441,27 @@
     const maxSum = totals.length ? totals[0].sum : 0;
     document.getElementById("totalScoreList").innerHTML = totals.map((p, idx) => {
       const isLeader = p.sum > 0 && p.sum === maxSum;
+      const medal = isLeader ? "👑 " : (idx === 1 && p.sum > 0 ? "🥈 " : (idx === 2 && p.sum > 0 ? "🥉 " : `${idx + 1}. `));
       return `
         <div class="score-row ${isLeader ? "leader" : ""}">
           <div class="player-info">
-            ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
-            <span class="score-name">${isLeader ? "👑 " : `${idx + 1}. `}${escapeHtml(p.name)}</span>
+            ${avatarHtml(p.headId, p.bodyId, "avatar-md", 0)}
+            <span class="score-name">${medal}${escapeHtml(p.name)}</span>
           </div>
           <span class="score-val">${p.sum}</span>
         </div>
       `;
-    }).join("") || `<p>Нет данных</p>`;
+    }).join("") || `<p style="margin:0;">Пока нет данных — сыграйте первую игру!</p>`;
 
     document.getElementById("playersManageList").innerHTML = players.map(p => `
       <div class="score-row">
         <div class="player-info">
-          ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
+          ${avatarHtml(p.headId, p.bodyId, "avatar-md", 0)}
           <span class="score-name">${escapeHtml(p.name)} ${p.id === myId ? "(вы)" : ""}</span>
         </div>
         <button type="button" class="btn btn-sm btn-danger" onclick="removePlayer('${p.id}')">Удалить</button>
       </div>
-    `).join("");
+    `).join("") || `<p style="margin:0;">Комната пока пуста.</p>`;
   }
 
   // --- SYNC TIMER HELPERS ---
@@ -1382,7 +2508,7 @@
     } else {
       const ms = t.running ? Math.max(0, (t.endAt || Date.now()) - Date.now()) : (t.remaining || 0);
       el.textContent = formatMs(ms);
-      el.style.color = (t.running && ms === 0) ? "#e05263" : "var(--accent)";
+      el.style.color = (t.running && ms === 0) ? "#ff4f73" : "var(--accent)";
     }
   }, 100);
 
@@ -1390,20 +2516,20 @@
   window.startSyncedStopwatch = startSyncedStopwatch;
   window.stopSyncedTimer = stopSyncedTimer;
 
-  // --- INTERACTIVE PANELS PER GAME ---
+  // --- INTERACTIVE PANELS PER GAME (100% PRESERVED LOGIC + FESTIVE 2027 POLISH) ---
   function renderGameInteractive() {
     const box = document.getElementById("gameInteractive");
     const gid = currentGameId;
 
     if (gid === "obstacle") {
       box.innerHTML = `
-        <div class="card">
-          <div class="timer-box timer-huge">
-            <div style="font-size:14px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;">Секундомер трассы</div>
+        <div class="card card-festive">
+          <div class="timer-box timer-huge" style="margin-bottom:0;">
+            <div style="font-family:var(--font-comic);font-size:14px;color:var(--nazar);font-weight:700;">🚧 Секундомер трассы</div>
             <div class="timer-display" id="syncTimerDisplay">00:00.0</div>
             <div class="row" style="gap:12px;">
-              <button type="button" class="btn btn-primary btn-lg" onclick="startSyncedStopwatch()">▶ Старт</button>
-              <button type="button" class="btn btn-danger btn-lg" onclick="stopSyncedTimer()">⏸ Стоп</button>
+              <button type="button" class="btn btn-primary btn-display btn-lg" onclick="startSyncedStopwatch()">▶ Старт</button>
+              <button type="button" class="btn btn-danger btn-display btn-lg" onclick="stopSyncedTimer()">⏸ Стоп</button>
             </div>
           </div>
         </div>
@@ -1417,28 +2543,28 @@
     }
 
     if (gid === "cup_jump") {
-      box.innerHTML = `<div class="card"><div class="timer-box"><div style="font-size:13px;color:var(--muted);">Общий таймер</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
+      box.innerHTML = `<div class="card card-festive"><div class="timer-box" style="margin-bottom:0;"><div style="font-family:var(--font-comic);font-size:13.5px;color:var(--nazar);">⏱ Общий таймер</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
       return;
     }
 
     if (gid === "corpse") {
       const mode = ((roomData.corpse || {}).mode) || "six";
       const step = ((roomData.corpse || {}).step) || 1;
-      const stepText = step === 1 ? "Рисуем ГОЛОВУ (верх)" : step === 2 ? "Рисуем ТУЛОВИЩЕ (середина)" : "Рисуем НОГИ (низ)";
-      box.innerHTML = `<div class="card"><div class="pill-tabs"><div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div><div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div></div><div style="text-align:center;font-size:18px;font-weight:800;margin:8px 0;color:var(--accent);">${stepText}</div><div class="timer-box"><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(1)">1. Голова (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(2)">2. Туловище (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(3)">3. Ноги (45с)</button></div></div></div>`;
+      const stepText = step === 1 ? "🎅 Рисуем ГОЛОВУ (верх)" : step === 2 ? "🧥 Рисуем ТУЛОВИЩЕ (середина)" : "👢 Рисуем НОГИ (низ)";
+      box.innerHTML = `<div class="card card-festive"><div class="pill-tabs"><div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div><div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div></div><div style="text-align:center;font-family:var(--font-comic);font-size:18px;font-weight:800;margin:8px 0 12px;color:var(--accent);">${stepText}</div><div class="timer-box" style="margin-bottom:0;"><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(1)">1. Голова (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(2)">2. Туловище (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(3)">3. Ноги (45с)</button></div></div></div>`;
       return;
     }
 
     if (gid === "find_weight") {
       const target = (roomData.findWeight || {}).target || "—";
       box.innerHTML = `
-        <div class="card">
-          <div style="text-align:center;color:var(--muted);font-size:13px;">Цель раунда</div>
+        <div class="card card-festive">
+          <div style="text-align:center;font-family:var(--font-comic);color:var(--nazar);font-size:13.5px;">⚖️ Цель раунда</div>
           <div class="big-value">${target === "—" ? "—" : target + " г"}</div>
           <div class="row" style="margin-bottom:14px;">
-            <button type="button" class="btn btn-primary" onclick="genWeight()">🎲 Загадать вес (до 500 г)</button>
+            <button type="button" class="btn btn-primary btn-display" onclick="genWeight()">🎲 Загадать вес (до 500 г)</button>
           </div>
-          <div class="timer-box">
+          <div class="timer-box" style="margin-bottom:0;">
             <div class="timer-display" id="syncTimerDisplay">00:00</div>
             <div class="row">
               <button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button>
@@ -1465,31 +2591,31 @@
       const minDiff = sortedEntries.length ? sortedEntries[0].diff : null;
 
       box.innerHTML = `
-        <div class="card">
-          <h3>Ваш результат</h3>
+        <div class="card card-festive">
+          <h3>🥔 Ваш результат</h3>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <input type="number" step="0.1" id="halfA" placeholder="1-я половинка (г)" value="${myEntry.a ?? ""}" />
-            <input type="number" step="0.1" id="halfB" placeholder="2-я половинка (г)" value="${myEntry.b ?? ""}" />
+            <input type="number" step="0.1" id="halfA" placeholder="1-я часть (г)" value="${myEntry.a ?? ""}" />
+            <input type="number" step="0.1" id="halfB" placeholder="2-я часть (г)" value="${myEntry.b ?? ""}" />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="saveHalfResult()">Сохранить мой результат</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="saveHalfResult()">💾 Сохранить мой результат</button>
         </div>
 
         <div class="card">
           <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
-            <h3 style="margin:0;">Результаты раунда</h3>
+            <h3 style="margin:0;">📊 Результаты раунда</h3>
             <button type="button" class="btn btn-sm" onclick="resetHalfRound()">🔄 Новый раунд</button>
           </div>
           ${sortedEntries.length ? `
             ${sortedEntries.map((e, idx) => `
               <div class="score-row ${e.diff === minDiff ? "leader" : ""}">
                 <div class="player-info">
-                  ${avatarHtml(e.headId, e.bodyId, "avatar-md")}
+                  ${avatarHtml(e.headId, e.bodyId, "avatar-md", 0)}
                   <div>
                     <div class="score-name">${e.diff === minDiff ? "👑 " : `${idx + 1}. `}${escapeHtml(e.name)}</div>
                     <div style="font-size:12px;color:var(--muted);">${e.a} г / ${e.b} г</div>
                   </div>
                 </div>
-                <span class="score-val" style="font-size:18px;">Δ ${String(e.diff).replace(/\.0$/, "")} г</span>
+                <span class="score-val" style="font-size:17px;">Δ ${String(e.diff).replace(/\.0$/, "")} г</span>
               </div>
             `).join("")}
             ${ph.awarded ? `
@@ -1505,7 +2631,7 @@
 
     if (gid === "candles") {
       const task = (roomData.candles || {}).task || "Нажми кнопку ниже";
-      box.innerHTML = `<div class="card" style="text-align:center;"><div style="font-size:13px;color:var(--muted);">Задание</div><div style="font-size:22px;font-weight:800;margin:12px 0;color:var(--accent);">${task}</div><button type="button" class="btn btn-primary" onclick="genCandleTask()">🎲 Сгенерировать задание</button></div>`;
+      box.innerHTML = `<div class="card card-festive" style="text-align:center;"><div style="font-family:var(--font-comic);font-size:13.5px;color:var(--nazar);">🕯️ Задание раунда</div><div class="secret-word" style="font-size:21px;padding:18px 12px;">${escapeHtml(task)}</div><button type="button" class="btn btn-primary btn-display" onclick="genCandleTask()">🎲 Сгенерировать задание</button></div>`;
       return;
     }
 
@@ -1513,11 +2639,11 @@
       const op = roomData.operaRepeat || { title: "Нажми кнопку ниже", q: "" };
       const ytUrl = op.q ? `https://www.youtube.com/results?search_query=${encodeURIComponent(op.q)}` : "";
       box.innerHTML = `
-        <div class="card" style="text-align:center;">
-          <div style="font-size:13px;color:var(--muted);">Ария раунда</div>
-          <div style="font-size:20px;font-weight:800;margin:12px 0;color:var(--accent);">${escapeHtml(op.title)}</div>
+        <div class="card card-festive" style="text-align:center;">
+          <div style="font-family:var(--font-comic);font-size:13.5px;color:var(--nazar);">🎭 Ария раунда</div>
+          <div class="secret-word" style="font-size:20px;padding:18px 12px;">${escapeHtml(op.title)}</div>
           <div class="row" style="gap:10px;">
-            <button type="button" class="btn btn-primary" onclick="genOperaTrack()">🎲 Выбрать арию</button>
+            <button type="button" class="btn btn-primary btn-display" onclick="genOperaTrack()">🎲 Выбрать арию</button>
             ${ytUrl ? `<a class="btn btn-danger" href="${ytUrl}" target="_blank" rel="noopener">▶ Послушать на YouTube</a>` : ""}
           </div>
         </div>
@@ -1531,23 +2657,23 @@
       const curWord = sa.currentWord || "—";
       const speakerPlayer = getPlayers().find(p => p.id === sa.speakerId);
       box.innerHTML = `
-        <div class="card">
+        <div class="card card-festive">
           <div class="timer-box">
             ${speakerPlayer ? `
-              <div style="margin-bottom:6px;">${avatarHtml(speakerPlayer.headId, speakerPlayer.bodyId, "avatar-md")}</div>
-              <div style="font-size:14px;color:var(--muted);">Объясняет: <b style="color:#fff;">${escapeHtml(speakerPlayer.name)}</b></div>
+              <div style="display:flex;justify-content:center;margin-bottom:6px;">${avatarHtml(speakerPlayer.headId, speakerPlayer.bodyId, "avatar-md", 0)}</div>
+              <div style="font-family:var(--font-comic);font-size:14.5px;color:var(--muted);">Объясняет: <b style="color:#fff;">${escapeHtml(speakerPlayer.name)}</b></div>
             ` : `<div style="font-size:14px;color:var(--muted);">Раунд ещё не начат</div>`}
             <div class="timer-display" id="syncTimerDisplay">00:00</div>
-            <div style="font-size:14px;margin-bottom:12px;">Угадано за раунд: <b style="color:var(--accent);">${sa.roundScore || 0}</b></div>
+            <div style="font-size:14px;margin-bottom:12px;">Угадано за раунд: <b style="color:var(--accent);font-size:16px;">${sa.roundScore || 0}</b></div>
             <div class="row">
               <button type="button" class="btn btn-primary btn-sm" onclick="nextAliasSpeaker()">🎲 Следующий игрок (60с)</button>
-              <button type="button" class="btn btn-sm" onclick="restartAliasRound()">🔄 Перезапустить раунд</button>
+              <button type="button" class="btn btn-sm" onclick="restartAliasRound()">🔄 Перезапустить</button>
               ${sa.speakerId ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">⏸ Стоп</button>` : ""}
             </div>
           </div>
 
           ${isMe ? `
-            <div class="secret-word" style="font-size:22px;">${curWord}</div>
+            <div class="secret-word" style="font-size:21px;">${escapeHtml(curWord)}</div>
             <div class="row">
               <button type="button" class="btn btn-danger" style="flex:1;" onclick="aliasNext(false)">Пропустить</button>
               <button type="button" class="btn btn-success" style="flex:1;" onclick="aliasNext(true)">Угадали (+1)</button>
@@ -1575,7 +2701,7 @@
       }
 
       box.innerHTML = `
-        <div class="card">
+        <div class="card card-festive">
           <div class="row" style="margin-bottom:12px;">
             <button type="button" class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button>
             <button type="button" class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button>
@@ -1584,17 +2710,17 @@
           ${winnerBanner}
 
           ${myWord ? `
-            <div style="text-align:center;font-size:13px;color:var(--muted);">Ваше секретное слово (никому не показывайте!):</div>
+            <div style="text-align:center;font-size:13px;color:var(--nazar);font-weight:800;">🤫 Ваше секретное слово (никому не показывайте!):</div>
             <div class="secret-word">${escapeHtml(myWord)}</div>
           ` : `<p style="text-align:center;">Нажмите «Раздать слова» — у каждого игрока автоматически появится его личное слово.</p>`}
 
-          <h3 style="margin-top:12px;">Голосование / Выбывшие</h3>
+          <h3 style="margin-top:14px;">🗳️ Голосование / Выбывшие</h3>
           ${players.map(p => {
             const isOut = !!eliminated[p.id];
             return `
-              <div class="score-row" style="${isOut ? 'opacity:0.45;' : ''}">
+              <div class="score-row" style="${isOut ? 'opacity:0.48;' : ''}">
                 <div class="player-info">
-                  ${avatarHtml(p.headId, p.bodyId, "avatar-md")}
+                  ${avatarHtml(p.headId, p.bodyId, "avatar-md", 0)}
                   <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span>
                 </div>
                 <button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
@@ -1636,11 +2762,11 @@
       }
 
       box.innerHTML = `
-        <div class="card">
+        <div class="card card-festive">
           <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
             <div class="row">
-              <span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">Красные: ${redLeft}</span>
-              <span class="badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">Синие: ${blueLeft}</span>
+              <span class="badge" style="background:rgba(239,68,68,0.22);border-color:rgba(239,68,68,0.5);color:#fecaca;">🔴 Красные: ${redLeft}</span>
+              <span class="badge" style="background:rgba(59,130,246,0.22);border-color:rgba(59,130,246,0.5);color:#bfdbfe;">🔵 Синие: ${blueLeft}</span>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="newCodenamesBoard()">🔄 Новое поле</button>
           </div>
@@ -1653,19 +2779,19 @@
                 let cls = "cn-cell";
                 if (c.revealed) cls += ` rev-${c.team}`;
                 else if (isCaptain) cls += ` cap-${c.team}`;
-                return `<div class="${cls}" onclick="revealCnCell(${idx})">${c.word}</div>`;
+                return `<div class="${cls}" onclick="revealCnCell(${idx})">${escapeHtml(c.word)}</div>`;
               }).join("")}
             </div>
-            <p style="font-size:12px;text-align:center;margin:8px 0 0 0;">
+            <p style="font-size:12.5px;text-align:center;margin:8px 0 0 0;">
               ${cn.startTeam === 'red' ? 'Первыми ходят <b style="color:#fca5a5;">Красные</b> (9 слов)' : 'Первыми ходят <b style="color:#93c5fd;">Синие</b> (9 слов)'}
             </p>
-          ` : `<p style="text-align:center;padding:20px 0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов и случайно поделить команды.</p>`}
+          ` : `<p style="text-align:center;padding:18px 0;margin:0;">Нажмите «Новое поле», чтобы сгенерировать 25 слов и случайно поделить команды.</p>`}
         </div>
       `;
     }
   }
 
-  // --- GAME ACTIONS ---
+  // --- GAME ACTIONS (100% PRESERVED FIREBASE PATHS & LOGIC!) ---
   window.setCorpseMode = (mode) => update(ref(db, `rooms/${roomCode}/corpse`), { mode });
   window.corpseStep = (step) => { update(ref(db, `rooms/${roomCode}/corpse`), { step }); startSyncedTimer(45); };
 
@@ -1699,7 +2825,14 @@
   };
 
   window.genCandleTask = () => {
-    const tasks = ["Задуть МАКСИМУМ свечей с одного выдоха","Задуть РОВНО 3 свечи","Задуть РОВНО 4 свечи","Задуть РОВНО 2 свечи","Оставить гореть ровно 1 свечу","Задуть свечи с расстояния вытянутой руки"];
+    const tasks = [
+      "Задуть МАКСИМУМ свечей с одного выдоха",
+      "Задуть РОВНО 3 свечи",
+      "Задуть РОВНО 4 свечи",
+      "Задуть РОВНО 2 свечи",
+      "Оставить гореть ровно 1 свечу",
+      "Задуть свечи с расстояния вытянутой руки"
+    ];
     set(ref(db, `rooms/${roomCode}/candles`), { task: tasks[Math.floor(Math.random() * tasks.length)] });
   };
 
