@@ -6,7 +6,6 @@
   <title>Новогодняя вечеринка 2027 · NY Party</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d47d9' stroke='%23070b14' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%23f7fbff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2326c9e8'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23070b14'/%3E%3Ccircle cx='14.4' cy='14.2' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E" />
 
-  <!-- Festive Cyrillic Google Fonts matching V3 Character Constructor -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@600;700;800;900&family=Shantell+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
@@ -64,7 +63,6 @@
       overflow-x: hidden;
     }
 
-    /* Gentle snowfall canvas */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -76,7 +74,6 @@
     }
     #snowCanvas.paused { opacity: 0; }
 
-    /* Twinkling golden bokeh & stars layer */
     .bg-fx {
       position: fixed;
       inset: 0;
@@ -107,7 +104,7 @@
       100% { transform: translate(12px, -16px) scale(1.06); opacity: 0.45; }
     }
 
-    /* Top festive twinkling garland + sticky header */
+    /* Top chrome */
     .top-chrome {
       position: sticky;
       top: 0;
@@ -155,14 +152,12 @@
       gap: 9px;
       min-width: 0;
     }
-
     .nazar-icon {
       width: 24px;
       height: 24px;
       flex-shrink: 0;
       filter: drop-shadow(1px 2px 0 #060911);
     }
-
     .brand-title {
       font-family: var(--font-display);
       font-size: clamp(16px, 4.2vw, 22px);
@@ -181,7 +176,6 @@
       gap: 7px;
       flex-shrink: 0;
     }
-
     .snow-pill {
       background: var(--bg-panel);
       color: var(--text);
@@ -212,7 +206,6 @@
       border: 2px solid var(--ink);
       box-shadow: var(--shadow-sm);
     }
-
     .status-dot {
       width: 8px;
       height: 8px;
@@ -223,6 +216,50 @@
     .status-dot.off {
       background: var(--red);
       box-shadow: 0 0 8px rgba(229, 72, 97, 0.8);
+    }
+
+    /* Active Game Invite Banner */
+    .active-game-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100vw - 24px);
+      max-width: 520px;
+      background: linear-gradient(135deg, #25365a 0%, #152038 100%);
+      border: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: popIn 0.25s ease;
+    }
+    .active-game-text {
+      min-width: 0;
+      font-family: var(--font-comic);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fffdf5;
+      line-height: 1.25;
+    }
+    .active-game-text small {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .active-game-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .container {
@@ -258,7 +295,6 @@
       font-weight: 600;
     }
 
-    /* FESTIVE COMIC CARD */
     .card {
       position: relative;
       background: linear-gradient(180deg, rgba(25, 36, 61, 0.94) 0%, rgba(17, 25, 44, 0.95) 100%);
@@ -279,7 +315,7 @@
       background: linear-gradient(90deg, var(--cranberry), var(--accent), var(--nazar), var(--pine), var(--accent));
     }
 
-    /* === LOGIN / 40x40x40 AVATAR CONSTRUCTOR === */
+    /* === LOGIN / 40x40x40 CHARACTER CONSTRUCTOR === */
     .constructor-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -312,6 +348,7 @@
       background:
         radial-gradient(circle at 50% 42%, rgba(45, 64, 108, 0.72), rgba(14, 21, 38, 0.95));
       user-select: none;
+      touch-action: pan-y;
     }
 
     .avatar-stage.no-bg {
@@ -348,10 +385,38 @@
       position: absolute;
       inset: 0;
       z-index: 2;
+      pointer-events: none;
       filter:
         drop-shadow(0 10px 18px rgba(4, 7, 16, 0.64))
         drop-shadow(0 0 2px rgba(255, 248, 232, 0.28));
     }
+
+    /* Overlay arrows right on the character stage (Head top / Body bottom) */
+    .stage-arrow {
+      position: absolute;
+      z-index: 8;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: rgba(12, 18, 32, 0.78);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(4px);
+    }
+    .stage-arrow:active { transform: scale(0.92); }
+    .stage-arrow.left  { left: 8px; }
+    .stage-arrow.right { right: 8px; }
+    .stage-arrow.head-row { top: 30%; transform: translateY(-50%); }
+    .stage-arrow.body-row { top: 72%; transform: translateY(-50%); }
+    .stage-arrow.head-row:active,
+    .stage-arrow.body-row:active { transform: translateY(-50%) scale(0.92); }
 
     .stage-badges {
       position: absolute;
@@ -402,7 +467,7 @@
       justify-content: center;
     }
 
-    /* Avatar renderer sizes everywhere in the app (3-layer LEGO sandwich + optional framed BG!) */
+    /* Avatar renderer sizes everywhere in the app */
     .avatar-layer {
       position: absolute;
       inset: 0;
@@ -491,14 +556,12 @@
       filter: drop-shadow(0 6px 10px rgba(4, 7, 16, 0.55));
     }
 
-    /* Random + Match + Presets inside constructor */
     .ctor-cta-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       margin-bottom: 8px;
     }
-
     .btn-random-avatar {
       background: linear-gradient(180deg, #ffe366 0%, #f4b217 100%) !important;
       color: #140e02 !important;
@@ -537,7 +600,7 @@
     .preset-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .preset-btn:active { transform: translate(2px, 2px); box-shadow: none; }
 
-    /* Compact 3-Tab Visual Picker (Head / Body / Scene) */
+    /* Compact 3-Tab Horizontal Carousel Picker (NO overlapping on mobile!) */
     .picker-shell {
       background: var(--bg-deep);
       border: 2.5px solid var(--ink);
@@ -546,7 +609,6 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
-
     .picker-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -563,7 +625,6 @@
       padding: 9px 6px;
       cursor: pointer;
       border-right: 2px solid var(--ink);
-      transition: background 0.14s ease, color 0.14s ease;
     }
     .picker-tab:last-child { border-right: none; }
     .picker-tab.active[data-tab="head"] {
@@ -603,23 +664,49 @@
       text-overflow: ellipsis;
     }
 
-    .thumb-grid {
+    /* Horizontal Carousel Row */
+    .carousel-wrap {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: 32px minmax(0, 1fr) 32px;
       gap: 6px;
-      max-height: 204px;
-      overflow-y: auto;
-      padding: 3px 4px 3px 2px;
-      scrollbar-width: thin;
-      scrollbar-color: #465882 #0c1220;
+      align-items: center;
     }
-    @media (max-width: 440px) {
-      .thumb-grid { grid-template-columns: repeat(5, 1fr); }
+    .carousel-nav {
+      width: 32px;
+      height: 54px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #1a2642;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
+    .carousel-nav:active { transform: scale(0.94); }
+
+    .thumb-carousel {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .thumb-carousel::-webkit-scrollbar { display: none; }
 
     .thumb-btn {
       position: relative;
-      aspect-ratio: 1 / 1;
+      flex: 0 0 60px;
+      width: 60px;
+      height: 60px;
+      scroll-snap-align: center;
       border: 2.5px solid #35476e;
       background: radial-gradient(circle at 50% 42%, #2b3c64 0%, #151e34 100%);
       cursor: pointer;
@@ -632,7 +719,6 @@
       box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(255, 212, 73, 0.35);
     }
 
-    /* Circular ornament medallions for heads — faces centered! */
     .thumb-head { border-radius: 50%; }
     .thumb-head img {
       width: 100%; height: 100%;
@@ -648,7 +734,6 @@
       padding: 0 4.5px; font-size: 8.5px;
     }
 
-    /* Rounded cards for bodies */
     .thumb-body { border-radius: 11px; }
     .thumb-body img {
       width: 100%; height: 100%;
@@ -668,7 +753,6 @@
       line-height: 1.2; pointer-events: none;
     }
 
-    /* Background scene filter pills + 4-col grid */
     .scene-filters {
       display: flex;
       align-items: center;
@@ -693,23 +777,13 @@
       border-color: var(--accent);
     }
 
-    .scene-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      max-height: 192px;
-      overflow-y: auto;
-      padding: 3px 4px 3px 2px;
-      scrollbar-width: thin;
-      scrollbar-color: #465882 #0c1220;
-    }
-    @media (max-width: 440px) {
-      .scene-grid { grid-template-columns: repeat(3, 1fr); }
-    }
     .scene-btn {
       position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 9px;
+      flex: 0 0 88px;
+      width: 88px;
+      height: 66px;
+      scroll-snap-align: center;
+      border-radius: 10px;
       border: 2.5px solid var(--ink);
       overflow: hidden;
       cursor: pointer;
@@ -770,7 +844,7 @@
       margin-bottom: 4px;
     }
 
-    /* === LOBBY (Kahoot-style festive cards) === */
+    /* === LOBBY === */
     .lobby-hero {
       position: relative;
       text-align: center;
@@ -789,7 +863,6 @@
       height: 4px;
       background: linear-gradient(90deg, var(--cranberry), var(--accent), var(--nazar), var(--pine));
     }
-
     .lobby-pill-sub {
       display: inline-flex;
       align-items: center;
@@ -804,7 +877,6 @@
       color: var(--nazar);
       margin-bottom: 6px;
     }
-
     .room-code-big {
       display: block;
       font-family: var(--font-display);
@@ -815,7 +887,6 @@
       text-shadow: 3px 3px 0 #060911, 0 0 26px rgba(255, 212, 73, 0.35);
       margin: 2px 0 6px;
     }
-
     .lobby-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
@@ -823,7 +894,6 @@
       margin: 16px 0 20px;
       justify-items: center;
     }
-
     .lobby-player-card {
       text-align: center;
       animation: popIn 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
@@ -831,12 +901,10 @@
       flex-direction: column;
       align-items: center;
     }
-
     .lobby-player-card.is-me .avatar-lg.has-frame {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent), var(--shadow-comic);
     }
-
     .lobby-player-name {
       margin-top: 7px;
       display: inline-block;
@@ -855,7 +923,6 @@
       background: linear-gradient(180deg, #ffe066, #f0ac1a);
       color: #140e02;
     }
-
     @keyframes popIn {
       from { transform: scale(0.84); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
@@ -934,7 +1001,6 @@
       align-items: center;
       gap: 6px;
     }
-
     .grid-games {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -943,7 +1009,6 @@
     @media (max-width: 520px) {
       .grid-games { grid-template-columns: 1fr; }
     }
-
     .game-card {
       position: relative;
       background: linear-gradient(180deg, #1b2844 0%, #131d32 100%);
@@ -971,7 +1036,6 @@
       transform: translateY(-2px);
     }
     .game-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #060911; }
-
     .game-title {
       font-family: var(--font-comic);
       font-weight: 700;
@@ -994,7 +1058,6 @@
       font-size: 18px;
       flex-shrink: 0;
     }
-
     .badge {
       display: inline-block;
       font-size: 11.5px;
@@ -1012,7 +1075,6 @@
       color: var(--nazar);
     }
 
-    /* === RULES & TIMERS === */
     details.rules {
       background: linear-gradient(180deg, #17223a 0%, #11192c 100%);
       border: 2.5px solid var(--ink);
@@ -1070,7 +1132,6 @@
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; }
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* === SCORE CARDS & LEADERBOARD === */
     .score-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1105,14 +1166,12 @@
       gap: 8px;
       width: 100%;
     }
-
     .player-info {
       display: flex;
       align-items: center;
       gap: 11px;
       min-width: 0;
     }
-
     .score-row {
       display: flex;
       align-items: center;
@@ -1129,7 +1188,6 @@
       border-color: var(--accent);
       background: linear-gradient(135deg, rgba(255, 212, 73, 0.18), rgba(18, 27, 46, 0.96));
     }
-
     .score-name {
       font-family: var(--font-comic);
       font-weight: 700;
@@ -1154,7 +1212,6 @@
       text-shadow: 3px 3px 0 #060911;
     }
 
-    /* === CODENAMES 18+ FESTIVE COMIC CARDS === */
     .cn-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1199,7 +1256,6 @@
     .cn-cell.cap-blue { border: 3px solid #2563eb; background: #dbeafe; color: #1e3a8a; }
     .cn-cell.cap-neutral { border: 3px solid #94a3b8; background: #e2e8f0; color: #334155; }
     .cn-cell.cap-assassin { border: 3px solid #ef4444; background: #18141f; color: #fca5a5; }
-
     .cn-cell.rev-red { background: linear-gradient(180deg, #ef4444, #b91c1c) !important; color: #fff !important; border-color: #070b14 !important; }
     .cn-cell.rev-blue { background: linear-gradient(180deg, #3b82f6, #1d4ed8) !important; color: #fff !important; border-color: #070b14 !important; }
     .cn-cell.rev-neutral { background: #64748b !important; color: #f1f5f9 !important; border-color: #070b14 !important; opacity: 0.78; }
@@ -1255,7 +1311,6 @@
       color: #140e02;
     }
 
-    /* === BOTTOM NAVIGATION DOCK === */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1270,7 +1325,6 @@
       z-index: 60;
       box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
     }
-
     .nav-btn {
       background: transparent;
       border: 2px solid transparent;
@@ -1285,7 +1339,6 @@
       gap: 2px;
       cursor: pointer;
       padding: 4px 12px;
-      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .nav-btn.active {
       color: var(--accent);
@@ -1325,6 +1378,18 @@
 <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
+<!-- Popup banner when another player launches a game -->
+<div class="active-game-banner hidden" id="activeGameBanner">
+  <div class="active-game-text" id="activeGameBannerText">
+    <small>Сейчас запущена игра</small>
+    🎮 Игра
+  </div>
+  <div class="active-game-actions">
+    <button type="button" class="btn btn-primary btn-sm" id="btnJoinActiveGame">Перейти</button>
+    <button type="button" class="btn btn-sm" id="btnCloseActiveBanner" aria-label="Закрыть">✕</button>
+  </div>
+</div>
+
 <div class="top-chrome">
   <div class="garland-strip" aria-hidden="true">
     <svg class="garland-svg" viewBox="0 0 1000 22" preserveAspectRatio="none">
@@ -1346,7 +1411,7 @@
     </svg>
   </div>
   <header>
-    <div class="brand" title="Талисман на 2027 год: от сглаза, плохой погоды и кривого ВНЖ">
+    <div class="brand" title="Талисман на 2027 год">
       <svg class="nazar-icon" viewBox="0 0 28 28" aria-hidden="true">
         <circle cx="14" cy="14" r="13" fill="#0d47d9" stroke="#060911" stroke-width="2"/>
         <circle cx="14" cy="14" r="8.2" fill="#f7fbff"/>
@@ -1374,10 +1439,9 @@
         <h2 style="margin:0;">Собери своего урода 🎄</h2>
         <span class="badge">40×40×40 · НГ 2027</span>
       </div>
-      <p style="font-size:13.5px;margin-bottom:12px;">Выбери голову, тело и фон, введи имя — и залетай в общее лобби!</p>
+      <p style="font-size:13.5px;margin-bottom:12px;">Листай голову и тело прямо на персонаже (стрелки или свайп) и выбирай фон в ленте!</p>
 
       <div class="constructor-layout">
-        <!-- Left/Top: Live 4-layer Character Stage -->
         <div class="stage-col">
           <div class="avatar-stage" id="loginStage">
             <div class="stage-badges">
@@ -1391,11 +1455,16 @@
               <img id="loginHeadImg" class="avatar-layer avatar-head" src="avatars/head_01.png?v=5" alt="Голова" />
               <img id="loginCollarImg" class="avatar-layer avatar-collar" src="avatars/collar_01.png?v=5" alt="" />
             </div>
+
+            <!-- Overlay arrows on character -->
+            <button type="button" class="stage-arrow left head-row" id="stageHeadPrev" aria-label="Предыдущая голова">◀</button>
+            <button type="button" class="stage-arrow right head-row" id="stageHeadNext" aria-label="Следующая голова">▶</button>
+            <button type="button" class="stage-arrow left body-row" id="stageBodyPrev" aria-label="Предыдущее тело">◀</button>
+            <button type="button" class="stage-arrow right body-row" id="stageBodyNext" aria-label="Следующее тело">▶</button>
           </div>
           <div class="char-caption" id="loginCharCaption">Крутой парень в кожаной косухе с хлопушкой</div>
         </div>
 
-        <!-- Right/Bottom: Randomizers, Presets, 3-Tab Visual Picker & Join -->
         <div>
           <div class="ctor-cta-row">
             <button type="button" class="btn btn-random-avatar" id="btnRandomFreak">🎲 Случайный урод</button>
@@ -1416,27 +1485,32 @@
               <button type="button" class="picker-tab" data-tab="bg">🎬 Фон</button>
             </div>
 
-            <!-- Tab: HEAD (40 circular medallions) -->
             <div class="picker-body" id="tabPaneHead">
               <div class="avatar-stepper">
                 <button type="button" class="btn btn-sm" id="btnHeadPrev" aria-label="Предыдущая голова">◀</button>
                 <div class="stepper-label" id="headStepperLabel">1/40 · Крутой парень</div>
                 <button type="button" class="btn btn-sm" id="btnHeadNext" aria-label="Следующая голова">▶</button>
               </div>
-              <div class="thumb-grid" id="headPickerGrid"></div>
+              <div class="carousel-wrap">
+                <button type="button" class="carousel-nav" data-scroll="headPickerGrid" data-dir="-1" aria-label="Листать влево">◀</button>
+                <div class="thumb-carousel" id="headPickerGrid"></div>
+                <button type="button" class="carousel-nav" data-scroll="headPickerGrid" data-dir="1" aria-label="Листать вправо">▶</button>
+              </div>
             </div>
 
-            <!-- Tab: BODY (40 cards) -->
             <div class="picker-body hidden" id="tabPaneBody">
               <div class="avatar-stepper">
                 <button type="button" class="btn btn-sm" id="btnBodyPrev" aria-label="Предыдущее тело">◀</button>
                 <div class="stepper-label" id="bodyStepperLabel">1/40 · Кожаная косуха</div>
                 <button type="button" class="btn btn-sm" id="btnBodyNext" aria-label="Следующее тело">▶</button>
               </div>
-              <div class="thumb-grid" id="bodyPickerGrid"></div>
+              <div class="carousel-wrap">
+                <button type="button" class="carousel-nav" data-scroll="bodyPickerGrid" data-dir="-1" aria-label="Листать влево">◀</button>
+                <div class="thumb-carousel" id="bodyPickerGrid"></div>
+                <button type="button" class="carousel-nav" data-scroll="bodyPickerGrid" data-dir="1" aria-label="Листать вправо">▶</button>
+              </div>
             </div>
 
-            <!-- Tab: BACKGROUNDS (40 scenes + transparent + categories) -->
             <div class="picker-body hidden" id="tabPaneBg">
               <div class="scene-filters" id="sceneFilters">
                 <button type="button" class="filter-pill active" data-cat="all">Все (40)</button>
@@ -1445,7 +1519,11 @@
                 <button type="button" class="filter-pill" data-cat="meme">🤪 Всратые</button>
                 <button type="button" class="filter-pill" data-cat="ny">🎄 НГ</button>
               </div>
-              <div class="scene-grid" id="scenePickerGrid"></div>
+              <div class="carousel-wrap">
+                <button type="button" class="carousel-nav" data-scroll="scenePickerGrid" data-dir="-1" aria-label="Листать влево">◀</button>
+                <div class="thumb-carousel" id="scenePickerGrid"></div>
+                <button type="button" class="carousel-nav" data-scroll="scenePickerGrid" data-dir="1" aria-label="Листать вправо">▶</button>
+              </div>
             </div>
           </div>
 
@@ -1468,7 +1546,6 @@
 
   <!-- MAIN APP -->
   <div id="appScreen" class="hidden">
-    <!-- VIEW: LOBBY (Kahoot-style) -->
     <div id="viewLobby">
       <div class="lobby-hero">
         <div class="lobby-pill-sub">🧿 Оливье, турецкий чай и ноль сглаза</div>
@@ -1485,7 +1562,6 @@
       </div>
     </div>
 
-    <!-- VIEW: MENU -->
     <div id="viewMenu" class="hidden">
       <div class="card card-festive" style="padding:13px 15px;margin-bottom:12px;">
         <div class="row-between" style="flex-wrap:wrap;">
@@ -1496,11 +1572,9 @@
           <button type="button" class="btn btn-primary btn-sm btn-display" id="btnPickRandom">🎲 Случайная</button>
         </div>
       </div>
-
       <div id="gamesMenuContainer"></div>
     </div>
 
-    <!-- VIEW: GAME DETAIL -->
     <div id="viewGame" class="hidden">
       <div class="row-between" style="margin-bottom:10px;">
         <button type="button" class="btn btn-sm" id="btnBackToMenu">← К играм</button>
@@ -1516,7 +1590,6 @@
 
       <div id="gameInteractive"></div>
 
-      <!-- Manual score panel: shown ONLY for find_weight -->
       <div class="card card-festive hidden" id="manualScoreCard">
         <div class="row-between" style="margin-bottom:12px;">
           <h3 style="margin:0;">Счёт в этой игре</h3>
@@ -1526,7 +1599,6 @@
       </div>
     </div>
 
-    <!-- VIEW: SCOREBOARD -->
     <div id="viewScores" class="hidden">
       <h2>🏆 Общий зачёт 2027</h2>
       <p>Автоматическая сумма баллов по всем играм с подсчётом очков в реальном времени.</p>
@@ -1540,7 +1612,6 @@
   </div>
 </div>
 
-<!-- Bottom navigation -->
 <div class="bottom-nav hidden" id="bottomNav">
   <button type="button" class="nav-btn active" id="navLobby">👥<span>Лобби</span></button>
   <button type="button" class="nav-btn" id="navMenu">🎮<span>Игры</span></button>
@@ -1654,7 +1725,7 @@
     tick();
   })();
 
-  // --- FIREBASE REALTIME DATABASE (PRESERVED 100%) ---
+  // --- FIREBASE ---
   const firebaseConfig = {
     apiKey: "AIzaSyASvWfFojqBmhmyvfmtGUTFiPDZK3p6Kaw",
     authDomain: "ny-party-2027-35939.firebaseapp.com",
@@ -1680,7 +1751,6 @@
     }
   });
 
-  // --- TOAST ---
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
@@ -1837,7 +1907,6 @@
     }[m]));
   }
 
-  // 3-layer LEGO avatar renderer (+ optional framed background scene for Lobby / Score cards!)
   function avatarHtml(h, b, sizeClass = "avatar-md", playerBgId = 0) {
     const safeH = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(h || 1, 10) || 1)));
     const safeB = pad2(Math.min(TOTAL_PARTS, Math.max(1, parseInt(b || 1, 10) || 1)));
@@ -1854,6 +1923,15 @@
         </div>
       </div>
     `;
+  }
+
+  function scrollActiveIntoView(gridId) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    const active = grid.querySelector(".active");
+    if (active) {
+      active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   }
 
   function renderAvatar() {
@@ -1884,7 +1962,6 @@
     localStorage.setItem("nyp_body", String(bodyId));
     localStorage.setItem("nyp_bg", String(bgId));
 
-    // Sync active rings in grids
     document.querySelectorAll("#headPickerGrid .thumb-btn").forEach((el) => {
       el.classList.toggle("active", Number(el.dataset.id) === headId);
     });
@@ -1908,6 +1985,7 @@
       btn.addEventListener("click", () => {
         headId = Number(btn.dataset.id);
         renderAvatar();
+        scrollActiveIntoView("headPickerGrid");
       });
     });
 
@@ -1922,6 +2000,7 @@
       btn.addEventListener("click", () => {
         bodyId = Number(btn.dataset.id);
         renderAvatar();
+        scrollActiveIntoView("bodyPickerGrid");
       });
     });
 
@@ -1932,7 +2011,7 @@
     const sGrid = document.getElementById("scenePickerGrid");
     const items = SCENES.filter((s) => activeSceneCat === "all" || s.cat === activeSceneCat);
     const noneBtn = activeSceneCat === "all" ? `
-      <button type="button" class="scene-btn scene-btn-none" data-id="0" title="Без фона (прозрачный персонаж)">
+      <button type="button" class="scene-btn scene-btn-none" data-id="0" title="Без фона">
         <span>🚫</span><span>Без фона</span>
       </button>
     ` : "";
@@ -1946,10 +2025,21 @@
       btn.addEventListener("click", () => {
         bgId = Number(btn.dataset.id);
         renderAvatar();
+        scrollActiveIntoView("scenePickerGrid");
       });
     });
     renderAvatar();
   }
+
+  // Carousel scroll buttons
+  document.querySelectorAll(".carousel-nav").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.scroll);
+      if (!target) return;
+      const dir = Number(btn.dataset.dir) || 1;
+      target.scrollBy({ left: dir * Math.max(180, target.clientWidth * 0.75), behavior: "smooth" });
+    });
+  });
 
   // Picker tabs switching
   document.querySelectorAll(".picker-tab").forEach((tab) => {
@@ -1959,6 +2049,9 @@
       document.getElementById("tabPaneHead").classList.toggle("hidden", target !== "head");
       document.getElementById("tabPaneBody").classList.toggle("hidden", target !== "body");
       document.getElementById("tabPaneBg").classList.toggle("hidden", target !== "bg");
+      if (target === "head") scrollActiveIntoView("headPickerGrid");
+      if (target === "body") scrollActiveIntoView("bodyPickerGrid");
+      if (target === "bg") scrollActiveIntoView("scenePickerGrid");
     });
   });
 
@@ -1973,10 +2066,13 @@
   function stepPart(type, dir) {
     if (type === "head") {
       headId = ((headId - 1 + dir + TOTAL_PARTS) % TOTAL_PARTS) + 1;
+      renderAvatar();
+      scrollActiveIntoView("headPickerGrid");
     } else {
       bodyId = ((bodyId - 1 + dir + TOTAL_PARTS) % TOTAL_PARTS) + 1;
+      renderAvatar();
+      scrollActiveIntoView("bodyPickerGrid");
     }
-    renderAvatar();
   }
 
   function pickFrom(arr, exclude) {
@@ -2001,12 +2097,44 @@
       bgId = nextBg;
     }
     renderAvatar();
+    scrollActiveIntoView("headPickerGrid");
+    scrollActiveIntoView("bodyPickerGrid");
+    scrollActiveIntoView("scenePickerGrid");
   }
 
+  // Stepper & Stage overlay arrow buttons
   document.getElementById("btnHeadPrev").addEventListener("click", () => stepPart("head", -1));
   document.getElementById("btnHeadNext").addEventListener("click", () => stepPart("head", 1));
   document.getElementById("btnBodyPrev").addEventListener("click", () => stepPart("body", -1));
   document.getElementById("btnBodyNext").addEventListener("click", () => stepPart("body", 1));
+  document.getElementById("stageHeadPrev").addEventListener("click", (e) => { e.stopPropagation(); stepPart("head", -1); });
+  document.getElementById("stageHeadNext").addEventListener("click", (e) => { e.stopPropagation(); stepPart("head", 1); });
+  document.getElementById("stageBodyPrev").addEventListener("click", (e) => { e.stopPropagation(); stepPart("body", -1); });
+  document.getElementById("stageBodyNext").addEventListener("click", (e) => { e.stopPropagation(); stepPart("body", 1); });
+
+  // Swipe gestures on the character stage (upper half = head, lower half = body)
+  (function initStageSwipe() {
+    const stage = document.getElementById("loginStage");
+    let startX = 0;
+    let startY = 0;
+    let isUpper = true;
+    stage.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const rect = stage.getBoundingClientRect();
+      isUpper = (startY - rect.top) < rect.height * 0.5;
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        stepPart(isUpper ? "head" : "body", dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  })();
+
   document.getElementById("btnRandomFreak").addEventListener("click", () => randomFreak());
   document.getElementById("btnMatchPair").addEventListener("click", () => {
     bodyId = headId;
@@ -2014,7 +2142,6 @@
     renderAvatar();
     showToast("✨ Подобраны родное тело и тематический фон!");
   });
-
   document.getElementById("presetTurkey").addEventListener("click", () => {
     randomFreak([2, 3, 4, 12, 33, 34, 35]);
     showToast("🧿 Турецкий НГ 2027: 5★, пальмы, чай и ноль сглаза!");
@@ -2041,7 +2168,7 @@
 
   buildConstructorGrids();
 
-  // --- DATA: GAMES (12 games — 100% preserved rules & mechanics!) ---
+  // --- DATA: GAMES (12 games) ---
   const GAMES = [
     {
       id: "cup_jump", cat: "Вслепую и на движение", icon: "🥤", title: "Раздави стаканчик вслепую", prop: "Повязка, стаканчики",
@@ -2049,8 +2176,7 @@
         <li>Расставьте на полу 3–5 бумажных стаканчиков в ряд или вразброс.</li>
         <li>Игрок <b>с открытыми глазами</b> пару секунд запоминает, где они стоят.</li>
         <li>Надевает повязку и <b>без подсказок</b> делает 1–3 прыжка в попытке раздавить стаканчик.</li>
-        <li>При желании нажмите <b>«30 сек / 60 сек / 90 сек»</b>, чтобы запустить общий таймер на попытку.</li>
-        <li>Играем ради фана — без подсчёта очков.</li>
+        <li>Когда готовы, нажмите <b>«▶ Начать игру»</b> для общего таймера.</li>
       </ol>`
     },
     {
@@ -2058,7 +2184,7 @@
       rules: `<ol>
         <li>Постройте простую трассу из подушек, стульев и бутылок с водой.</li>
         <li>Играете парами: один с завязанными глазами идёт по трассе, второй <b>ведёт его только голосом</b>.</li>
-        <li>Нажмите большую кнопку <b>«▶ Старт»</b> на секундомере, когда пара начинает, и <b>«⏸ Стоп»</b> на финише. За каждое задетое препятствие можно мысленно добавить +5 секунд штрафа.</li>
+        <li>Нажмите <b>«▶ Старт»</b> на секундомере, когда пара начинает, и <b>«⏸ Стоп»</b> на финише. За каждое задетое препятствие можно мысленно добавить +5 секунд штрафа.</li>
         <li>Сравнивайте время пар — побеждает самая быстрая!</li>
       </ol>`
     },
@@ -2066,9 +2192,9 @@
       id: "blind_photo", cat: "Вслепую и на движение", icon: "📸", title: "Слепой фотограф", prop: "Повязка, телефон с камерой",
       rules: `<ol>
         <li>Один игрок становится в центр комнаты, берёт телефон с открытой камерой и <b>надевает повязку</b>.</li>
-        <li>Остальные разбегаются вокруг него — задача каждого <b>спрятаться от камеры</b> (за диван, стол, другого игрока, упасть на пол и т. д.), но оставаться в комнате.</li>
-        <li>Фотограф считает до трёх, крутится на месте (если хочет), нажимает кнопку спуска и делает <b>1–3 снимка вслепую</b>.</li>
-        <li>Снимаете повязку и смотрите фото! Кто попал в кадр в самый смешной момент или не успел спрятаться — выбывает (или просто меняетесь ролями).</li>
+        <li>Остальные разбегаются вокруг него — задача каждого <b>спрятаться от камеры</b>, но оставаться в комнате.</li>
+        <li>Фотограф считает до трёх, крутится на месте (если хочет) и делает <b>1–3 снимка вслепую</b>.</li>
+        <li>Снимаете повязку и смотрите фото!</li>
       </ol>`
     },
     {
@@ -2083,19 +2209,17 @@
     {
       id: "corpse", cat: "Вслепую и на движение", icon: "🎨", title: "Изысканный труп (Рисунок по частям)", prop: "Листы А4 (2 или 6 шт.), ручки",
       rules: `<ol>
-        <li>Сверху выберите режим: <b>«Шесть уродов (по кругу)»</b> (у каждого свой лист, передаёте налево) или <b>«2 команды по 3»</b> (один лист на тройку, сгибаете гармошкой на 3 части).</li>
-        <li>Нажмите <b>«1. Голова (45с)»</b> — запустится общий таймер, все рисуют голову и оставляют линии шеи за сгибом, затем сворачивают лист.</li>
-        <li>Нажмите <b>«2. Туловище (45с)»</b> — все рисуют туловище, снова сворачивают и передают дальше.</li>
-        <li>Нажмите <b>«3. Ноги (45с)»</b> — рисуют ноги. Потом разворачиваете одновременно и устраиваете выставку!</li>
+        <li>Сверху выберите режим: <b>«Шесть уродов (по кругу)»</b> или <b>«2 команды по 3»</b>.</li>
+        <li>Выберите этап (Голова / Туловище / Ноги) — таймер не побежит, пока не нажмёте <b>«▶ Начать этап (45с)»</b>.</li>
+        <li>После 3 этапов разворачиваете листы одновременно и устраиваете выставку!</li>
       </ol>`
     },
     {
       id: "find_weight", cat: "На точность, вес и ловкость", icon: "⚖️", title: "Найди предмет по весу", prop: "Кухонные весы",
       rules: `<ol>
-        <li>Нажмите <b>«🎲 Загадать вес (до 500 г)»</b> — у всех на телефонах появится одно и то же число в граммах.</li>
-        <li>Нажмите <b>«Таймер 45 сек»</b> или <b>«60 сек»</b> и разбегитесь по дому искать любой предмет, который, по-вашему, весит ровно столько.</li>
-        <li>Когда таймер закончится, взвесьте находки на кухонных весах.</li>
-        <li>Чей предмет ближе всего к загаданному весу — нажмите <b>«+1»</b> напротив него в блоке счёта внизу.</li>
+        <li>Нажмите <b>«🎲 Загадать вес (до 500 г)»</b> — у всех появится одно и то же число в граммах.</li>
+        <li>Когда все готовы бежать, нажмите <b>«▶ Начать игру (60 сек)»</b>.</li>
+        <li>Взвесьте находки на весах. Чей предмет ближе всего — нажмите <b>«+1»</b> в блоке счёта внизу.</li>
       </ol>`
     },
     {
@@ -2103,15 +2227,14 @@
       rules: `<ol>
         <li>Каждый берёт картофелину, яблоко или апельсин и разрезает пополам <b>строго по весу</b> «на глаз».</li>
         <li>Взвесьте обе половинки на весах, введите оба числа на своём телефоне и нажмите <b>«Сохранить мой результат»</b>.</li>
-        <li>Ниже появится таблица всех игроков, отсортированная по минимальной разнице (у кого ближе к 0 г — тот первый).</li>
-        <li>Когда все внесли цифры, нажмите <b>«🏆 Завершить раунд (+1 победителю)»</b> — система сама начислит балл лидеру (или лидерам при ничьей). Для новой попытки нажмите <b>«🔄 Новый раунд»</b>.</li>
+        <li>Когда все внесли цифры, нажмите <b>«🏆 Завершить раунд (+1 победителю)»</b>.</li>
       </ol>`
     },
     {
       id: "candles", cat: "На точность, вес и ловкость", icon: "🕯️", title: "Задуй свечи", prop: "Свечи (5–10 шт.), зажигалка",
       rules: `<ol>
         <li>Поставьте свечи в ряд и зажгите.</li>
-        <li>Нажмите <b>«🎲 Сгенерировать задание»</b> — у всех появится условие раунда (например, задуть максимум или ровно 3 свечи).</li>
+        <li>Нажмите <b>«🎲 Сгенерировать задание»</b> — у всех появится условие раунда.</li>
         <li>По очереди выполняйте задание и смотрите, кто справится точнее всех!</li>
       </ol>`
     },
@@ -2119,45 +2242,43 @@
       id: "opera_repeat", cat: "Словесные и угадайки", icon: "🎭", title: "Повтори оперу", prop: "Телефон / колонка",
       rules: `<ol>
         <li>Нажмите <b>«🎲 Выбрать арию»</b> — приложение предложит знаменитую оперную партию.</li>
-        <li>Нажмите <b>«▶ Послушать на YouTube»</b>, включите компании <b>10–15 секунд</b> самого узнаваемого и сложного момента.</li>
-        <li>Выключайте музыку — и по очереди (или хором!) пытайтесь <b>повторить точно так же с тем же пафосом и высокими нотами</b>.</li>
-        <li>Лучшее (или самое смешное) исполнение получает аплодисменты!</li>
+        <li>Нажмите <b>«▶ Послушать на YouTube»</b>, включите <b>10–15 секунд</b> самого узнаваемого момента.</li>
+        <li>Выключайте музыку — и по очереди пытайтесь <b>повторить с тем же пафосом и высокими нотами</b>!</li>
       </ol>`
     },
     {
       id: "sound_alias", cat: "Словесные и угадайки", icon: "🔊", title: "Звуковой Alias", prop: "Только телефоны",
       rules: `<ol>
-        <li>Нажмите <b>«🎲 Следующий игрок (60с)»</b> — игра сама выберет рассказчика, покажет <b>только ему</b> карточку с заданием и запустит общий таймер.</li>
-        <li>Объяснять можно <b>ТОЛЬКО звуками</b> (без слов и без жестов!).</li>
-        <li>Если угадали — рассказчик жмёт <b>«Угадали (+1)»</b>, балл начислится автоматически. Если сложно — жмёт <b>«Пропустить»</b>.</li>
-        <li>Если нужно начать раунд заново, нажмите <b>«🔄 Перезапустить раунд»</b>. Когда время выйдет, снова нажмите <b>«🎲 Следующий игрок (60с)»</b>.</li>
+        <li>Нажмите <b>«🎲 Выбрать игрока»</b> — игра выберет рассказчика и покажет <b>только ему</b> простое звуковое задание. Таймер ждёт!</li>
+        <li>Когда рассказчик прочитал слово и готов — нажмите <b>«▶ Начать игру (60с)»</b>.</li>
+        <li>Объяснять можно <b>ТОЛЬКО звуками</b> (без слов и жестов!). Задания не повторяются, пока не пройдёт весь банк.</li>
+        <li>Угадали — жмёт <b>«Угадали (+1)»</b>; сложно — <b>«Пропустить»</b>.</li>
       </ol>`
     },
     {
       id: "undercover", cat: "Словесные и угадайки", icon: "🕵️", title: "Под прикрытием (Undercover)", prop: "Только телефоны",
       rules: `<ol>
-        <li>Кто-то один нажимает <b>«🃏 Раздать слова»</b> — у всех в комнате автоматически откроется эта игра с личным словом: у большинства оно одинаковое (напр., <i>Секрет</i>), а у 1 игрока — похожее (<i>Сплетня</i>). Никто не знает, какая у него роль!</li>
-        <li>По кругу каждый говорит ровно <b>одно слово-ассоциацию</b> к своему слову (не слишком прямо и не слишком туманно).</li>
-        <li>После круга все голосуют, кто лишний, и нажимают <b>«Выгнали»</b> напротив его имени (рядом раскроется его слово).</li>
-        <li>Очки начисляются <b>автоматически</b>: если выгнали шпиона — по <b>+1 всем мирным</b>; если шпион дожил до момента, когда осталось <b>2 игрока</b> — <b>+3 шпиону</b>. Для новой партии нажмите <b>«🔄 Другая пара»</b>.</li>
+        <li>Нажмите <b>«🃏 Раздать слова»</b> — у всех в комнате появится уведомление и личное слово (у 1 игрока оно отличается).</li>
+        <li>По кругу каждый говорит ровно <b>одно слово-ассоциацию</b> к своему слову.</li>
+        <li>После круга голосуете и нажимаете <b>«Выгнали»</b>. Слово выбывшего <b>не раскрывается</b>, чтобы можно было продолжить игру!</li>
+        <li>Очки начисляются <b>автоматически</b>: выгнали шпиона — по <b>+1 всем мирным</b>; шпион дожил до 2 игроков — <b>+3 шпиону</b>.</li>
       </ol>`
     },
     {
       id: "codenames", cat: "Словесные и угадайки", icon: "🔥", title: "Кодовые имена 18+ (Deep Undercover)", prop: "Только телефоны",
       rules: `<ol>
-        <li>Нажмите <b>«🔄 Новое поле»</b> — игра сама случайно поделит всех на <b>Красную</b> и <b>Синюю</b> команды и назначит по 1 <b>Капитану</b> в каждую (остальные — Агенты).</li>
-        <li>Сверху на экране появится ваша команда и роль: <b>цвета карточек видят только Капитаны</b>. Агенты видят чистое светлое поле без подсказок.</li>
-        <li>В свой ход Капитан называет вслух <b>одно слово-подсказку и цифру</b> (сколько слов на поле связано с этой подсказкой). <b>Запрещено:</b> называть само слово с поля, <b>однокоренные слова</b>, показывать жестами или намекать взглядом — это должна быть именно <b>ассоциация или метафора</b>.</li>
-        <li>Агенты совещаются и <b>нажимают прямо на карточки на экране</b> — они откроются одновременно у всех! Попали в свой цвет — можно гадать дальше; в серое (нейтральное) — ход переходит; в чужой цвет — помогли соперникам и ход переходит; в <b>чёрное (Убийца)</b> — мгновенный проигрыш.</li>
-        <li>Когда команда открывает все свои слова (или соперник попадает в Убийцу), система <b>автоматически начисляет по +1 баллу</b> всем игрокам победившей команды.</li>
+        <li>Нажмите <b>«🔄 Новое поле»</b> — игра случайно поделит всех на <b>Красных</b> и <b>Синих</b> и назначит <b>Капитанов</b>.</li>
+        <li><b>Цвета карточек видят только Капитаны</b>. Агенты видят чистое светлое поле.</li>
+        <li>Капитан называет <b>одно слово-подсказку и цифру</b>. <b>Запрещено:</b> называть само слово с поля, однокоренные слова, жесты или взгляды.</li>
+        <li>Агенты нажимают прямо на карточки на экране. Победившей команде автоматически начисляется по <b>+1 баллу</b>.</li>
       </ol>`
     }
   ];
 
   const CAT_META = {
-    "Вслепую и на движение":     { icon: "🎄", color: "#ff4f73" },
+    "Вслепую и на движение":       { icon: "🎄", color: "#ff4f73" },
     "На точность, вес и ловкость": { icon: "⚖️", color: "#ffd449" },
-    "Словесные и угадайки":      { icon: "🎭", color: "#25d6c8" }
+    "Словесные и угадайки":        { icon: "🎭", color: "#25d6c8" }
   };
 
   const OPERA_TRACKS = [
@@ -2170,22 +2291,86 @@
     { title: "Витас — Опера №2 (бонус-уровень)", q: "Vitas Opera 2 chorus" }
   ];
 
+  // Expanded bank of 62 easy-to-act sound prompts (no repeats tracked in Firebase)
   const SOUND_ALIAS_WORDS = [
-    "Скрипучая кровать у соседей сверху","Пытаешься открыть очень тугую банку с огурцами","Закончилась туалетная бумага, а ты уже сел",
-    "Утро первого января: попытка встать с дивана","Кошка собирается тошнить на ковёр в 3 ночи","Попал мизинцем ноги об угол тумбочки",
-    "Зарядка на телефоне постоянно отходит","Стиральная машина на максимальном отжиме","Зубная щётка (электрическая)",
-    "Шампанское открывается и заливает стол","Застрявшая молния на куртке","Комар летает прямо около уха в темноте",
-    "Пылесос засасывает носок","Кофемашина варит утренний эспрессо","Шепчешься с подругой на вечеринке",
-    "Новогодние куранты","Микроволновка греет еду и пищит","Лифт, который застрял","Дрель соседа в воскресенье утром",
-    "Прыжок в холодный бассейн","Будильник, который ты пытаешься выключить","Храп в плацкарте","Кто-то чихает, но не может чихнуть",
-    "Собака радостно пьёт воду из миски","Открытие банки чипсов","Шуршание подарочной упаковки","Жарящаяся яичница","Снегоуборщик под окном"
+    "Чайник закипает и свистит",
+    "Пылесос работает на полную мощность",
+    "Стиральная машина на отжиме",
+    "Дрель соседа в воскресенье утром",
+    "Микроволновка пищит",
+    "Фен для волос",
+    "Электрическая зубная щётка",
+    "Зависший старый модем",
+    "Скрипучая дверь",
+    "Лифт едет и открывается",
+    "Зажигалка чиркает, но не зажигается",
+    "Скотч отрывают от рулона",
+    "Блендер или кофемолка",
+    "Капающий кран на кухне",
+    "Кофемашина варит эспрессо",
+    "Застрявшая молния на куртке",
+    "Будильник звенит утром",
+    "Заводится старая машина зимой",
+    "Сирена скорой помощи",
+    "Полицейская мигалка",
+    "Поезд: стук колёс и гудок",
+    "Взлетающий самолёт",
+    "Вертолёт над головой",
+    "Мотоцикл газует",
+    "Резкое торможение с визгом шин",
+    "Велосипедный звонок",
+    "Открытие бутылки шампанского",
+    "Шипящая газировка в бокале",
+    "Яичница жарится на сковороде",
+    "Хруст чипсов",
+    "Человек пьёт горячий чай и обжигается",
+    "Чокаются бокалы",
+    "Сдерживает чих, но всё равно чихает",
+    "Задувают свечи на торте",
+    "Открытие банки чипсов",
+    "Шуршание подарочной упаковки",
+    "Комар летает возле уха",
+    "Собака пьёт воду из миски",
+    "Собака рычит и лает",
+    "Кошка мурчит",
+    "Кошка шипит",
+    "Ворона каркает",
+    "Сова ухает в лесу",
+    "Лягушка квакает",
+    "Кукушка в часах",
+    "Гром и ливень за окном",
+    "Сильный ветер и вьюга",
+    "Лошадь цокает копытами и ржёт",
+    "Петух кукарекает",
+    "Утка крякает",
+    "Громкий храп",
+    "Зевота во весь рот",
+    "Икота",
+    "Свист как в деревне",
+    "Человек замёрз и стучит зубами",
+    "Громкий поцелуй (чмок)",
+    "Аплодисменты губами",
+    "Гудок парохода",
+    "Стук сердца",
+    "Злой кашель",
+    "Плач младенца",
+    "Звук уведомления на телефоне"
   ];
 
+  // Expanded bank of 56 Undercover word pairs (no repeats tracked in Firebase)
   const UNDERCOVER_PAIRS = [
     ["Секрет","Сплетня"],["Поцелуй","Объятия"],["Запой","Похмелье"],["Караоке","Концерт"],["Диета","Голодание"],
     ["Ночь","Бессонница"],["Флирт","Комплимент"],["Массаж","Спа"],["Коктейль","Шот"],["Шампанское","Просекко"],
     ["Курорт","Отпуск"],["Оливье","Крабовый салат"],["Дед Мороз","Санта-Клаус"],["Салют","Фейерверк"],["Кофе","Чай"],
-    ["Бассейн","Ванна"],["Лыжи","Сноуборд"],["Свеча","Аромапалочка"],["Танцы","Бал"],["Сон","Дрёма"]
+    ["Бассейн","Ванна"],["Лыжи","Сноуборд"],["Свеча","Аромапалочка"],["Танцы","Бал"],["Сон","Дрёма"],
+    ["Кот","Собака"],["Пицца","Бургер"],["Метро","Трамвай"],["Кино","Театр"],["Море","Океан"],
+    ["Лето","Весна"],["Зима","Осень"],["Солнце","Луна"],["Звезда","Комета"],["Лес","Парк"],
+    ["Шоколад","Карамель"],["Мороженое","Сорбет"],["Яблоко","Груша"],["Апельсин","Мандарин"],["Лимон","Лайм"],
+    ["Ручка","Карандаш"],["Книга","Журнал"],["Письмо","Открытка"],["Подарок","Сюрприз"],["Тост","Пожелание"],
+    ["Халат","Пижама"],["Носки","Тапки"],["Шарф","Платок"],["Шапка","Капюшон"],["Перчатки","Варежки"],
+    ["Паспорт","Виза"],["Самолёт","Поезд"],["Отель","Хостел"],["Балкон","Терраса"],["Диван","Кресло"],
+    ["Камин","Костёр"],["Гирлянда","Мишура"],["Бенгальский огонь","Хлопушка"],["Вино","Сидр"],["Торт","Пирожное"],
+    ["Завтрак","Бранч"]
   ];
 
   const CODENAMES_18_WORDS = [
@@ -2215,12 +2400,59 @@
   let currentGameId = null;
   let roomData = {};
   let roomUnsub = null;
-  let localAliasIndex = 0;
-  let localAliasList = [];
-  let lastSeenUcDealtAt = 0;
+  let lastSeenActiveAt = 0;
+  let dismissedActiveAt = 0;
 
   document.getElementById("inputName").value = myName;
   document.getElementById("inputRoom").value = roomCode;
+
+  function broadcastActiveGame(gameId) {
+    const g = GAMES.find((x) => x.id === gameId);
+    if (!g) return;
+    set(ref(db, `rooms/${roomCode}/activeGame`), {
+      id: g.id,
+      title: g.title,
+      icon: g.icon,
+      startedBy: myName,
+      startedAt: Date.now()
+    });
+  }
+
+  function updateActiveGameBanner() {
+    const ag = roomData.activeGame;
+    const banner = document.getElementById("activeGameBanner");
+    if (!ag || !ag.id || ag.startedAt === dismissedActiveAt) {
+      banner.classList.add("hidden");
+      return;
+    }
+    if (currentView === "game" && currentGameId === ag.id) {
+      banner.classList.add("hidden");
+      return;
+    }
+    if (currentView === "login") {
+      banner.classList.add("hidden");
+      return;
+    }
+    document.getElementById("activeGameBannerText").innerHTML = `
+      <small>Сейчас запущена игра</small>
+      ${ag.icon || "🎮"} ${escapeHtml(ag.title || ag.id)}
+    `;
+    banner.classList.remove("hidden");
+  }
+
+  document.getElementById("btnJoinActiveGame").addEventListener("click", () => {
+    const ag = roomData.activeGame;
+    if (ag && ag.id) {
+      dismissedActiveAt = ag.startedAt || 0;
+      document.getElementById("activeGameBanner").classList.add("hidden");
+      navigate("game", ag.id);
+    }
+  });
+  document.getElementById("btnCloseActiveBanner").addEventListener("click", () => {
+    const ag = roomData.activeGame;
+    if (ag && ag.startedAt) dismissedActiveAt = ag.startedAt;
+    document.getElementById("activeGameBanner").classList.add("hidden");
+  });
 
   function joinRoom() {
     const n = document.getElementById("inputName").value.trim();
@@ -2253,16 +2485,12 @@
     if (roomUnsub) roomUnsub();
     roomUnsub = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
       roomData = snap.val() || {};
-      const uc = roomData.undercover || {};
-      if (uc.dealtAt && uc.dealtAt !== lastSeenUcDealtAt) {
-        const isFirstLoad = lastSeenUcDealtAt === 0;
-        lastSeenUcDealtAt = uc.dealtAt;
-        if (!isFirstLoad && (currentView === "lobby" || currentView === "menu") && uc.roles && uc.roles[myId]) {
-          navigate("game", "undercover");
-          return;
-        }
+      const ag = roomData.activeGame;
+      if (ag && ag.startedAt && ag.startedAt !== lastSeenActiveAt) {
+        lastSeenActiveAt = ag.startedAt;
       }
       renderCurrentView();
+      updateActiveGameBanner();
     }, (err) => console.error("Firebase read error:", err));
 
     renderMenu();
@@ -2272,6 +2500,7 @@
   function openCharacterEditor() {
     localStorage.removeItem("nyp_entered");
     if (roomUnsub) roomUnsub();
+    document.getElementById("activeGameBanner").classList.add("hidden");
     document.getElementById("appScreen").classList.add("hidden");
     document.getElementById("bottomNav").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
@@ -2299,6 +2528,7 @@
       document.getElementById("manualScoreCard").classList.toggle("hidden", currentGameId !== "find_weight");
     }
     renderCurrentView();
+    updateActiveGameBanner();
     window.scrollTo(0, 0);
   }
 
@@ -2467,7 +2697,13 @@
   // --- SYNC TIMER HELPERS ---
   function startSyncedTimer(seconds, label = "") {
     set(ref(db, `rooms/${roomCode}/timer`), {
-      mode: "countdown", duration: seconds, endAt: Date.now() + seconds * 1000, running: true, label
+      mode: "countdown", duration: seconds, endAt: Date.now() + seconds * 1000, running: true, remaining: seconds * 1000, label
+    });
+  }
+
+  function resetSyncedTimer(seconds, label = "") {
+    set(ref(db, `rooms/${roomCode}/timer`), {
+      mode: "countdown", duration: seconds, endAt: null, running: false, remaining: seconds * 1000, label
     });
   }
 
@@ -2513,10 +2749,11 @@
   }, 100);
 
   window.startSyncedTimer = startSyncedTimer;
+  window.resetSyncedTimer = resetSyncedTimer;
   window.startSyncedStopwatch = startSyncedStopwatch;
   window.stopSyncedTimer = stopSyncedTimer;
 
-  // --- INTERACTIVE PANELS PER GAME (100% PRESERVED LOGIC + FESTIVE 2027 POLISH) ---
+  // --- INTERACTIVE PANELS PER GAME ---
   function renderGameInteractive() {
     const box = document.getElementById("gameInteractive");
     const gid = currentGameId;
@@ -2543,7 +2780,7 @@
     }
 
     if (gid === "cup_jump") {
-      box.innerHTML = `<div class="card card-festive"><div class="timer-box" style="margin-bottom:0;"><div style="font-family:var(--font-comic);font-size:13.5px;color:var(--nazar);">⏱ Общий таймер</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
+      box.innerHTML = `<div class="card card-festive"><div class="timer-box" style="margin-bottom:0;"><div style="font-family:var(--font-comic);font-size:13.5px;color:var(--nazar);">⏱ Общий таймер</div><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-primary btn-sm" onclick="startSyncedTimer(60)">▶ Начать игру (60с)</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(30)">30 сек</button><button type="button" class="btn btn-sm" onclick="startSyncedTimer(90)">90 сек</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button></div></div></div>`;
       return;
     }
 
@@ -2551,7 +2788,7 @@
       const mode = ((roomData.corpse || {}).mode) || "six";
       const step = ((roomData.corpse || {}).step) || 1;
       const stepText = step === 1 ? "🎅 Рисуем ГОЛОВУ (верх)" : step === 2 ? "🧥 Рисуем ТУЛОВИЩЕ (середина)" : "👢 Рисуем НОГИ (низ)";
-      box.innerHTML = `<div class="card card-festive"><div class="pill-tabs"><div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div><div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div></div><div style="text-align:center;font-family:var(--font-comic);font-size:18px;font-weight:800;margin:8px 0 12px;color:var(--accent);">${stepText}</div><div class="timer-box" style="margin-bottom:0;"><div class="timer-display" id="syncTimerDisplay">00:00</div><div class="row"><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(1)">1. Голова (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(2)">2. Туловище (45с)</button><button type="button" class="btn btn-primary btn-sm" onclick="corpseStep(3)">3. Ноги (45с)</button></div></div></div>`;
+      box.innerHTML = `<div class="card card-festive"><div class="pill-tabs"><div class="pill-tab ${mode === 'six' ? 'active' : ''}" onclick="setCorpseMode('six')">Шесть уродов (по кругу)</div><div class="pill-tab ${mode === 'teams' ? 'active' : ''}" onclick="setCorpseMode('teams')">2 команды по 3</div></div><div style="text-align:center;font-family:var(--font-comic);font-size:18px;font-weight:800;margin:8px 0 12px;color:var(--accent);">${stepText}</div><div class="timer-box" style="margin-bottom:0;"><div class="timer-display" id="syncTimerDisplay">00:45</div><div class="row" style="margin-bottom:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="corpseStartTimer()">▶ Начать этап (45с)</button><button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">⏸ Стоп</button></div><div class="row"><button type="button" class="btn btn-sm" onclick="corpseStep(1)">1. Голова</button><button type="button" class="btn btn-sm" onclick="corpseStep(2)">2. Туловище</button><button type="button" class="btn btn-sm" onclick="corpseStep(3)">3. Ноги</button></div></div></div>`;
       return;
     }
 
@@ -2565,10 +2802,10 @@
             <button type="button" class="btn btn-primary btn-display" onclick="genWeight()">🎲 Загадать вес (до 500 г)</button>
           </div>
           <div class="timer-box" style="margin-bottom:0;">
-            <div class="timer-display" id="syncTimerDisplay">00:00</div>
+            <div class="timer-display" id="syncTimerDisplay">01:00</div>
             <div class="row">
-              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">Таймер 45 сек</button>
-              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(60)">60 сек</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startSyncedTimer(60)">▶ Начать игру (60с)</button>
+              <button type="button" class="btn btn-sm" onclick="startSyncedTimer(45)">45 сек</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">Стоп</button>
             </div>
           </div>
@@ -2599,7 +2836,6 @@
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="saveHalfResult()">💾 Сохранить мой результат</button>
         </div>
-
         <div class="card">
           <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
             <h3 style="margin:0;">📊 Результаты раунда</h3>
@@ -2656,20 +2892,27 @@
       const isMe = sa.speakerId === myId;
       const curWord = sa.currentWord || "—";
       const speakerPlayer = getPlayers().find(p => p.id === sa.speakerId);
+      const t = roomData.timer || {};
+      const isRunning = !!(t.running && t.mode === "countdown");
+      const usedCount = Object.keys(sa.usedWords || {}).length;
+
       box.innerHTML = `
         <div class="card card-festive">
           <div class="timer-box">
             ${speakerPlayer ? `
               <div style="display:flex;justify-content:center;margin-bottom:6px;">${avatarHtml(speakerPlayer.headId, speakerPlayer.bodyId, "avatar-md", 0)}</div>
               <div style="font-family:var(--font-comic);font-size:14.5px;color:var(--muted);">Объясняет: <b style="color:#fff;">${escapeHtml(speakerPlayer.name)}</b></div>
-            ` : `<div style="font-size:14px;color:var(--muted);">Раунд ещё не начат</div>`}
-            <div class="timer-display" id="syncTimerDisplay">00:00</div>
-            <div style="font-size:14px;margin-bottom:12px;">Угадано за раунд: <b style="color:var(--accent);font-size:16px;">${sa.roundScore || 0}</b></div>
-            <div class="row">
-              <button type="button" class="btn btn-primary btn-sm" onclick="nextAliasSpeaker()">🎲 Следующий игрок (60с)</button>
-              <button type="button" class="btn btn-sm" onclick="restartAliasRound()">🔄 Перезапустить</button>
-              ${sa.speakerId ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">⏸ Стоп</button>` : ""}
+            ` : `<div style="font-size:14px;color:var(--muted);">Нажмите «Выбрать игрока», чтобы начать</div>`}
+            <div class="timer-display" id="syncTimerDisplay">01:00</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+              Угадано: <b style="color:var(--accent);font-size:15px;">${sa.roundScore || 0}</b> · Использовано: ${usedCount}/${SOUND_ALIAS_WORDS.length}
             </div>
+            <div class="row" style="margin-bottom:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextAliasSpeaker()">🎲 Выбрать игрока</button>
+              ${sa.speakerId && !isRunning ? `<button type="button" class="btn btn-success btn-sm" onclick="startAliasTimer()">▶ Начать игру (60с)</button>` : ""}
+              ${sa.speakerId && isRunning ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopSyncedTimer()">⏸ Стоп</button>` : ""}
+            </div>
+            ${sa.speakerId ? `<div class="row"><button type="button" class="btn btn-sm" onclick="restartAliasRound()">🔄 Другое слово / сброс</button></div>` : ""}
           </div>
 
           ${isMe ? `
@@ -2692,6 +2935,7 @@
       const myWord = roles[myId];
       const players = getPlayers();
       const eliminated = uc.eliminated || {};
+      const usedPairsCount = Object.keys(uc.usedPairs || {}).length;
 
       let winnerBanner = "";
       if (uc.winner === "civilians") {
@@ -2702,26 +2946,28 @@
 
       box.innerHTML = `
         <div class="card card-festive">
-          <div class="row" style="margin-bottom:12px;">
+          <div class="row" style="margin-bottom:8px;">
             <button type="button" class="btn btn-primary btn-sm" onclick="dealUndercover()">🃏 Раздать слова</button>
             <button type="button" class="btn btn-sm" onclick="dealUndercover()">🔄 Другая пара</button>
           </div>
+          <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px;">Сыграно пар: ${usedPairsCount}/${UNDERCOVER_PAIRS.length}</div>
 
           ${winnerBanner}
 
           ${myWord ? `
             <div style="text-align:center;font-size:13px;color:var(--nazar);font-weight:800;">🤫 Ваше секретное слово (никому не показывайте!):</div>
             <div class="secret-word">${escapeHtml(myWord)}</div>
-          ` : `<p style="text-align:center;">Нажмите «Раздать слова» — у каждого игрока автоматически появится его личное слово.</p>`}
+          ` : `<p style="text-align:center;">Нажмите «Раздать слова» — у всех появится уведомление и личное слово.</p>`}
 
           <h3 style="margin-top:14px;">🗳️ Голосование / Выбывшие</h3>
           ${players.map(p => {
             const isOut = !!eliminated[p.id];
+            const isSpy = p.id === uc.spyId;
             return `
-              <div class="score-row" style="${isOut ? 'opacity:0.48;' : ''}">
+              <div class="score-row" style="${isOut ? 'opacity:0.52;' : ''}">
                 <div class="player-info">
                   ${avatarHtml(p.headId, p.bodyId, "avatar-md", 0)}
-                  <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)} ${isOut && roles[p.id] ? `(${escapeHtml(roles[p.id])})` : ''}</span>
+                  <span class="score-name">${isOut ? '❌ ' : ''}${escapeHtml(p.name)}${isOut && uc.spyId ? (isSpy ? ' · Шпион!' : ' · Мирный') : ''}</span>
                 </div>
                 <button type="button" class="btn btn-sm ${isOut ? '' : 'btn-danger'}" onclick="toggleEliminate('${p.id}')">
                   ${isOut ? 'Вернуть' : 'Выгнали'}
@@ -2791,13 +3037,28 @@
     }
   }
 
-  // --- GAME ACTIONS (100% PRESERVED FIREBASE PATHS & LOGIC!) ---
+  // --- GAME ACTIONS ---
+  function pickUnusedAliasWord(usedMap) {
+    const usedSet = new Set(Object.values(usedMap || {}));
+    const available = SOUND_ALIAS_WORDS.filter((w) => !usedSet.has(w));
+    const pool = available.length ? available : SOUND_ALIAS_WORDS;
+    const word = pool[Math.floor(Math.random() * pool.length)];
+    return { word, resetUsed: available.length === 0 };
+  }
+
   window.setCorpseMode = (mode) => update(ref(db, `rooms/${roomCode}/corpse`), { mode });
-  window.corpseStep = (step) => { update(ref(db, `rooms/${roomCode}/corpse`), { step }); startSyncedTimer(45); };
+  window.corpseStep = (step) => {
+    update(ref(db, `rooms/${roomCode}/corpse`), { step });
+    resetSyncedTimer(45);
+    broadcastActiveGame("corpse");
+  };
+  window.corpseStartTimer = () => startSyncedTimer(45);
 
   window.genWeight = () => {
     const val = Math.round((20 + Math.random() * 480) / 5) * 5;
     set(ref(db, `rooms/${roomCode}/findWeight`), { target: val });
+    resetSyncedTimer(60);
+    broadcastActiveGame("find_weight");
   };
 
   window.saveHalfResult = () => {
@@ -2806,6 +3067,7 @@
     if (isNaN(a) || isNaN(b)) { alert("Введите вес обеих половинок в граммах!"); return; }
     const diff = parseFloat(Math.abs(a - b).toFixed(1));
     set(ref(db, `rooms/${roomCode}/perfectHalf/entries/${myId}`), { a, b, diff });
+    broadcastActiveGame("perfect_half");
   };
 
   window.awardHalfWinner = () => {
@@ -2834,50 +3096,65 @@
       "Задуть свечи с расстояния вытянутой руки"
     ];
     set(ref(db, `rooms/${roomCode}/candles`), { task: tasks[Math.floor(Math.random() * tasks.length)] });
+    broadcastActiveGame("candles");
   };
 
   window.genOperaTrack = () => {
     const track = OPERA_TRACKS[Math.floor(Math.random() * OPERA_TRACKS.length)];
     set(ref(db, `rooms/${roomCode}/operaRepeat`), track);
+    broadcastActiveGame("opera_repeat");
   };
 
   window.nextAliasSpeaker = () => {
     const players = getPlayers();
     if (!players.length) return;
-    const prevIdx = Number.isInteger((roomData.soundAlias || {}).turnIdx) ? roomData.soundAlias.turnIdx : -1;
+    const sa = roomData.soundAlias || {};
+    const prevIdx = Number.isInteger(sa.turnIdx) ? sa.turnIdx : -1;
     const nextIdx = (prevIdx + 1) % players.length;
     const speaker = players[nextIdx];
-    localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
-    localAliasIndex = 0;
+    const { word, resetUsed } = pickUnusedAliasWord(sa.usedWords);
+    const usedWords = resetUsed ? {} : { ...(sa.usedWords || {}) };
+    usedWords[Date.now() + "_" + Math.floor(Math.random() * 1000)] = word;
+
     set(ref(db, `rooms/${roomCode}/soundAlias`), {
       turnIdx: nextIdx,
       speakerId: speaker.id,
       speakerName: speaker.name,
-      currentWord: localAliasList[0],
-      roundScore: 0
+      currentWord: word,
+      roundScore: 0,
+      usedWords
     });
+    resetSyncedTimer(60);
+    broadcastActiveGame("sound_alias");
+  };
+
+  window.startAliasTimer = () => {
     startSyncedTimer(60);
   };
 
   window.restartAliasRound = () => {
     const sa = roomData.soundAlias || {};
     if (!sa.speakerId) { window.nextAliasSpeaker(); return; }
-    localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
-    localAliasIndex = 0;
+    const { word, resetUsed } = pickUnusedAliasWord(sa.usedWords);
+    const usedWords = resetUsed ? {} : { ...(sa.usedWords || {}) };
+    usedWords[Date.now() + "_" + Math.floor(Math.random() * 1000)] = word;
     update(ref(db, `rooms/${roomCode}/soundAlias`), {
-      currentWord: localAliasList[0],
-      roundScore: 0
+      currentWord: word,
+      roundScore: 0,
+      usedWords
     });
-    startSyncedTimer(60);
+    resetSyncedTimer(60);
   };
 
   window.aliasNext = (guessed) => {
-    if (!localAliasList.length) localAliasList = [...SOUND_ALIAS_WORDS].sort(() => Math.random() - 0.5);
-    localAliasIndex = (localAliasIndex + 1) % localAliasList.length;
     const sa = roomData.soundAlias || {};
+    const { word, resetUsed } = pickUnusedAliasWord(sa.usedWords);
+    const usedWords = resetUsed ? {} : { ...(sa.usedWords || {}) };
+    usedWords[Date.now() + "_" + Math.floor(Math.random() * 1000)] = word;
     update(ref(db, `rooms/${roomCode}/soundAlias`), {
-      currentWord: localAliasList[localAliasIndex],
-      roundScore: (sa.roundScore || 0) + (guessed ? 1 : 0)
+      currentWord: word,
+      roundScore: (sa.roundScore || 0) + (guessed ? 1 : 0),
+      usedWords
     });
     if (guessed && sa.speakerId) changeScore("sound_alias", sa.speakerId, 1);
   };
@@ -2885,15 +3162,34 @@
   window.dealUndercover = () => {
     const players = getPlayers();
     if (players.length < 3) { alert("Нужно минимум 3 игрока в комнате!"); return; }
-    const pair = UNDERCOVER_PAIRS[Math.floor(Math.random() * UNDERCOVER_PAIRS.length)];
+    const prevUc = roomData.undercover || {};
+    const usedMap = prevUc.usedPairs || {};
+    const usedSet = new Set(Object.values(usedMap));
+    const availableIndices = UNDERCOVER_PAIRS
+      .map((_, i) => i)
+      .filter((i) => !usedSet.has(i));
+    const resetUsed = availableIndices.length === 0;
+    const pool = resetUsed ? UNDERCOVER_PAIRS.map((_, i) => i) : availableIndices;
+    const pairIdx = pool[Math.floor(Math.random() * pool.length)];
+    const pair = UNDERCOVER_PAIRS[pairIdx];
     const [mainWord, spyWord] = Math.random() < 0.5 ? pair : [pair[1], pair[0]];
     const spyIdx = Math.floor(Math.random() * players.length);
     const spyId = players[spyIdx].id;
     const roles = {};
     players.forEach((p, i) => { roles[p.id] = i === spyIdx ? spyWord : mainWord; });
-    const now = Date.now();
-    lastSeenUcDealtAt = now;
-    set(ref(db, `rooms/${roomCode}/undercover`), { roles, spyId, eliminated: {}, winner: null, dealtAt: now });
+
+    const usedPairs = resetUsed ? {} : { ...usedMap };
+    usedPairs[Date.now()] = pairIdx;
+
+    set(ref(db, `rooms/${roomCode}/undercover`), {
+      roles,
+      spyId,
+      eliminated: {},
+      winner: null,
+      dealtAt: Date.now(),
+      usedPairs
+    });
+    broadcastActiveGame("undercover");
   };
 
   window.toggleEliminate = (pid) => {
@@ -2948,6 +3244,7 @@
       winner: null,
       createdAt: Date.now()
     });
+    broadcastActiveGame("codenames");
   };
 
   window.revealCnCell = (idx) => {
@@ -2976,7 +3273,6 @@
     }
   };
 
-  // Restore session after accidental page reload (only if user explicitly entered)
   if (localStorage.getItem("nyp_entered") === "1" && myName && roomCode) {
     joinRoom();
   }
